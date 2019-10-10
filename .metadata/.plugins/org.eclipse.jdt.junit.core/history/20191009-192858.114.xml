@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><testrun name="AutenticacaoMLServiceTests" project="rk-ms-central-mercadolivre" tests="1" started="1" failures="0" errors="0" ignored="0">
-  <testsuite name="br.com.magmatecnologia.servicelayertest.AutenticacaoMLServiceTests" incomplete="true">
-    <testcase name="obterAccessToken" classname="br.com.magmatecnologia.servicelayertest.AutenticacaoMLServiceTests" incomplete="true"/>
-  </testsuite>
-</testrun>

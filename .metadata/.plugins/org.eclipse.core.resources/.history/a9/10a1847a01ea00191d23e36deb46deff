@@ -1,9 +1,0 @@
-package br.com.magmatecnologia.entities;
-
-import javax.persistence.OneToOne;
-
-public class Produto {
-	
-	@OneToOne(mappedBy = "produto")
-	private SaidaProduto saida;
-}

@@ -1,9 +1,0 @@
-
-server:
-  port: 8000
-spring: 
-  cloud: 
-    config: 
-      server: 
-        git: 
-          uri: https://usermtec:QzfSdxBeT8bw5rGewahz@bitbucket.org/magmatecnologia/rk-data-config.git

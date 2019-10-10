@@ -1,8 +1,0 @@
-package br.com.magmatecnologia.entities.superclasses;
-
-import javax.persistence.MappedSuperclass;
-
-@MappedSuperclass
-public class EntidadeComDelecaoLogica {
-
-}

@@ -1,8 +1,0 @@
-package br.com.magmatecnologia.services;
-
-import org.springframework.stereotype.Service;
-
-@Service
-public class AutenticacaoMLService {
-
-}

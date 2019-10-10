@@ -1,8 +1,0 @@
-package br.com.magmatecnologia.entities.superclasses;
-
-import java.time.LocalDateTime;
-
-public interface EntidadeAuditavelTemporalmente {
-	public void setDataHoraInclusao(LocalDateTime dataHoraInclusao);
-	public void setDataHoraAlteracao(LocalDateTime dataHoraAlteracao);
-}

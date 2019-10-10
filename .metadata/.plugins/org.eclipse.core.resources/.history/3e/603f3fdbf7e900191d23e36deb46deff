@@ -1,5 +1,0 @@
-package br.com.magmatecnologia.repositories.superinterfaces;
-
-public interface EntidadeLogicamenteDeletavelCrudRepository {
-
-}
