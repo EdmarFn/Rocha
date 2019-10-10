@@ -1,0 +1,13 @@
+package br.com.magmatecnologia;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class RkMsCentralEstoqueApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(RkMsCentralEstoqueApplication.class, args);
+	}
+
+}

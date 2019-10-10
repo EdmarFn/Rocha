@@ -1,0 +1,8 @@
+package br.com.magmatecnologia.entities;
+
+import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmente;
+
+public class Estabelecimento extends EntidadeLogicamenteDeletavelEAuditavelTemporalmente{
+	
+	
+}

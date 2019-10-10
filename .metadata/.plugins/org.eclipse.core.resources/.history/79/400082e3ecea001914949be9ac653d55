@@ -1,0 +1,13 @@
+package br.com.magmatecnologia.properties;
+
+import org.glassfish.jersey.Beta;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+import lombok.Data;
+
+@Beta
+@ConfigurationProperties(prefix="meliConfig")
+public class DadosAutenticacaoSistema {
+	private String clientId;
+	private String secretKey;
+}

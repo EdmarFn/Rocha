@@ -1,0 +1,12 @@
+package br.com.magmatecnologia.properties;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+import lombok.Data;
+
+@ConfigurationProperties(prefix="meliConfig")
+@Data
+public class DadosAutenticacaoSistema {
+	private String clientId;
+	private String secretKey;
+}

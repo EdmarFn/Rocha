@@ -1,0 +1,13 @@
+---
+server:
+  port: 8000
+spring: 
+  cloud: 
+    config: 
+      server: 
+        git: 
+          uri: https://bitbucket.org/magmatecnologia/rk-data-config.git
+          skipSslValidation: true
+          username: usermtec
+          password: QzfSdxBeT8bw5rGewahz
+          search-paths: /,/{profile}/

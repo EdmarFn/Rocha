@@ -1,0 +1,16 @@
+package br.com.magmatecnologia.entities;
+
+import javax.persistence.Entity;
+import javax.persistence.Table;
+
+import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+@Data
+@EqualsAndHashCode(callSuper=false)
+@Entity
+@Table
+public class DadosAutenticacaoML extends EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente {
+
+}

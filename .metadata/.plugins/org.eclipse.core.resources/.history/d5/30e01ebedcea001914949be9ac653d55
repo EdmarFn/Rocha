@@ -1,0 +1,21 @@
+package br.com.magmatecnologia.services;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import br.com.magmatecnologia.entities.Estabelecimento;
+import br.com.magmatecnologia.repositories.DadosAutenticacaoMLRepository;
+import br.com.magmatecnologia.repositories.EstabelecimentoRepository;
+import br.com.magmatecnologia.repositories.SolicitacaoPublicacaoProdutoRepository;
+
+@Service
+public class DadosAutenticacaoMLService {
+	
+	@Autowired
+	private DadosAutenticacaoMLRepository dadosAutenticacaoMLRepository;
+	
+	private void obterPadrao(Long idEstabelecimento) {
+		// TODO Auto-generated method stub
+
+	}
+}

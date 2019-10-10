@@ -1,0 +1,5 @@
+package br.com.magmatecnologia.entities.interfaces;
+
+public interface EntidadeAuditavelTemporalmente {
+	
+}

@@ -1,0 +1,8 @@
+package br.com.magmatecnologia.entities.listeners;
+
+import java.time.LocalDateTime;
+
+public interface EntidadeAuditavelTemporalmenteListener {
+	public void setDataHoraInclusao(LocalDateTime dataHoraInclusao);
+	public void setDataHoraAlteracao(LocalDateTime dataHoraAlteracao);
+}

@@ -1,0 +1,20 @@
+package br.com.magmatecnologia.entities;
+
+import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
+import javax.persistence.MapsId;
+import javax.persistence.OneToOne;
+import javax.persistence.Table;
+
+import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmente;
+
+@Entity
+@Table
+public class ConfiguracaoQuantidadeMinima extends EntidadeLogicamenteDeletavelEAuditavelTemporalmente{
+
+	@OneToOne
+	@JoinColumn(nullable = false)
+	@MapsId
+	public ClasseProduto classeProduto;
+	
+}

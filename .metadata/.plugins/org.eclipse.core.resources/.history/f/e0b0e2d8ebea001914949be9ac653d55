@@ -1,0 +1,10 @@
+package br.com.magmatecnologia.restlayer;
+
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class AutenticacaoController {
+
+	
+	
+}

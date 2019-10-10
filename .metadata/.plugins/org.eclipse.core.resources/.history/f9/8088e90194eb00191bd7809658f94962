@@ -1,0 +1,27 @@
+spring:
+  cloud:
+    config:
+      uri:
+      - http://localhost:8000
+      
+ application:
+    name: 
+  datasource:
+    initialization-mode: always
+    platform: postgres
+    url: jdbc:postgresql://salt.db.elephantsql.com:5432/nyypjjba
+    username: nyypjjba
+    password: wFD3-aIvDtqkPN9PDCm7VfGmAKOljDUt
+  jpa:
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+server:
+  port: 0

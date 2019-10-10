@@ -1,0 +1,8 @@
+package br.com.magmatecnologia.entities.interfaces;
+
+import java.time.LocalDateTime;
+
+public interface EntidadeAuditavelSubjetivamente {
+	public void setDataHoraInclusao(LocalDateTime dataHoraInclusao);
+	public void setDataHoraAlteracao(LocalDateTime dataHoraAlteracao);
+}

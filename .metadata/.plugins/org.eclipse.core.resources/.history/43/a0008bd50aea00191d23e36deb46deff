@@ -1,0 +1,22 @@
+package br.com.magmatecnologia.entities;
+
+import javax.persistence.Column;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+
+import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmente;
+
+public class Estabelecimento extends EntidadeLogicamenteDeletavelEAuditavelTemporalmente{
+	@Id
+	@Column
+	@GeneratedValue(strategy = GenerationType.SEQUENCE)
+	private Long id;
+	
+	@Column(nullable = false)
+	public String cnpj;
+	
+	@Column(nullable = false)
+	public String codigoUnico;
+	
+}

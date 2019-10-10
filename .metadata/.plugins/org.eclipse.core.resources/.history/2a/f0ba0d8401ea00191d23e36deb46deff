@@ -1,0 +1,11 @@
+package br.com.magmatecnologia.entities;
+
+import javax.persistence.OneToOne;
+
+import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmente;
+
+public class Produto extends EntidadeLogicamenteDeletavelEAuditavelTemporalmente{
+	
+	@OneToOne(mappedBy = "produto")
+	private SaidaProduto saida;
+}

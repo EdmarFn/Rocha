@@ -1,0 +1,28 @@
+spring:
+  cloud:
+    config:
+      uri:
+      - http://localhost:8000
+  application:
+    name: rk-ms-central-estoque
+
+  datasource:
+    initialization-mode: always
+    platform: postgres
+    url: jdbc:postgresql://salt.db.elephantsql.com:5432/nqzzdrgg
+    username: nqzzdrgg
+    password: lJbsdqyA2IOjfw9WUH8DPeNSp8vYK5uZ
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+server:
+  port: 0
+  

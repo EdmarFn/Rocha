@@ -1,0 +1,33 @@
+package br.com.magmatecnologia.servicelayertest;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Bean;
+import org.springframework.test.context.junit4.SpringRunner;
+
+import br.com.magmatecnologia.services.AutenticacaoMLService;
+import br.com.magmatecnologia.services.DadosAutenticacaoMLService;
+
+@RunWith(SpringRunner.class)
+//@SpringBootTest
+public class AutenticacaoMLServiceTests {
+	
+	 @TestConfiguration
+	    static class EmployeeServiceImplTestContextConfiguration {
+	  
+	        @Bean
+	        public AutenticacaoMLService autenticacaoMLService() {
+	            return new AutenticacaoMLService();
+	        }
+	    }
+	 
+	@MockBean
+	private DadosAutenticacaoMLService dadosAutenticacaoMLService;
+	
+	@Test
+	public void contextLoads() {
+	}
+
+}

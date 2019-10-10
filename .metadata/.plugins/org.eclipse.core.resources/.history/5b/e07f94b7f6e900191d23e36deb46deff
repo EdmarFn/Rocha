@@ -1,0 +1,22 @@
+package br.com.magmatecnologia.entities.superclasses;
+
+import java.time.LocalDateTime;
+
+import javax.persistence.Column;
+import javax.persistence.MappedSuperclass;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
+
+@MappedSuperclass
+public class EntidadeLogicamenteDeletavelEAuditavelTemporalmente {
+	
+	@Column
+	@JsonProperty(access = Access.READ_ONLY)
+	private LocalDateTime dataHoraInclusao;
+	
+	@Column
+	@JsonProperty(access = Access.READ_ONLY)
+	private LocalDateTime dataHoraAlteracao;
+	
+}

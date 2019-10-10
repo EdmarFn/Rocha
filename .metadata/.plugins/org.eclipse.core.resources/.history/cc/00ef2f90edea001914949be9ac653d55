@@ -1,0 +1,17 @@
+package br.com.magmatecnologia.restlayer;
+
+import javax.servlet.http.HttpServletResponse;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class AutenticacaoController {
+
+	@GetMapping(path = "/autenticacao")
+	public void method(HttpServletResponse httpServletResponse) {
+	    httpServletResponse.setHeader("Location", projectUrl);
+	    httpServletResponse.setStatus(302);
+	}
+	
+}

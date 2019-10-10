@@ -1,0 +1,6 @@
+package br.com.magmatecnologia.repositories;
+
+public class SolicitacaoPublicacaoProdutoRepository
+		extends EntidadeLogicamenteDeletavelRepository<SolicitacaoPublicacaoProduto, Long> {
+
+}

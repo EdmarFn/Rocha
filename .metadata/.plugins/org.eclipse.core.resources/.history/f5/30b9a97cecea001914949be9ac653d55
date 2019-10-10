@@ -1,0 +1,8 @@
+package br.com.magmatecnologia.properties;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+@ConfigurationProperties
+public class DadosAutenticacaoSistemaMLProperties {
+
+}

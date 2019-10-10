@@ -1,0 +1,18 @@
+package br.com.magmatecnologia.entities.superclasses;
+
+import javax.persistence.MappedSuperclass;
+
+@MappedSuperclass
+public class EntidadeLogicamenteDeletavel {
+	private Boolean flagAtivo;
+
+	public Boolean getFlagAtivo() {
+		return flagAtivo;
+	}
+
+	public void setFlagAtivo(Boolean flagAtivo) {
+		this.flagAtivo = flagAtivo;
+	}
+	
+	
+}

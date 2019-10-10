@@ -1,0 +1,34 @@
+package br.com.magmatecnologia.services;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import br.com.magmatecnologia.entities.DadosAutenticacaoML;
+import io.swagger.client.ApiClient;
+import io.swagger.client.ApiException;
+import io.swagger.client.api.DefaultApi;
+import io.swagger.client.model.AccessToken;
+
+@Service
+public class AutenticacaoMLService {
+	
+	@Autowired
+	private DadosAutenticacaoMLService dadosAutenticacaoMLService;
+	
+	private final DefaultApi api = new DefaultApi();
+	
+	public AccessToken obterAccessToken(Long idEstabelecimento) {
+		DadosAutenticacaoML dadosAutenticacao = dadosAutenticacaoMLService.obterPadrao(idEstabelecimento);
+		DefaultApi api = new DefaultApi(new ApiClient(), dadosAutenticacao.getClientId(), dadosAutenticacao.getSecretKey());
+        String code = "rk-ms-central-mercadolivre";
+        try {
+			AccessToken response = api.authorize(code, "localhost");
+			return response;
+		} catch (ApiException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+        
+        return null;
+	}
+}

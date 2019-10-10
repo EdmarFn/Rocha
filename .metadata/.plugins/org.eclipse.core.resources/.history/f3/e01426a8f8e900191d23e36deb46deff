@@ -1,0 +1,24 @@
+package br.com.magmatecnologia.repositories.superinterfaces;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.CrudRepository;
+
+import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavel;
+
+public interface EntidadeLogicamenteDeletavelCrudRepository<T extends EntidadeLogicamenteDeletavel, ID> extends CrudRepository<T, ID>{
+	@Override
+	@Query("select e from #{#entityName} e where e.flagAtivo=true")
+	public List<T> findAll();
+
+	//Look up deleted entities
+	@Query("select e from #{#entityName} e where e.deleteFlag=true")
+	public List<T> recycleBin(); 
+
+	//Soft delete.
+	@Query("update #{#entityName} e set e.deleteFlag=true where e.id=?1")
+	@Modifying
+	public void softDelete(String id); 
+}

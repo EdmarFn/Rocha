@@ -1,0 +1,22 @@
+package br.com.magmatecnologia.entities.listeners;
+
+import java.time.LocalDateTime;
+
+import javax.persistence.PrePersist;
+import javax.persistence.PreUpdate;
+
+import br.com.magmatecnologia.entities.interfaces.EntidadeAuditavelSubjetivamente;
+import br.com.magmatecnologia.entities.interfaces.EntidadeAuditavelTemporalmente;
+
+public class EntidadeAuditavelSubjetivamenteListener {
+
+	@PrePersist
+	void definirDaraHoraInclusao(EntidadeAuditavelSubjetivamente entidade) {
+		entidade.setEmailResponsavelInclusao("teste");
+	}
+	
+	@PreUpdate
+	void definirDaraHoraAlteracao(EntidadeAuditavelSubjetivamente entidade) {
+		entidade.setEmailResponsavelAlteracao("teste");
+	}
+}

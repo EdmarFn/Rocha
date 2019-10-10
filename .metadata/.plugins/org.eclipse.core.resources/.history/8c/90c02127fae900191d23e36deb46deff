@@ -1,0 +1,5 @@
+package br.com.magmatecnologia.repositories;
+
+public interface ClasseProdutoRepository {
+
+}

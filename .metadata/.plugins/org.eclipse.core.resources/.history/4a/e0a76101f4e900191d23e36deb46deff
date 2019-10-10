@@ -1,0 +1,27 @@
+package br.com.magmatecnologia.entities;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
+
+@Entity
+@Table
+public class ClasseProduto {
+	
+	@Id
+	@Column
+	@GeneratedValue(strategy = GenerationType.SEQUENCE)
+	public Long id;
+	
+	@Column(nullable = false)
+	public String nome;
+	
+	@ManyToOne
+	@JoinColumn(nullable = true)
+	public ClasseProduto classeProdutoSuperior;
+}

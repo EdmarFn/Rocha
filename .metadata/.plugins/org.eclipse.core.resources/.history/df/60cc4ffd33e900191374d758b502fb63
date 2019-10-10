@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: rk-zuul-server
+    
+  cloud:
+    config:
+      uri: 

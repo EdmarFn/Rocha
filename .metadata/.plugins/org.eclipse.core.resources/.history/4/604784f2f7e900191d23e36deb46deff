@@ -1,0 +1,9 @@
+package br.com.magmatecnologia.repositories.superinterfaces;
+
+import org.springframework.data.repository.CrudRepository;
+
+import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavel;
+
+public abstract interface EntidadeLogicamenteDeletavelCrudRepository extends CrudRepository<EntidadeLogicamenteDeletavel, T>{
+
+}

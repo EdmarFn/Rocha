@@ -1,0 +1,88 @@
+package br.com.magmatecnologia.entities;
+
+import java.time.LocalDateTime;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.EntityListeners;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
+
+import br.com.magmatecnologia.entities.interfaces.EntidadeAuditavelTemporalmente;
+import br.com.magmatecnologia.entities.listeners.EntidadeAuditavelTemporalmenteListener;
+import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavel;
+
+@Entity
+@Table
+public class ClasseProduto extends EntidadeLogicamenteDeletavel implements EntidadeAuditavelTemporalmente{
+	
+	@Id
+	@Column
+	@GeneratedValue(strategy = GenerationType.SEQUENCE)
+	private Long id;
+	
+	@Column(nullable = false)
+	private String nome;
+	
+	@ManyToOne
+	@JoinColumn(nullable = true)
+	private ClasseProduto classeProdutoSuperior;
+	
+	@Column
+	@JsonProperty(access = Access.READ_ONLY)
+	private LocalDateTime dataHoraInclusao;
+	
+	@Column
+	@JsonProperty(access = Access.READ_ONLY)
+	private LocalDateTime dataHoraAlteracao;
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getNome() {
+		return nome;
+	}
+
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
+
+	public ClasseProduto getClasseProdutoSuperior() {
+		return classeProdutoSuperior;
+	}
+
+	public void setClasseProdutoSuperior(ClasseProduto classeProdutoSuperior) {
+		this.classeProdutoSuperior = classeProdutoSuperior;
+	}
+
+	public LocalDateTime getDataHoraInclusao() {
+		return dataHoraInclusao;
+	}
+
+	public void setDataHoraInclusao(LocalDateTime dataHoraInclusao) {
+		this.dataHoraInclusao = dataHoraInclusao;
+	}
+
+	public LocalDateTime getDataHoraAlteracao() {
+		return dataHoraAlteracao;
+	}
+
+	public void setDataHoraAlteracao(LocalDateTime dataHoraAlteracao) {
+		this.dataHoraAlteracao = dataHoraAlteracao;
+	}
+	
+	
+	
+}

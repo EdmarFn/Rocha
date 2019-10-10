@@ -1,0 +1,47 @@
+package br.com.magmatecnologia.services;
+
+import java.io.UnsupportedEncodingException;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import br.com.magmatecnologia.entities.DadosAutenticacaoML;
+import io.swagger.client.ApiClient;
+import io.swagger.client.ApiException;
+import io.swagger.client.Configuration.AuthUrls;
+import io.swagger.client.api.DefaultApi;
+import io.swagger.client.model.AccessToken;
+
+@Service
+public class AutenticacaoMLService {
+	
+	@Autowired
+	private DadosAutenticacaoMLService dadosAutenticacaoMLService;
+	
+	private final DefaultApi api = new DefaultApi();
+	
+	public AccessToken obterAccessToken(Long idEstabelecimento) {
+		DadosAutenticacaoML dadosAutenticacao = dadosAutenticacaoMLService.obterPadrao(idEstabelecimento);
+		Long clientId = dadosAutenticacao.getClientId();
+		String secretKey = dadosAutenticacao.getSecretKey();
+		DefaultApi api = new DefaultApi(new ApiClient(), clientId, secretKey);
+        try {
+			AccessToken response = api.authorize(getAuthUrl(clientId, secretKey), "http://localhost:8080");
+			return response;
+		} catch (ApiException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (UnsupportedEncodingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+        
+        return null;
+	}
+	
+	private static String getAuthUrl(Long clientId, String clientSecret) throws UnsupportedEncodingException, ApiException {
+        DefaultApi api = new DefaultApi(new ApiClient(), clientId, clientSecret);
+        String response = api.getAuthUrl("http://localhost:8080", AuthUrls.MLB);
+        return response;
+	}
+}

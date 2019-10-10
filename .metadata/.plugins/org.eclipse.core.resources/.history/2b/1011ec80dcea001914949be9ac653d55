@@ -1,0 +1,11 @@
+package br.com.magmatecnologia.repositories;
+
+import java.util.List;
+
+import br.com.magmatecnologia.entities.Estabelecimento;
+import br.com.magmatecnologia.entities.SolicitacaoPublicacaoProduto;
+import br.com.magmatecnologia.repositories.superinterfaces.EntidadeLogicamenteDeletavelRepository;
+
+public interface SolicitacaoPublicacaoProdutoRepository
+		extends EntidadeLogicamenteDeletavelRepository<SolicitacaoPublicacaoProduto, Long> {
+}

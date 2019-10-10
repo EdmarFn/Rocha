@@ -1,0 +1,13 @@
+package br.com.magmatecnologia.services;
+
+import org.springframework.stereotype.Service;
+
+import br.com.magmatecnologia.entities.Estabelecimento;
+
+@Service
+public class AutenticacaoMLService {
+	private void autenticar(Estabelecimento estabelecimento) {
+		// TODO Auto-generated method stub
+
+	}
+}

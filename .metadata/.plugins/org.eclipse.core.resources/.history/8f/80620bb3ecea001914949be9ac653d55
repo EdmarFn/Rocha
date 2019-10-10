@@ -1,0 +1,9 @@
+package br.com.magmatecnologia.properties;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+@ConfigurationProperties(prefix="meliConfig")
+public class DadosAutenticacaoSistema {
+	private String clientId;
+	private String secretKey;
+}

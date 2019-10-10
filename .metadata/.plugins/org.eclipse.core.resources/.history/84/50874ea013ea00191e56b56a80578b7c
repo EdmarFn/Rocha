@@ -1,0 +1,8 @@
+package br.com.magmatecnologia.repositories;
+
+public class Snippet {
+	public static void main(String[] args) {
+		br.com.magmatecnologia.repositories.superinterfaces
+	}
+}
+

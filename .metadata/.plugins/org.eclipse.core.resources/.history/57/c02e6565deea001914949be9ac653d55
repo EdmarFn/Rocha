@@ -1,0 +1,18 @@
+package br.com.magmatecnologia.services;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import br.com.magmatecnologia.entities.DadosAutenticacaoML;
+
+@Service
+public class AutenticacaoMLService {
+	
+	@Autowired
+	private DadosAutenticacaoMLService dadosAutenticacaoMLService;
+	
+	private void autenticar(Long idEstabelecimento) {
+		DadosAutenticacaoML dadosAutenticacao = dadosAutenticacaoMLService.obterPadrao(idEstabelecimento);
+		
+	}
+}

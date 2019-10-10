@@ -1,0 +1,29 @@
+package br.com.magmatecnologia.entities.validators;
+
+import org.springframework.validation.Errors;
+import org.springframework.validation.ValidationUtils;
+import org.springframework.validation.Validator;
+
+import br.com.magmatecnologia.entities.Estabelecimento;
+
+public class EstabelecimentoValidator implements Validator{
+
+	@Override
+	public boolean supports(Class<?> clazz) {
+		return EstabelecimentoValidator.class.equals(clazz);
+	}
+
+	@Override
+	public void validate(Object obj, Errors e) {
+		
+		ValidationUtils.rejectIfEmpty(e, Estabelecimento.Fields.cnpj, Estabelecimento.Fields.cnpj + ".empty");
+		ValidationUtils.rejectIfEmpty(e, Estabelecimento.Fields.codigo, Estabelecimento.Fields.codigo + ".empty");
+        Person p = (Person) obj;
+        if (p.getAge() < 0) {
+            e.rejectValue("age", "negativevalue");
+        } else if (p.getAge() > 110) {
+            e.rejectValue("age", "too.darn.old");
+        }		
+	}
+
+}

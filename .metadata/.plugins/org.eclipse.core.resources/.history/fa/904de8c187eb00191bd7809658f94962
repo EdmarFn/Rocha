@@ -1,0 +1,8 @@
+package br.com.mtec.repositorylayer;
+
+import br.com.magmatecnologia.entities.Estabelecimento;
+import br.com.magmatecnologia.repositories.superinterfaces.EntidadeLogicamenteDeletavelRepository;
+
+public interface EstabelecimentoRepository extends EntidadeLogicamenteDeletavelRepository<Estabelecimento, Long>{
+
+}
