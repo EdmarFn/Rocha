@@ -1,0 +1,3 @@
+[submodule "front/rk-mf-central-estoque/src/commons"]
+	path = front/rk-mf-central-estoque/src/commons
+	url = https://EdmarJr:ed020893@bitbucket.org/magmatecnologia/arqfront-utils

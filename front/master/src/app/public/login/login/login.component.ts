@@ -1,0 +1,32 @@
+import { Component, OnInit } from '@angular/core';
+import { Validators, FormGroup, FormBuilder } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.sass']
+})
+export class LoginComponent implements OnInit{
+  
+
+  public loginForm: FormGroup;
+  public GOOGLE_AUTH_URL = '';
+  public urlToRedirectAfterLogin = window.location.origin + '/centrais';
+  
+  title = 'Rocha';
+  
+  constructor(private formBuilder: FormBuilder, private route: ActivatedRoute) {
+
+  }
+
+  ngOnInit(): void {
+    this.loginForm = this.formBuilder.group({
+      userName: ['', Validators.required],
+      password: ['', Validators.required]
+    });
+    const currentUrlParam = this.route.snapshot.queryParamMap.get('currentUrl');
+    this.urlToRedirectAfterLogin = currentUrlParam ? currentUrlParam : this.urlToRedirectAfterLogin;
+  }
+}
+

@@ -1,0 +1,19 @@
+atualizar angular última versão:
+	npm uninstall -g angular-cli
+	npm cache clean or npm cache verify #(if npm > 5)
+	npm install -g @angular/cli@lates
+
+
+ng new nomeDoMicroFront
+npm install primeng --save
+npm install primeicons --save
+
+
+adicionar no html padrão:
+	<link rel="stylesheet" type="text/css" href="/node_modules/primeicons/primeicons.css" />
+	<link rel="stylesheet" type="text/css" href="/node_modules/primeng/resources/themes/nova-light/theme.css" />
+	<link rel="stylesheet" type="text/css" href="/node_modules/primeng/resources/primeng.min.css" />
+
+npm install mtec-auto-message-generic --save
+npm install mtec-generic-message-loading --save
+npm install @mtec/mtec-simple-table-generic --save
