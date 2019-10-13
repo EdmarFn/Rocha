@@ -9,9 +9,12 @@ spring:
   datasource:
     initialization-mode: always
     platform: postgres
-    url: jdbc:postgresql://salt.db.elephantsql.com:5432/nqzzdrgg
-    username: nqzzdrgg
-    password: lJbsdqyA2IOjfw9WUH8DPeNSp8vYK5uZ
+#    url: jdbc:postgresql://salt.db.elephantsql.com:5432/nqzzdrgg
+#    username: nqzzdrgg
+#    password: lJbsdqyA2IOjfw9WUH8DPeNSp8vYK5uZ
+    url: jdbc:postgresql://localhost:5432/rk_ms_central_estoque
+    username: postgres
+    password: 123456
   jpa:
     hibernate:
       ddl-auto: update
@@ -25,4 +28,6 @@ spring:
 
 server:
   port: 0
+  tomcat:
+    max-threads: 1
   

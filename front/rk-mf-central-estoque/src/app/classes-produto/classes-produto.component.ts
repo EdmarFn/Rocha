@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ClassesProdutoService } from './services/classes-produto.service';
+import { ConfiguracaoColuna } from '@mtec/mtec-simple-table-generic';
 
 @Component({
   selector: 'app-classes-produto',
@@ -7,9 +9,18 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ClassesProdutoComponent implements OnInit {
 
-  constructor() { }
+  public configuracoesColunas: Array<ConfiguracaoColuna> = new Array<ConfiguracaoColuna>();
+
+  constructor(public classesProdutoService: ClassesProdutoService) { }
 
   ngOnInit() {
   }
+
+
+  carregarConfiguracoesColunas() {
+    this.configuracoesColunas.push(new ConfiguracaoColuna('codigoGrupo', 'Grupo', true, 'string'));
+  }
+
+
 
 }

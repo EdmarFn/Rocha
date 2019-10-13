@@ -1,0 +1,23 @@
+import { Injectable, Inject } from '@angular/core';
+import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
+import { ClasseProduto } from 'src/app/specific-commons/entities/classe-produto';
+import { HttpClient } from '@angular/common/http';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ClassesProdutoService extends SpringBootService<ClasseProduto>{
+  public obterNomeRecurso(): String {
+    return 'classesProduto';
+    
+    // throw new Error("Method not implemented.");
+  }
+  protected criarNovoT(): ClasseProduto {
+    return new ClasseProduto();
+  }
+
+  constructor(@Inject('urlCentralEstoque') protected urlCentralEstoque: string, protected httpClient: HttpClient) { 
+    super(urlCentralEstoque, httpClient);
+
+  }
+}

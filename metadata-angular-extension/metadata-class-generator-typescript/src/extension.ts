@@ -1,0 +1,255 @@
+// The module 'vscode' contains the VS Code extensibility API
+// Import the module and reference it with the alias vscode in your code below
+import * as vscode from 'vscode';
+import * as fs from 'fs';
+import * as path from 'path';
+
+interface Configuracao {
+	pathsToInspect: string[];
+	markAboveClassToInspect: string;
+	timeToInspect: number;
+	pathOfMetadataClass: string;
+
+}
+
+interface ClasseEncontrada {
+	nome: string;
+	posicaoInicialConteudo: number;
+	posicaoFinalConteudo: number;
+
+}
+// this method is called when your extension is activated
+// your extension is activated the very first time the command is executed
+export function activate(context: vscode.ExtensionContext) {
+	
+
+	
+		
+
+
+	
+	const enderecoToInspect = 'C:\\Desenvolvimento\\Projetos\\Java\\rocha\\front\\rk-mf-central-estoque\\src\\app\\specific-commons\\entities';
+	
+	// console.log(teste);
+	// Use the console to output diagnostic information (console.log) and errors (console.error)
+	// This line of code will only be executed once when your extension is activated
+	console.log('Congratulations, your extension "metadata-class-generator-typescript" is now active!');
+	
+	
+
+	
+	
+	// vscode.workspace.findFiles()
+	
+
+	// The command has been defined in the package.json file
+	// Now provide the implementation of the command with registerCommand
+	// The commandId parameter must match the command field in package.json
+	let disposable = vscode.commands.registerCommand('extension.generateMetadata', () => {
+		// The code you place here will be executed every time your command is executed
+
+		// Display a message box to the user
+		const promise = gravarMetadados();
+	});
+
+	context.subscriptions.push(disposable);
+}
+
+function gravarMetadados() {
+	return loadConfiguration().then(configuracao => {
+		// configuracao.pathsToInspect = [enderecoToInspect];
+		const promiseDescricaoDasClasses: Promise<Array<string>> = getDescriptionOfClassesMarked(configuracao.pathsToInspect[0], configuracao.markAboveClassToInspect);
+		promiseDescricaoDasClasses.then(descricaoDasClasse => {
+			let contentOfMetadataFile = '';
+			contentOfMetadataFile += 'class Metadata {';
+			contentOfMetadataFile += 'static Class: {';
+			contentOfMetadataFile += descricaoDasClasse.join(',');
+			contentOfMetadataFile += '}';
+			contentOfMetadataFile += '}';
+			fs.writeFile(configuracao.pathOfMetadataClass, contentOfMetadataFile, (error => {
+				if(error) {
+                    throw error;
+                } else {
+                    vscode.window.showInformationMessage('Metadados gerados com sucesso');
+                }
+			}));
+		});
+	});
+}
+
+function getDescriptionOfClassesMarked(enderecoToInspect: string, markToFind: string): Promise<string[]> {
+	return walkAsync(enderecoToInspect, []).then((pathFiles: String[]) => {
+		const descricoesDeClassesEncontradasNosArquivos = new Array<string>();
+		const promises = new Array<Promise<string>>();
+		pathFiles.forEach(pathFile => {
+			const promiseDescricaoPropriedadesClasse = new Promise<string>((resolve, reject) => {
+				fs.readFile(pathFile + '', (error, data) => {
+					if (error) {
+					}
+					else {
+						const conteudoFile = data.toString();
+						const classesEncontradasNoArquivo = getClassesBuscadas(conteudoFile, markToFind);
+						const propriedades = new Array<string>();
+						classesEncontradasNoArquivo.forEach(classe => {
+							if (classe.posicaoFinalConteudo) {
+								propriedades.push(descreverPropriedadesDaClasse(classe as ClasseEncontrada, conteudoFile));
+							}
+						});
+						resolve(propriedades.join(','));
+					}
+				});
+			});
+			promises.push(promiseDescricaoPropriedadesClasse);
+			
+		});
+		return Promise.all(promises).then(responses => {
+			responses.forEach(response => {
+				if(response !== '') {
+					descricoesDeClassesEncontradasNosArquivos.push(response);
+				}
+			});
+			return descricoesDeClassesEncontradasNosArquivos;
+		})
+	});
+}
+
+function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: string) {
+	let propriedades = classe.nome + ': {';
+	propriedades += 'Fields' + ': {';
+	let regexp = /([A-z]+)[\s]*:[\s]*([A-z]+)[\s]*[;=]/g;
+	let match = null;
+	
+		let isFirsIterate = true;
+		while ((match = regexp.exec(conteudoFile.substring(classe.posicaoInicialConteudo, classe.posicaoFinalConteudo))) != null) {
+			if (!isFirsIterate) {
+				propriedades += ", ";
+			}
+			else {
+				isFirsIterate = false;
+			}
+			const nomeDaVariavel = match[1];
+			propriedades += nomeDaVariavel + ": {";
+			propriedades += 'name: ' + '\'' + nomeDaVariavel + '\', ';
+			propriedades += 'type: ' + '\'' + match[2] + '\'';
+			propriedades += "}";
+		}
+	propriedades += '}';
+	propriedades += '}';
+	return propriedades;
+}
+
+ function walkAsync(dir: string, filelist = new Array<String>()) {
+	return new Promise<Array<String>>((resolve, reject) => {
+		const files = fs.readdirSync(dir);
+		files.forEach(function(file) {
+		  if (fs.statSync(path.join(dir, file)).isDirectory()) {
+			filelist = walkSync(path.join(dir, file), filelist);
+		  }
+		  else {
+			filelist.push(dir + path.sep + file);
+		  }
+		});
+		resolve(filelist);
+	});
+  }
+
+  function walkSync(dir: string, filelist = new Array<String>()) {
+		const files = fs.readdirSync(dir);
+		files.forEach(function(file) {
+		  if (fs.statSync(path.join(dir, file)).isDirectory()) {
+			filelist = walkSync(path.join(dir, file), filelist);
+		  }
+		  else {
+			filelist.push(dir + path.sep + file);
+		  }
+		});
+		return filelist;
+  }
+
+
+
+function getClassesBuscadas(conteudoFile: string, markToFind: string) {
+	let regexp = new RegExp(markToFind + '((?!{|:).|[\r\t\n])*class ([A-Za-z_$][A-Za-z_$0-9]*)((?!{).|[\r\t\n])*([{])', 'g');
+	let match = null;
+	const classesEncontradas = [];
+	while((match =regexp.exec(conteudoFile)) != null) {
+		const posicaoInicialDoConteudoDeUmaClasseMatched = match.index + match[0].length;
+		let posicaoFinalDoConteudoDeUmaClasseMatched = null;
+		let conteudoTemp = conteudoFile.substring(posicaoInicialDoConteudoDeUmaClasseMatched, conteudoFile.length);
+		
+		let matchChaves = null;
+		let regexpToFindLastChave = /((?!{|}).|[\t\r\n])*([}{])/g;
+		
+
+		let chavesFechamentoQueDevemSerEncontradasAntesDeSerADaClasse = 0;
+		while((matchChaves =regexpToFindLastChave.exec(conteudoTemp)) != null) {
+			// console.log(matchChaves);
+			if(matchChaves[2] === '}') {
+				if(chavesFechamentoQueDevemSerEncontradasAntesDeSerADaClasse === 0) {
+					posicaoFinalDoConteudoDeUmaClasseMatched = posicaoInicialDoConteudoDeUmaClasseMatched + matchChaves.index + matchChaves[0].length;
+					break;
+				} else {
+					chavesFechamentoQueDevemSerEncontradasAntesDeSerADaClasse--;
+				}
+			} else if(matchChaves[2] === '{') {
+				chavesFechamentoQueDevemSerEncontradasAntesDeSerADaClasse++;
+			} else {
+				throw new Error("Fluxo inesperado");
+			}
+
+		}
+
+		classesEncontradas.push({nome: match[2], posicaoInicialConteudo: posicaoInicialDoConteudoDeUmaClasseMatched, posicaoFinalConteudo: posicaoFinalDoConteudoDeUmaClasseMatched});
+	}
+
+
+	return classesEncontradas;
+	
+}
+
+
+
+function loadConfiguration() {
+
+	const configuracoesPadrao: Configuracao = {
+		pathsToInspect: [],
+		/* example: Component, Service, if its empty,
+		go inspect all*/
+		markAboveClassToInspect: '//@Test',
+		/* time is in seconds. */
+		timeToInspect: 10,
+		pathOfMetadataClass: './metadata.ts'
+	};
+
+
+	return new Promise<Configuracao>((resolve, reject) => {
+		if(!vscode.workspace.workspaceFolders) {
+			throw new Error('Um workspace deve ser selecionado');
+		}
+		const enderecoPastaRaiz = vscode.workspace.workspaceFolders[0].uri.fsPath;
+		configuracoesPadrao.pathsToInspect.push(enderecoPastaRaiz);
+		configuracoesPadrao.pathOfMetadataClass = enderecoPastaRaiz + path.sep + 'metadata.ts';
+	const enderecoArquivoDeConfiguracoesMetadataGenerator = enderecoPastaRaiz + '/metadata-generator-typescript.config.json';
+	fs.readFile(enderecoArquivoDeConfiguracoesMetadataGenerator, (err, data) => {
+		if (err && (err as any).errno === -4058) {
+			fs.writeFile(enderecoArquivoDeConfiguracoesMetadataGenerator, JSON.stringify(configuracoesPadrao), (error) => {
+				if(!error) {
+					resolve(configuracoesPadrao);
+					throw new Error('Houve um problema na hora de salvar o arquivo de configuração!');
+				} else {
+					resolve(configuracoesPadrao);
+				}
+			});
+		} else if(err) {
+			reject(err);
+		} else {
+			resolve(JSON.parse(data.toString()));
+		}
+		
+	});
+	});
+}
+
+// this method is called when your extension is deactivated
+export function deactivate() {}
+ 
