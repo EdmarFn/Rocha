@@ -14,11 +14,14 @@ export class ClassesProdutoComponent implements OnInit {
   constructor(public classesProdutoService: ClassesProdutoService) { }
 
   ngOnInit() {
+
+    this.carregarConfiguracoesColunas();
   }
 
 
   carregarConfiguracoesColunas() {
-    this.configuracoesColunas.push(new ConfiguracaoColuna('codigoGrupo', 'Grupo', true, 'string'));
+    this.configuracoesColunas.push(new ConfiguracaoColuna(Metadata.Class.ClasseProduto.Fields.id.name, Metadata.Class.ClasseProduto.Fields.id.name, true, 'string'));
+    this.configuracoesColunas.push(new ConfiguracaoColuna(Metadata.Class.ClasseProduto.Fields.nome.name, Metadata.Class.ClasseProduto.Fields.nome.name, true, 'string'));
   }
 
 
