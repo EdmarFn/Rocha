@@ -32,6 +32,24 @@ public class RkMsCentralEstoqueApplication {
 			inserirClasseProduto("Teste1");
 			inserirClasseProduto("Teste2");
 			inserirClasseProduto("Teste3");
+			inserirClasseProduto("Teste4");
+			inserirClasseProduto("Teste5");
+			inserirClasseProduto("Teste6");
+			inserirClasseProduto("Teste7");
+			inserirClasseProduto("Teste8");
+			inserirClasseProduto("Teste9");
+			inserirClasseProduto("Teste10");
+			inserirClasseProduto("Teste11");
+			inserirClasseProduto("Teste12");
+			inserirClasseProduto("Teste13");
+			inserirClasseProduto("Teste14");
+			inserirClasseProduto("Teste15");
+			inserirClasseProduto("Teste10");
+			inserirClasseProduto("Teste11");
+			inserirClasseProduto("Teste12");
+			inserirClasseProduto("Teste13");
+			inserirClasseProduto("Teste14");
+			inserirClasseProduto("Teste15");
 		}
 
 		private void inserirClasseProduto(String nome) {

@@ -58,15 +58,15 @@ export function activate(context: vscode.ExtensionContext) {
 function gravarMetadados() {
 	return loadConfiguration().then(configuracao => {
 		// configuracao.pathsToInspect = [enderecoToInspect];
-		const promiseDescricaoDasClasses: Promise<Array<string>> = getDescriptionOfClassesMarked(configuracao.pathsToInspect[0], configuracao.markAboveClassToInspect);
+		const promiseDescricaoDasClasses: Promise<Array<string>> = getDescriptionOfClassesMarked(obterEnderecoPastaRaiz() + configuracao.pathsToInspect[0], configuracao.markAboveClassToInspect);
 		promiseDescricaoDasClasses.then(descricaoDasClasse => {
 			let contentOfMetadataFile = '';
-			contentOfMetadataFile += 'class Metadata {';
-			contentOfMetadataFile += 'static Class: {';
+			contentOfMetadataFile += 'export class Metadata {';
+			contentOfMetadataFile += 'static Classes = {';
 			contentOfMetadataFile += descricaoDasClasse.join(',');
 			contentOfMetadataFile += '}';
 			contentOfMetadataFile += '}';
-			fs.writeFile(configuracao.pathOfMetadataClass, contentOfMetadataFile, (error => {
+			fs.writeFile(obterEnderecoPastaRaiz() + path.sep + configuracao.pathOfMetadataClass, contentOfMetadataFile, (error => {
 				if(error) {
                     throw error;
                 } else {
@@ -226,10 +226,10 @@ function loadConfiguration() {
 		if(!vscode.workspace.workspaceFolders) {
 			throw new Error('Um workspace deve ser selecionado');
 		}
-		const enderecoPastaRaiz = vscode.workspace.workspaceFolders[0].uri.fsPath;
-		configuracoesPadrao.pathsToInspect.push(enderecoPastaRaiz);
-		configuracoesPadrao.pathOfMetadataClass = enderecoPastaRaiz + path.sep + 'metadata.ts';
-	const enderecoArquivoDeConfiguracoesMetadataGenerator = enderecoPastaRaiz + '/metadata-generator-typescript.config.json';
+		const enderecoPastaRaiz = obterEnderecoPastaRaiz();
+		configuracoesPadrao.pathsToInspect.push('src'+ path.sep+ 'app' + path.sep + 'entities');
+		configuracoesPadrao.pathOfMetadataClass = 'src'+ path.sep+ 'app' + path.sep + 'metadata.ts';
+	const enderecoArquivoDeConfiguracoesMetadataGenerator = enderecoPastaRaiz + path.sep + 'metadata-generator-typescript.config.json';
 	fs.readFile(enderecoArquivoDeConfiguracoesMetadataGenerator, (err, data) => {
 		if (err && (err as any).errno === -4058) {
 			fs.writeFile(enderecoArquivoDeConfiguracoesMetadataGenerator, JSON.stringify(configuracoesPadrao), (error) => {
@@ -248,6 +248,15 @@ function loadConfiguration() {
 		
 	});
 	});
+}
+
+function obterEnderecoPastaRaiz(): string {
+	if(vscode && vscode.workspace && vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders.length > 0) {
+		return vscode.workspace.workspaceFolders[0].uri.fsPath;
+	} else {
+	 throw new Error('Não foi possível obter o endereço do projeto');
+	}
+		
 }
 
 // this method is called when your extension is deactivated

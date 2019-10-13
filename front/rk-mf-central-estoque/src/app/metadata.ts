@@ -1,1 +1,1 @@
-class Metadata {static Class: {ClasseProduto: {Fields: {id: {name: 'id', type: 'number'}, idEstabelecimento: {name: 'idEstabelecimento', type: 'number'}, nome: {name: 'nome', type: 'string'}, classeProdutoSuperior: {name: 'classeProdutoSuperior', type: 'ClasseProduto'}}}}}
+export class Metadata {static Classes = {ClasseProduto: {Fields: {id: {name: 'id', type: 'number'}, idEstabelecimento: {name: 'idEstabelecimento', type: 'number'}, nome: {name: 'nome', type: 'string'}, classeProdutoSuperior: {name: 'classeProdutoSuperior', type: 'ClasseProduto'}}}}}

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ClassesProdutoService } from './services/classes-produto.service';
 import { ConfiguracaoColuna } from '@mtec/mtec-simple-table-generic';
-
+import { Metadata } from '../metadata';
 @Component({
   selector: 'app-classes-produto',
   templateUrl: './classes-produto.component.html',
@@ -20,8 +20,9 @@ export class ClassesProdutoComponent implements OnInit {
 
 
   carregarConfiguracoesColunas() {
-    this.configuracoesColunas.push(new ConfiguracaoColuna(Metadata.Class.ClasseProduto.Fields.id.name, Metadata.Class.ClasseProduto.Fields.id.name, true, 'string'));
-    this.configuracoesColunas.push(new ConfiguracaoColuna(Metadata.Class.ClasseProduto.Fields.nome.name, Metadata.Class.ClasseProduto.Fields.nome.name, true, 'string'));
+    const fieldsClasseProduto = Metadata.Classes.ClasseProduto.Fields;
+    this.configuracoesColunas.push(new ConfiguracaoColuna(fieldsClasseProduto.id.name, fieldsClasseProduto.id.name, true, 'string'));
+    this.configuracoesColunas.push(new ConfiguracaoColuna(fieldsClasseProduto.nome.name, fieldsClasseProduto.nome.name, true, 'string'));
   }
 
 
