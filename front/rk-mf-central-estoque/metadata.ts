@@ -1,0 +1,1 @@
+class Metadata {static Class: {ClasseProduto: {Fields: {id: {name: 'id', type: 'number'}, idEstabelecimento: {name: 'idEstabelecimento', type: 'number'}, nome: {name: 'nome', type: 'string'}, classeProdutoSuperior: {name: 'classeProdutoSuperior', type: 'ClasseProduto'}}}}}

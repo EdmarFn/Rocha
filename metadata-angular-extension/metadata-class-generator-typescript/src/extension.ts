@@ -169,7 +169,7 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 
 
 function getClassesBuscadas(conteudoFile: string, markToFind: string) {
-	let regexp = new RegExp(markToFind + '((?!{|:).|[\r\t\n])*class ([A-Za-z_$][A-Za-z_$0-9]*)((?!{).|[\r\t\n])*([{])', 'g');
+	let regexp = new RegExp(markToFind.replace('(','[(]').replace(')','[)]') + '((?!{|:).|[\r\t\n])*class ([A-Za-z_$][A-Za-z_$0-9]*)((?!{).|[\r\t\n])*([{])', 'g');
 	let match = null;
 	const classesEncontradas = [];
 	while((match =regexp.exec(conteudoFile)) != null) {
