@@ -17,7 +17,7 @@ import { HttpClientModule } from '@angular/common/http';
     HttpClientModule
   ],
   providers: [
-    { provide: 'urlCentralEstoque', useValue: environment.microservices.prefixoUrl + '/' + environment.microservices.centralEstoque.url }
+    { provide: 'urlCentralEstoque', useValue: environment.microservices.prefixoUrl + '/' + environment.microservices.centralEstoque.url + '/'}
   ],
   bootstrap: [AppComponent]
 })

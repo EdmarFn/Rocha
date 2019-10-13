@@ -17,3 +17,21 @@ adicionar no html padrão:
 npm install mtec-auto-message-generic --save
 npm install mtec-generic-message-loading --save
 npm install @mtec/mtec-simple-table-generic --save
+npm install @angular/cdk --save
+npm install @angular/animations --save
+npm install ng2-currency-mask --save
+npm install chart.js --save
+npm install quill --save
+
+"scripts": [
+              "node_modules/chart.js/dist/Chart.js",
+              "node_modules/quill/dist/quill.js"
+
+            ]
+			
+ "styles": [
+              "node_modules/primeicons/primeicons.css",
+              "node_modules/primeng/resources/themes/nova-light/theme.css",
+              "node_modules/primeng/resources/primeng.min.css",
+              "src/styles.scss"q
+            ],

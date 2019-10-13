@@ -7,7 +7,7 @@ export const environment = {
   microservices: {
     prefixoUrl: 'http://localhost:8180',
     centralEstoque: {
-      url: '/rk-ms-central-estoque'
+      url: 'rk-ms-central-estoque'
     }
 
   }
