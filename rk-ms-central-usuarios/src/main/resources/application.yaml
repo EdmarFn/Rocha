@@ -2,9 +2,9 @@ spring:
     application:
       name: rk-ms-central-usuarios
     datasource:
-        url: jdbc:postgresql://salt.db.elephantsql.com:5432/fnzkxiie
-        username: fnzkxiie
-        password: PsNDJacKyN7FNacBfl57R0WPexN5tMmF
+        url: jdbc:postgresql://localhost:5432/rk_ms_central_usuarios
+        username: postgres
+        password: 123456
         initialization-mode: always
         platform: postgres
 

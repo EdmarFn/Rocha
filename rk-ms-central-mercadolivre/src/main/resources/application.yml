@@ -9,9 +9,9 @@ spring:
   datasource:
     initialization-mode: always
     platform: postgres
-    url: jdbc:postgresql://salt.db.elephantsql.com:5432/nyypjjba
-    username: nyypjjba
-    password: wFD3-aIvDtqkPN9PDCm7VfGmAKOljDUt
+    url: jdbc:postgresql://localhost:5432/rk_ms_central_mercadolivre
+    username: postgres
+    password: 123456
   jpa:
     hibernate:
       ddl-auto: create

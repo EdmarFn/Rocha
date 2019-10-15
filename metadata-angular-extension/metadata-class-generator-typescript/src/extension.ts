@@ -16,6 +16,7 @@ interface ClasseEncontrada {
 	nome: string;
 	posicaoInicialConteudo: number;
 	posicaoFinalConteudo: number;
+	relativePath: string;
 
 }
 // this method is called when your extension is activated
@@ -88,7 +89,8 @@ function getDescriptionOfClassesMarked(enderecoToInspect: string, markToFind: st
 					}
 					else {
 						const conteudoFile = data.toString();
-						const classesEncontradasNoArquivo = getClassesBuscadas(conteudoFile, markToFind);
+						const relativePath = pathFile.replace(obterEnderecoPastaRaiz(), '').split('\\').join('\\\\');
+						const classesEncontradasNoArquivo = getClassesBuscadas(conteudoFile, markToFind, relativePath);
 						const propriedades = new Array<string>();
 						classesEncontradasNoArquivo.forEach(classe => {
 							if (classe.posicaoFinalConteudo) {
@@ -115,7 +117,9 @@ function getDescriptionOfClassesMarked(enderecoToInspect: string, markToFind: st
 
 function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: string) {
 	let propriedades = classe.nome + ': {';
-	propriedades += 'Fields' + ': {';
+	propriedades += 'nome' + ': \''+classe.nome +'\', ';
+	propriedades += 'relativePath' + ': \''+classe.relativePath +'\', ';
+	propriedades += 'fields' + ': {';
 	let regexp = /([A-z]+)[\s]*:[\s]*([A-z]+)[\s]*[;=]/g;
 	let match = null;
 	
@@ -168,10 +172,10 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 
 
 
-function getClassesBuscadas(conteudoFile: string, markToFind: string) {
+function getClassesBuscadas(conteudoFile: string, markToFind: string, relativePath: string) {
 	let regexp = new RegExp(markToFind.replace('(','[(]').replace(')','[)]') + '((?!{|:).|[\r\t\n])*class ([A-Za-z_$][A-Za-z_$0-9]*)((?!{).|[\r\t\n])*([{])', 'g');
 	let match = null;
-	const classesEncontradas = [];
+	const classesEncontradas = new Array<ClasseEncontrada>();
 	while((match =regexp.exec(conteudoFile)) != null) {
 		const posicaoInicialDoConteudoDeUmaClasseMatched = match.index + match[0].length;
 		let posicaoFinalDoConteudoDeUmaClasseMatched = null;
@@ -198,8 +202,9 @@ function getClassesBuscadas(conteudoFile: string, markToFind: string) {
 			}
 
 		}
-
-		classesEncontradas.push({nome: match[2], posicaoInicialConteudo: posicaoInicialDoConteudoDeUmaClasseMatched, posicaoFinalConteudo: posicaoFinalDoConteudoDeUmaClasseMatched});
+		if(posicaoFinalDoConteudoDeUmaClasseMatched != null) {
+			classesEncontradas.push({nome: match[2], posicaoInicialConteudo: posicaoInicialDoConteudoDeUmaClasseMatched, posicaoFinalConteudo: posicaoFinalDoConteudoDeUmaClasseMatched, relativePath: relativePath});
+		}
 	}
 
 

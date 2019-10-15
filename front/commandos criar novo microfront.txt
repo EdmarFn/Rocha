@@ -8,12 +8,6 @@ ng new nomeDoMicroFront
 npm install primeng --save
 npm install primeicons --save
 
-
-adicionar no html padrão:
-	<link rel="stylesheet" type="text/css" href="/node_modules/primeicons/primeicons.css" />
-	<link rel="stylesheet" type="text/css" href="/node_modules/primeng/resources/themes/nova-light/theme.css" />
-	<link rel="stylesheet" type="text/css" href="/node_modules/primeng/resources/primeng.min.css" />
-
 npm install mtec-auto-message-generic --save
 npm install mtec-generic-message-loading --save
 npm install @mtec/mtec-simple-table-generic --save
@@ -22,6 +16,7 @@ npm install @angular/animations --save
 npm install ng2-currency-mask --save
 npm install chart.js --save
 npm install quill --save
+npm install primeflex --save
 
 "scripts": [
               "node_modules/chart.js/dist/Chart.js",
@@ -33,5 +28,6 @@ npm install quill --save
               "node_modules/primeicons/primeicons.css",
               "node_modules/primeng/resources/themes/nova-light/theme.css",
               "node_modules/primeng/resources/primeng.min.css",
+			  ""node_modules/primeflex/primeflex.css"
               "src/styles.scss"q
             ],

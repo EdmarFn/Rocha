@@ -1,6 +1,6 @@
 import { Injectable, Inject } from '@angular/core';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
-import { ClasseProduto } from 'src/app/specific-commons/entities/classe-produto';
+import { ClasseProduto } from 'src/app/services-and-entities/entities/classe-produto';
 import { HttpClient } from '@angular/common/http';
 
 @Injectable({
@@ -9,14 +9,14 @@ import { HttpClient } from '@angular/common/http';
 export class ClassesProdutoService extends SpringBootService<ClasseProduto>{
   public obterNomeRecurso(): String {
     return 'classesProduto';
-    
+
     // throw new Error("Method not implemented.");
   }
-  protected criarNovoT(): ClasseProduto {
+  public criarNovoT(): ClasseProduto {
     return new ClasseProduto();
   }
 
-  constructor(@Inject('urlCentralEstoque') protected urlCentralEstoque: string, protected httpClient: HttpClient) { 
+  constructor(@Inject('urlCentralEstoque') protected urlCentralEstoque: string, protected httpClient: HttpClient) {
     super(urlCentralEstoque, httpClient);
 
   }
