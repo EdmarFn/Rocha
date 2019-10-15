@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ClassesProdutoService } from './services/classes-produto.service';
-import { ConfiguracaoColuna } from '@mtec/mtec-simple-table-generic';
+import { ConfiguracaoColuna, ConfiguracaoColunaBuilder } from '@mtec/mtec-simple-table-generic';
 import { Metadata } from '../metadata';
 @Component({
   selector: 'app-classes-produto',
@@ -14,15 +14,20 @@ export class ClassesProdutoComponent implements OnInit {
   constructor(public classesProdutoService: ClassesProdutoService) { }
 
   ngOnInit() {
-
     this.carregarConfiguracoesColunas();
   }
 
 
   carregarConfiguracoesColunas() {
     const fieldsClasseProduto = Metadata.Classes.ClasseProduto.Fields;
-    this.configuracoesColunas.push(new ConfiguracaoColuna(fieldsClasseProduto.id.name, fieldsClasseProduto.id.name, true, 'string'));
-    this.configuracoesColunas.push(new ConfiguracaoColuna(fieldsClasseProduto.nome.name, fieldsClasseProduto.nome.name, true, 'string'));
+    Object.keys(fieldsClasseProduto).forEach((key => {
+      this.configuracoesColunas.push(new ConfiguracaoColuna(fieldsClasseProduto[key].name, fieldsClasseProduto[key].name, true, null));
+    }));
+    this.configuracoesColunas.push(ConfiguracaoColunaBuilder.new().addBotao('teste', 'teste', null, (item: any) => {
+      this.classesProdutoService.excluir(item);
+    }, 'teste').addBotao('fas fa-link', 'btn', null, (item: any) => {
+      this.classesProdutoService.excluir(item);
+    }, 'teste').build());
   }
 
 
