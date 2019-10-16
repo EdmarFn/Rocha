@@ -16,6 +16,8 @@ public interface EntidadeLogicamenteDeletavelRepository<T extends EntidadeLogica
 	@Override
 	@Query("select e from #{#entityName} e where e.flagAtivo=true")
 	public List<T> findAll();
+	
+	public List<T> findByFlagAtivo(Boolean flagAtivo);
 
 	// Look up deleted entities
 	@Query("select e from #{#entityName} e where e.flagAtivo=false")

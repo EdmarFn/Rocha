@@ -1,3 +1,4 @@
+import { UtilsPromises } from './../../../commons/classes/uteis/UtilsPromises';
 import { MetadataClass } from 'src/app/specific-commons/utils/metadata-class';
 import { UtilsComponentsPrime } from './../../../commons/classes/uteis/UtilsComponentsPrime';
 import { ItemDropDown } from './../../../commons/interfaces/utils/ItemDropDown';
@@ -9,6 +10,7 @@ import { DynamicDialogConfig } from 'primeng/api';
 import { BrainService } from 'src/app/services-and-entities/brain.service';
 import { Field } from 'src/app/specific-commons/utils/field';
 import { IdentificavelENomeavel } from 'src/commons/interfaces/utils/IdentificavelENomeavel';
+import { forkJoin } from 'rxjs';
 
 interface RepositorioOpcoesTiposMedatadata {
   metadataClass: MetadataClass;
@@ -27,7 +29,8 @@ export class FormularioClassesProdutoComponent implements OnInit {
   edicaoForm: FormGroup;
   servicePrincipal: GenericService<any>;
   repositoriosOpcoesTiposMedatadata: RepositorioOpcoesTiposMedatadata[] = new Array<RepositorioOpcoesTiposMedatadata>();
-
+  private flagRepositoriosJaCarregados = false;
+  private promisesThatLoadRepositories: Promise<any>[] = new Array<Promise<any>>();
 
   constructor(private formBuilder: FormBuilder, public config: DynamicDialogConfig, public brainService: BrainService) { }
 
@@ -54,19 +57,27 @@ export class FormularioClassesProdutoComponent implements OnInit {
     let textoParametroGroupToEval = '{';
     fields.forEach((field: Field, index) => {
       if (this.seCampoIsDeTipoMapeadoNoMetadata(field)) {
-        this.adicionarRepositorioDeOpcoesParaSelecao(field, metadataClass);
+        this.promisesThatLoadRepositories.push(this.adicionarRepositorioDeOpcoesParaSelecao(field, metadataClass));
       }
       objetoToParameterGroup[field.name] = ['', Validators.required];
     });
+
+    if (this.promisesThatLoadRepositories.length !== 0) {
+      forkJoin(this.promisesThatLoadRepositories).toPromise().then(res => {
+        this.flagRepositoriosJaCarregados = true;
+      });
+    } else {
+      this.flagRepositoriosJaCarregados = true;
+    }
     textoParametroGroupToEval += '}';
 
     return this.formBuilder.group(objetoToParameterGroup);
   }
 
 
-  private adicionarRepositorioDeOpcoesParaSelecao(field: Field, metadataClass: MetadataClass) {
-    this.brainService.obterService(MetadataUtils.getClassInMetadataThatRepresentsTypeOfField(field))
-      .listarAtivos()
+  private adicionarRepositorioDeOpcoesParaSelecao(field: Field, metadataClass: MetadataClass): Promise<any> {
+    return this.brainService.obterService(MetadataUtils.getClassInMetadataThatRepresentsTypeOfField(field))
+      .listarTodosAtivos()
       .then((items: Array<IdentificavelENomeavel<any>>) => {
         const listItemDropDown = UtilsComponentsPrime
           .toListItemDropDown(items, (item) => item, (item: IdentificavelENomeavel<any>) => item.getNome());
@@ -90,13 +101,20 @@ export class FormularioClassesProdutoComponent implements OnInit {
     const repositoriosEncontrados = this.repositoriosOpcoesTiposMedatadata.filter((repositorio: RepositorioOpcoesTiposMedatadata) => {
       return repositorio.metadataClass === metadataClass;
     });
-
-    if (repositoriosEncontrados.length === 0) {
+    if (!this.flagRepositoriosJaCarregados
+    && (repositoriosEncontrados.length === 0
+    || repositoriosEncontrados.length > 1)) {
+      return [];
+    } else if (repositoriosEncontrados.length === 0) {
       throw new Error('Houve falha na busca por um repositório!');
-    } else if(repositoriosEncontrados.length > 1) {
-      throw new Error('Mas de um repositório foi encontrado na busca por repositórios!');
+    } else if (repositoriosEncontrados.length > 1) {
+      throw new Error('Mais de um repositório foi encontrado na busca por repositórios!');
     }
 
     return repositoriosEncontrados[0].itemsDisponiveisEscolha;
+  }
+
+  salvar(formGroup: FormGroup) {
+    console.log(formGroup.value);
   }
 }

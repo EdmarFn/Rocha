@@ -34,12 +34,14 @@ export class MetadataUtils {
   static getClassInMetadataThatRepresentsTypeOfField(field: Field): MetadataClass {
     const arrayFields: Field[] = new Array<Field>();
     const classes = Metadata.Classes;
+    let classeRetorno = null
     Object.keys(classes).forEach(key => {
       if ((classes[key] as MetadataClass).nome === field.type) {
-        return classes[key] as MetadataClass;
+        classeRetorno = classes[key] as MetadataClass;
+        return;
       }
     });
-    return null;
+    return classeRetorno;
   }
 
 }

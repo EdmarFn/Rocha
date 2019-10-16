@@ -1,10 +1,18 @@
-import { Nomeavel } from './../../../commons/interfaces/utils/Nomeavel';
-import {Identificavel} from 'src/commons/interfaces/utils/Identificavel';
-import { GenerateMetadata } from './utils/generate-metadata';
+import { GenerateMetadata } from './utils/annotations/generate-metadata';
 import { IdentificavelENomeavel } from 'src/commons/interfaces/utils/IdentificavelENomeavel';
+import { id } from './utils/annotations/id';
 
 @GenerateMetadata()
 export class ClasseProduto implements IdentificavelENomeavel<number> {
+
+  @id()
+  @id()
+  @teste()
+  id: number;
+	idEstabelecimento: number;
+	nome: string;
+	classeProdutoSuperior: ClasseProduto;
+
   getNome(): string {
     return this.nome;
   }
@@ -13,10 +21,8 @@ export class ClasseProduto implements IdentificavelENomeavel<number> {
 		return this.id;
   }
 
-	id: number;
-	idEstabelecimento: number;
-	nome: string;
-	classeProdutoSuperior: ClasseProduto;
+
+
 }
 
 

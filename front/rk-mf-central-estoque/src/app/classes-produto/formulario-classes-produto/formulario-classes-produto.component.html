@@ -18,7 +18,7 @@
 </div>
 <div class="p-grid">
   <div class="p-col">
-  <button pButton icon="fas fa-save" class="ui-button-success" iconPos="left" label="Salvar"  [disabled]="edicaoForm.invalid"></button>
+  <button pButton icon="fas fa-save" (click)="salvar(edicaoForm)" class="ui-button-success" iconPos="left" label="Salvar"  [disabled]="edicaoForm.invalid"></button>
 </div>
 <div class="p-col">
   <button pButton icon="fas fa-trash" class="ui-button-danger" iconPos="left" label="Cancelar"></button>

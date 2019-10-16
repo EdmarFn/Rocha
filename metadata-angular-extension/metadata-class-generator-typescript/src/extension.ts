@@ -124,7 +124,8 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 	let match = null;
 	
 		let isFirsIterate = true;
-		while ((match = regexp.exec(conteudoFile.substring(classe.posicaoInicialConteudo, classe.posicaoFinalConteudo))) != null) {
+	const conteudoClasse = conteudoFile.substring(classe.posicaoInicialConteudo, classe.posicaoFinalConteudo);
+		while ((match = regexp.exec(conteudoClasse)) != null) {
 			if (!isFirsIterate) {
 				propriedades += ", ";
 			}
@@ -134,12 +135,51 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 			const nomeDaVariavel = match[1];
 			propriedades += nomeDaVariavel + ": {";
 			propriedades += 'name: ' + '\'' + nomeDaVariavel + '\', ';
-			propriedades += 'type: ' + '\'' + match[2] + '\'';
+			propriedades += 'type: ' + '\'' + match[2] + '\', ';
+			propriedades += 'annotations: ' + obterAnnotationsDeUmaPropriedade(match.index, match[0], conteudoClasse);
 			propriedades += "}";
 		}
 	propriedades += '}';
 	propriedades += '}';
 	return propriedades;
+}
+
+function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declaracaoPropriedade: string, conteudoDaClasse: string): string {
+	let retorno = '[';
+	let match = null;
+	let regexp = /(@?)[A-z0-9]+\([A-z, :=>\(\)?\'0-9]*\)/g;
+	let isFirsIterate = true;
+	while ((match = regexp.exec(conteudoDaClasse)) != null) {
+		
+
+
+		const regexFuncoes = /(@?)[A-z0-9]+\([A-z, :=>\(\)?\'0-9]*\)/g;
+		const posicaoAposMatch = match.index + match[0].length;
+		const regexPropriedade = /([A-z]+)[\s]*:[\s]*([A-z]+)[\s]*[;=]/g;
+
+		const conteudoDaClasseAposAnnotation = conteudoDaClasse.substr(posicaoAposMatch, conteudoDaClasse.length);
+		
+		let match2 = null;
+		while((match2 = regexFuncoes.exec(conteudoDaClasseAposAnnotation)) != null) {
+			if(match2[1] !== '@') {
+				break;
+			}
+		}
+		const match3 = regexPropriedade.exec(conteudoDaClasseAposAnnotation);
+
+		if(match[1] === '@' && match.index < indexInicioPropriedade && match3 && (match3.index + posicaoAposMatch) === indexInicioPropriedade && match3[0] === declaracaoPropriedade && (!match2 || indexInicioPropriedade < (match2.index + posicaoAposMatch))) {
+			if (!isFirsIterate) {
+				retorno += ", ";
+			} else {
+				isFirsIterate = false;
+			}
+			retorno += '\''+match[0]+'\'';
+		}
+	}
+
+	retorno += ']';
+
+	return retorno;
 }
 
  function walkAsync(dir: string, filelist = new Array<String>()) {
