@@ -1,15 +1,13 @@
+import { ObjetoSpringDataRest } from './../../../commons/interfaces/utils/ObjetoSpringDataRest';
 import { GenerateMetadata } from './utils/annotations/generate-metadata';
 import { IdentificavelENomeavel } from 'src/commons/interfaces/utils/IdentificavelENomeavel';
-import { id } from './utils/annotations/id';
+import { Id } from './utils/annotations/id';
 
 @GenerateMetadata()
-export class ClasseProduto implements IdentificavelENomeavel<number> {
+export class ClasseProduto extends ObjetoSpringDataRest implements IdentificavelENomeavel<number> {
 
-  @id()
-  @id()
-  @teste()
+  @Id()
   id: number;
-	idEstabelecimento: number;
 	nome: string;
 	classeProdutoSuperior: ClasseProduto;
 

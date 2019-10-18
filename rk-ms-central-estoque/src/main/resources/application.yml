@@ -17,7 +17,7 @@ spring:
     password: 123456
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
     properties:
       hibernate:
         jdbc:
@@ -28,6 +28,7 @@ spring:
 
 server:
   port: 0
+  use-forward-headers: true
   tomcat:
     max-threads: 1
   

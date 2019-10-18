@@ -1,6 +1,7 @@
 import { MetadataClass } from 'src/app/specific-commons/utils/metadata-class';
 import { Metadata } from './../../metadata';
 import { Field } from './field';
+import { Decorator } from './decorator';
 export class MetadataUtils {
 
 
@@ -13,12 +14,56 @@ export class MetadataUtils {
     return arrayFields;
   }
 
+  static getFields(metadataClass: MetadataClass): Field[] {
+    const fields = new Array<Field>();
+    Object.keys(metadataClass.fields).forEach(key => {
+      fields.push(metadataClass.fields[key] as Field);
+    });
+    return fields;
+  }
+
+  static getFieldsWithClassMapped(metadataClass: MetadataClass): Field[] {
+    const fields = new Array<Field>();
+    Object.keys(metadataClass.fields).forEach(key => {
+      const field = metadataClass.fields[key] as Field;
+      if (this.seCampoIsDeTipoMapeadoNoMetadata(field)) {
+        fields.push(field);
+      }
+    });
+
+    return fields;
+  }
+
+  static getClass(nameClass: string) {
+    const keys = Object.keys(Metadata.Classes);
+    let classEncontrada = null;
+    keys.forEach(key => {
+      const metadataClass = (Metadata.Classes[key] as MetadataClass);
+      if (metadataClass.name === nameClass) {
+        classEncontrada = metadataClass;
+        return;
+      }
+    });
+
+    return classEncontrada;
+  }
+
   static getPropertiesAsArray(object: any): any[] {
     const arrayFields: Field[] = new Array<Field>();
     Object.keys(object).forEach(key => {
       arrayFields.push(object[key]);
     });
     return arrayFields;
+  }
+
+  static ifFieldHasDecorator(field: Field, decorator: Decorator): boolean {
+    let hasDecorator = false;
+    field.decorators.forEach(decoratorIterate => {
+      if (decoratorIterate.name === decorator.name) {
+        hasDecorator = true;
+      }
+    });
+    return hasDecorator;
   }
 
 
@@ -36,12 +81,33 @@ export class MetadataUtils {
     const classes = Metadata.Classes;
     let classeRetorno = null
     Object.keys(classes).forEach(key => {
-      if ((classes[key] as MetadataClass).nome === field.type) {
+      if ((classes[key] as MetadataClass).name === field.type) {
         classeRetorno = classes[key] as MetadataClass;
         return;
       }
     });
     return classeRetorno;
+  }
+
+
+  static getMetadataClassOfObjectInstance(instanceObject: any): MetadataClass {
+    const classes = Metadata.Classes;
+    let classeRetorno = null;
+    Object.keys(classes).forEach(key => {
+      if ((classes[key] as MetadataClass).name === instanceObject.constructor.name) {
+        classeRetorno = classes[key] as MetadataClass;
+        return;
+      }
+    });
+    return classeRetorno;
+  }
+
+  static seCampoIsDeTipoMapeadoNoMetadata(field: Field): boolean {
+    if (field.type !== 'string' && field.type !== 'number' && MetadataUtils.seTypeOfFieldIsSameSomeOtherClassInMetadata(field)) {
+      return true;
+    } else {
+      return false;
+    }
   }
 
 }

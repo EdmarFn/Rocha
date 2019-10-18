@@ -4,7 +4,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.netflix.zuul.ZuulFilter;
-import com.netflix.zuul.context.RequestContext;
 
 public class SimpleFilter extends ZuulFilter {
 
@@ -27,11 +26,11 @@ public class SimpleFilter extends ZuulFilter {
 
   @Override
   public Object run() {
-    RequestContext ctx = RequestContext.getCurrentContext();
-    ctx.getResponse().addHeader("Access-Control-Allow-Headers", "*");
-    ctx.getResponse().addHeader("Access-Control-Allow-Methods", "*");
-    ctx.getResponse().addHeader("Access-Control-Allow-Origin", "*");
-
+//    RequestContext ctx = RequestContext.getCurrentContext();
+//    ctx.getResponse().addHeader("Access-Control-Allow-Headers", "*");
+//    ctx.getResponse().addHeader("Access-Control-Allow-Methods", "*");
+//    ctx.getResponse().addHeader("Access-Control-Allow-Origin", "*");
+//	  if(ctx.get)
     return null;
   }
 }

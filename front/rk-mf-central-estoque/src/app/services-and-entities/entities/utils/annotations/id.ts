@@ -1,3 +1,3 @@
-export function id(teste?: any): any {
+export function Id(teste?: any): any {
   return '';
 }

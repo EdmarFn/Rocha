@@ -19,6 +19,12 @@ interface ClasseEncontrada {
 	relativePath: string;
 
 }
+
+interface FunctionExportedEncontrada {
+	nome: string;
+	relativePath: string;
+
+}
 // this method is called when your extension is activated
 // your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
@@ -58,23 +64,59 @@ export function activate(context: vscode.ExtensionContext) {
 
 function gravarMetadados() {
 	return loadConfiguration().then(configuracao => {
-		// configuracao.pathsToInspect = [enderecoToInspect];
-		const promiseDescricaoDasClasses: Promise<Array<string>> = getDescriptionOfClassesMarked(obterEnderecoPastaRaiz() + configuracao.pathsToInspect[0], configuracao.markAboveClassToInspect);
-		promiseDescricaoDasClasses.then(descricaoDasClasse => {
+
+		let descricaoDasClassesFinal = new Array<string>();
+		let descricaoDasFunctionsExportedsFinal = new Array<string>();
+		const promisesDescricaoDasClasses = new Array<Promise<Array<string>>>();
+		const promisesDescricaoDasFunctionsExporteds = new Array<Promise<Array<string>>>();
+			
+		configuracao.pathsToInspect.forEach(pathToInspect => {
+			promisesDescricaoDasClasses.push(getDescriptionOfClassesMarked(obterEnderecoPastaRaiz() + pathToInspect, configuracao.markAboveClassToInspect));
+		});
+
+		configuracao.pathsToInspect.forEach(pathToInspect => {
+			promisesDescricaoDasFunctionsExporteds.push(getDescriptionOfAnnotations(obterEnderecoPastaRaiz() + pathToInspect, configuracao.markAboveClassToInspect));
+		});
+
+		Promise.all(promisesDescricaoDasClasses).then(arrayDeArrayDescricoesClasses => {
+			arrayDeArrayDescricoesClasses.forEach(arrayDescricoesClasses => {
+				descricaoDasClassesFinal = descricaoDasClassesFinal.concat(arrayDescricoesClasses);
+			});
+
+			Promise.all(promisesDescricaoDasFunctionsExporteds).then(arrayDeArrayDescricoesFunctionsExporteds => {
+
+				arrayDeArrayDescricoesFunctionsExporteds.forEach(arrayDescricoesFunctionsExporteds => {
+					descricaoDasFunctionsExportedsFinal = descricaoDasFunctionsExportedsFinal.concat(arrayDescricoesFunctionsExporteds);
+				});
+
+				gravarMetadados(descricaoDasClassesFinal, descricaoDasFunctionsExportedsFinal);
+
+
+			});
+		});
+
+		function gravarMetadados(descricaoDasClasse: Array<string>, descricaoDasFunctionsExported: Array<string>) {
+
+
 			let contentOfMetadataFile = '';
 			contentOfMetadataFile += 'export class Metadata {';
 			contentOfMetadataFile += 'static Classes = {';
 			contentOfMetadataFile += descricaoDasClasse.join(',');
-			contentOfMetadataFile += '}';
-			contentOfMetadataFile += '}';
-			fs.writeFile(obterEnderecoPastaRaiz() + path.sep + configuracao.pathOfMetadataClass, contentOfMetadataFile, (error => {
-				if(error) {
-                    throw error;
-                } else {
-                    vscode.window.showInformationMessage('Metadados gerados com sucesso');
-                }
-			}));
-		});
+			contentOfMetadataFile += '};';
+			contentOfMetadataFile += 'static Decorators = {';
+				contentOfMetadataFile += descricaoDasFunctionsExported.join(',');
+				contentOfMetadataFile += '}';
+				contentOfMetadataFile += '}';
+				fs.writeFile(obterEnderecoPastaRaiz() + path.sep + configuracao.pathOfMetadataClass, contentOfMetadataFile, (error => {
+					if(error) {
+						throw error;
+					} else {
+						vscode.window.showInformationMessage('Metadados gerados com sucesso');
+					}
+				}));
+
+		 }
+			
 	});
 }
 
@@ -115,9 +157,44 @@ function getDescriptionOfClassesMarked(enderecoToInspect: string, markToFind: st
 	});
 }
 
+function getDescriptionOfAnnotations(enderecoToInspect: string, markToFind: string): Promise<string[]> {
+	return walkAsync(enderecoToInspect, []).then((pathFiles: String[]) => {
+		const descricoesDeAnnotationsEncontradasNosArquivos = new Array<string>();
+		const promises = new Array<Promise<string>>();
+		pathFiles.forEach(pathFile => {
+			const promiseDescricaoAnnotationsExported = new Promise<string>((resolve, reject) => {
+				fs.readFile(pathFile + '', (error, data) => {
+					if (error) {
+					}
+					else {
+						const conteudoFile = data.toString();
+						const relativePath = pathFile.replace(obterEnderecoPastaRaiz(), '').split('\\').join('\\\\');
+						const functionsExportedEncontradas = getFunctionsExported(conteudoFile, markToFind, relativePath);
+						const functionsExportedDescricao = new Array<string>();
+						functionsExportedEncontradas.forEach((functionExported: FunctionExportedEncontrada) => {
+							functionsExportedDescricao.push(functionExported.nome + ': {name: \''+functionExported.nome+'\', relativePath: \''+functionExported.relativePath+'\'}');
+						});
+						resolve(functionsExportedDescricao.join(','));
+					}
+				});
+			});
+			promises.push(promiseDescricaoAnnotationsExported);
+			
+		});
+		return Promise.all(promises).then(responses => {
+			responses.forEach(response => {
+				if(response !== '') {
+					descricoesDeAnnotationsEncontradasNosArquivos.push(response);
+				}
+			});
+			return descricoesDeAnnotationsEncontradasNosArquivos;
+		})
+	});
+}
+
 function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: string) {
 	let propriedades = classe.nome + ': {';
-	propriedades += 'nome' + ': \''+classe.nome +'\', ';
+	propriedades += 'name' + ': \''+classe.nome +'\', ';
 	propriedades += 'relativePath' + ': \''+classe.relativePath +'\', ';
 	propriedades += 'fields' + ': {';
 	let regexp = /([A-z]+)[\s]*:[\s]*([A-z]+)[\s]*[;=]/g;
@@ -136,7 +213,7 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 			propriedades += nomeDaVariavel + ": {";
 			propriedades += 'name: ' + '\'' + nomeDaVariavel + '\', ';
 			propriedades += 'type: ' + '\'' + match[2] + '\', ';
-			propriedades += 'annotations: ' + obterAnnotationsDeUmaPropriedade(match.index, match[0], conteudoClasse);
+			propriedades += 'decorators: ' + obterAnnotationsDeUmaPropriedade(match.index, match[0], conteudoClasse);
 			propriedades += "}";
 		}
 	propriedades += '}';
@@ -147,7 +224,7 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declaracaoPropriedade: string, conteudoDaClasse: string): string {
 	let retorno = '[';
 	let match = null;
-	let regexp = /(@?)[A-z0-9]+\([A-z, :=>\(\)?\'0-9]*\)/g;
+	let regexp = /(@?)([A-z0-9]+)\([A-z, :=>\(\)?\'0-9]*\)/g;
 	let isFirsIterate = true;
 	while ((match = regexp.exec(conteudoDaClasse)) != null) {
 		
@@ -173,7 +250,7 @@ function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declar
 			} else {
 				isFirsIterate = false;
 			}
-			retorno += '\''+match[0]+'\'';
+			retorno += '{name: \''+ match[2] + '\', declaration: \''+match[0]+'\'}';
 		}
 	}
 
@@ -209,7 +286,17 @@ function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declar
 		});
 		return filelist;
   }
+function getFunctionsExported(conteudoFile: string, markToFind: string, relativePath: string): Array<FunctionExportedEncontrada> {
+	let regexp = new RegExp('export function ([A-z_$][A-z0-9]*)\([A-z, :=>\(\)?\'0-9]*\)', 'g');
+	let match = null;
+	const functionsExportedEncontradas = new Array<FunctionExportedEncontrada>();
+	while((match =regexp.exec(conteudoFile)) != null) {
+		functionsExportedEncontradas.push({nome: match[1], relativePath: relativePath})
+	}
 
+	return functionsExportedEncontradas;
+
+}
 
 
 function getClassesBuscadas(conteudoFile: string, markToFind: string, relativePath: string) {

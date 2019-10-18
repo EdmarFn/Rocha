@@ -21,7 +21,26 @@ public class RkZuulServerApplication {
 	  public SimpleFilter simpleFilter() {
 	    return new SimpleFilter();
 	  }
+	 
+//	 @RequestMapping(value= "/**", method=RequestMethod.OPTIONS)
+//	 public void corsHeaders(HttpServletResponse response) {
+//	     response.addHeader("Access-Control-Allow-Origin", "*");
+//	     response.addHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+//	     response.addHeader("Access-Control-Allow-Headers", "origin, content-type, accept, x-requested-with");
+//	     response.addHeader("Access-Control-Max-Age", "3600");
+//	 }
 	
+//	 @Bean
+//	    public WebMvcConfigurer corsConfigurer() {
+//	        return new WebMvcConfigurerAdapter() {
+//	            @Override
+//	            public void addCorsMappings(CorsRegistry registry) {
+//	                registry.addMapping("/**")
+//	                        .allowedMethods("*");
+//	            }
+//	        };
+//	    }
+	 
 //	@Bean
 //	public WebMvcConfigurer corsConfigurer() {
 //	    return new WebMvcConfigurer() {

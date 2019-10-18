@@ -1,12 +1,11 @@
+import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { MetadataClass } from './../specific-commons/utils/metadata-class';
-import { ClasseProduto } from 'src/app/services-and-entities/entities/classe-produto';
 import { ClassesProdutoService } from './services/classes-produto.service';
 import { Metadata } from './../metadata';
 import { Injectable, Injector, Type, InjectionToken } from '@angular/core';
-import { GenericService } from 'src/commons/classes/core/generic.service';
 interface MapeamentoServiceEntidade {
   metadataClass: MetadataClass;
-  service: Type<GenericService<any>> | InjectionToken<GenericService<any>>;
+  service: Type<SpringBootService<any>> | InjectionToken<SpringBootService<any>>;
 }
 
 
@@ -27,7 +26,7 @@ export class BrainService {
     this.mapeamentos.push({metadataClass: Metadata.Classes.ClasseProduto, service: ClassesProdutoService});
   }
 
-  obterService(metadataClass: MetadataClass): GenericService<any> {
+  obterService(metadataClass: MetadataClass): SpringBootService<any> {
     let mapeamentoEncontrado: MapeamentoServiceEntidade = null;
     this.mapeamentos.forEach(mapeamento => {
       if (mapeamento.metadataClass === metadataClass) {

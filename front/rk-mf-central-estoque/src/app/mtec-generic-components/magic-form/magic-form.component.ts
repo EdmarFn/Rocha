@@ -1,57 +1,66 @@
-import { UtilsPromises } from './../../../commons/classes/uteis/UtilsPromises';
-import { MetadataClass } from 'src/app/specific-commons/utils/metadata-class';
-import { UtilsComponentsPrime } from './../../../commons/classes/uteis/UtilsComponentsPrime';
-import { ItemDropDown } from './../../../commons/interfaces/utils/ItemDropDown';
-import { MetadataUtils } from './../../specific-commons/utils/metadata-utils';
-import { GenericService } from 'src/commons/classes/core/generic.service';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { DynamicDialogConfig } from 'primeng/api';
+import { GenericService } from 'src/commons/classes/core/generic.service';
+import { MetadataClass } from 'src/app/specific-commons/utils/metadata-class';
+import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/api';
 import { BrainService } from 'src/app/services-and-entities/brain.service';
 import { Field } from 'src/app/specific-commons/utils/field';
-import { IdentificavelENomeavel } from 'src/commons/interfaces/utils/IdentificavelENomeavel';
+import { MetadataUtils } from 'src/app/specific-commons/utils/metadata-utils';
 import { forkJoin } from 'rxjs';
+import { IdentificavelENomeavel } from 'src/commons/interfaces/utils/IdentificavelENomeavel';
+import { UtilsComponentsPrime } from 'src/commons/classes/uteis/UtilsComponentsPrime';
+import { Metadata } from 'src/app/metadata';
+import { ItemDropDown } from 'src/commons/interfaces/utils/ItemDropDown';
+import { UtilsObjeto } from 'src/commons/classes/uteis/UtilsObjeto';
 
 interface RepositorioOpcoesTiposMedatadata {
   metadataClass: MetadataClass;
   itemsDisponiveisEscolha: ItemDropDown[];
-
 }
 
 @Component({
-  selector: 'app-formulario-classes-produto',
-  templateUrl: './formulario-classes-produto.component.html',
-  styleUrls: ['./formulario-classes-produto.component.scss'],
+  selector: 'mtec-magic-form',
+  templateUrl: './magic-form.component.html',
+  styleUrls: ['./magic-form.component.scss'],
   providers: [BrainService]
 })
-export class FormularioClassesProdutoComponent implements OnInit {
+export class MagicFormComponent implements OnInit {
+
 
   edicaoForm: FormGroup;
   servicePrincipal: GenericService<any>;
+  metadataClass: MetadataClass;
+  saveFunction: (item: any) => Promise<any>;
   repositoriosOpcoesTiposMedatadata: RepositorioOpcoesTiposMedatadata[] = new Array<RepositorioOpcoesTiposMedatadata>();
   private flagRepositoriosJaCarregados = false;
   private promisesThatLoadRepositories: Promise<any>[] = new Array<Promise<any>>();
 
-  constructor(private formBuilder: FormBuilder, public config: DynamicDialogConfig, public brainService: BrainService) { }
+  objectForm: any;
+
+  constructor(private formBuilder: FormBuilder,
+              public config: DynamicDialogConfig,
+              public ref: DynamicDialogRef,
+              public brainService: BrainService) { }
 
   ngOnInit() {
     this.servicePrincipal = this.brainService.obterService(this.obterMetadataClass());
-    this.edicaoForm = this.construirForm(this.obterMetadataClass());
-  //   this.edicaoForm = this.formBuilder.group({
-  //     userName: ['', Validators.required],
-  //     password: ['', Validators.required]
-  // });
+    if (this.config.data) {
+      this.objectForm = this.config.data.objectForm;
+      this.saveFunction = this.config.data.saveFunction;
+      this.metadataClass = this.config.data.metadataClass;
+    }
+    this.edicaoForm = this.construirForm(this.obterMetadataClass(), this.objectForm);
   }
 
   obterMetadataClass(): MetadataClass {
-    return this.config.data.metadataClass;
+    return this.metadataClass;
   }
 
   obterFieldsDaMetadataClass(metadataClass: MetadataClass): Field[] {
     return MetadataUtils.getFieldsAsArray(metadataClass);
   }
 
-  private construirForm(metadataClass: MetadataClass): FormGroup {
+  private construirForm(metadataClass: MetadataClass, objectForm: any): FormGroup {
     const fields: Field[] = this.obterFieldsDaMetadataClass(metadataClass);
     const objetoToParameterGroup = {};
     let textoParametroGroupToEval = '{';
@@ -59,7 +68,7 @@ export class FormularioClassesProdutoComponent implements OnInit {
       if (this.seCampoIsDeTipoMapeadoNoMetadata(field)) {
         this.promisesThatLoadRepositories.push(this.adicionarRepositorioDeOpcoesParaSelecao(field, metadataClass));
       }
-      objetoToParameterGroup[field.name] = ['', Validators.required];
+      objetoToParameterGroup[field.name] = [objectForm ? objectForm[field.name] : '', Validators.required];
     });
 
     if (this.promisesThatLoadRepositories.length !== 0) {
@@ -86,11 +95,11 @@ export class FormularioClassesProdutoComponent implements OnInit {
   }
 
   seCampoIsDeTipoMapeadoNoMetadata(field: Field): boolean {
-    if (field.type !== 'string' && field.type !== 'number' && MetadataUtils.seTypeOfFieldIsSameSomeOtherClassInMetadata(field)) {
-      return true;
-    } else {
-      return false;
-    }
+    return MetadataUtils.seCampoIsDeTipoMapeadoNoMetadata(field);
+  }
+
+  ifFieldIsId(field: Field) {
+    return MetadataUtils.ifFieldHasDecorator(field, Metadata.Decorators.Id);
   }
 
   obterMetadataDoTipoDoCampo(field: Field): MetadataClass {
@@ -115,6 +124,23 @@ export class FormularioClassesProdutoComponent implements OnInit {
   }
 
   salvar(formGroup: FormGroup) {
-    console.log(formGroup.value);
+    if (this.objectForm) {
+      UtilsObjeto.copiarPropriedadesDoObjetos(this.objectForm, formGroup.value);
+    } else {
+      this.objectForm = formGroup.value;
+    }
+    if (!this.saveFunction) {
+      const service = this.brainService.obterService(this.obterMetadataClass());
+      if (!service) {
+        throw new Error('Service para formulário não foi encontrado. Metadaclass utilizado: ' + this.obterMetadataClass.name);
+      }
+      this.saveFunction = service.salvar.bind(service);
+    }
+
+    this.saveFunction(this.objectForm).then(res => {
+      if (this.ref) {
+        this.ref.close(this.objectForm);
+      }
+    });
   }
 }
