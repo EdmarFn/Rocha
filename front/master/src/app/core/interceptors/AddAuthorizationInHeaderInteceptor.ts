@@ -10,8 +10,9 @@ import { Observable } from 'rxjs';
 export class AddAuthorizationInHeaderInteceptor implements HttpInterceptor {
 
   intercept(req: HttpRequest<any>, next: HttpHandler):
-    Observable<HttpEvent<any>> {
-    const clonedRequest = req.clone({ headers: req.headers.set('Authorization', 'Bearer ' + localStorage.getItem('token')) });
+  Observable<HttpEvent<any>> {
+    const authorizationData = JSON.parse(localStorage.getItem('authorizationData'));
+    const clonedRequest = req.clone({ headers: req.headers.set('Authorization', 'Bearer ' + authorizationData.token)});
     return next.handle(clonedRequest);
   }
 }

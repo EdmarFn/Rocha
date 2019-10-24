@@ -11,10 +11,15 @@ const routes: Routes = [
     canActivate: [SessaoService],
     canActivateChild: [SessaoService]
   },
+  { path: 'home', loadChildren: () => import('./home/home.module').then(m => m.HomeModule),
+  canActivate: [SessaoService],
+  canActivateChild: [SessaoService]
+ },
   {
     path: '**',
     loadChildren: './public/login/login.module#LoginModule',
-  }
+  },
+
 
 ];
 

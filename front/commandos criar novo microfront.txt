@@ -31,3 +31,7 @@ npm install primeflex --save
 			  ""node_modules/primeflex/primeflex.css"
               "src/styles.scss"q
             ],
+			
+			
+copiar src/mfIntegration/localStorage.html
+adicionar no assets do angular.json: "src/mfIntegration"

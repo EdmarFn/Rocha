@@ -1,35 +1,41 @@
-testeeee
+    <div style="background-color: lightgray;" class="p-grid p-dir-col" [formGroup]="loginForm">
 
-<form [formGroup]="loginForm" class="form mt-4">
-    <input
+        <div class="p-col">
+      <input
+          pInputText
             formControlName="userName"
             class="form-control"
             placeholder="user name"
             autofocus>
+          </div>
+          <div class="p-col">
     <small
             *ngIf="loginForm.get('userName').errors?.required"
             class="text-danger d-block mt-2">
             User name is required!
     </small>
-    
-    <input
+  </div>
+  <div class="p-col">
+    <input pPassword
             formControlName="password"
             type="password"
             class="form-control"
             placeholder="password">
+          </div><div class="p-col">
     <small
             *ngIf="loginForm.get('password').errors?.required"
             class="text-danger d-block mt-2">
             Password is required!
     </small>
-    
-    <button [disabled]="loginForm.invalid" type="submit" class="btn btn-primary btn-block">login</button>
-  
-    <div className="social-login">
-      <a className="btn btn-block social-btn google" href="http://localhost:8080/oauth2/authorize/google?redirect_uri={{urlToRedirectAfterLogin}}">
-          <img src={googleLogo} alt="Google" /> Log in with Google</a>
-      <a className="btn btn-block social-btn facebook" href={FACEBOOK_AUTH_URL}>
+  </div>
+  <div class="p-col">
+    <button pButton [disabled]="loginForm.invalid" type="submit" label="Login" class="btn btn-primary btn-block"></button>
+  </div>
+    <div className="p-col social-login">
+      <a pButton label="Log in with Google" href="{{urlCentralUsuarios}}oauth2/authorize/google?redirect_uri={{urlToRedirectAfterLogin}}"></a>
+      <!-- <a className="btn btn-block social-btn facebook" href={FACEBOOK_AUTH_URL}>
           <img src={fbLogo} alt="Facebook" /> Log in with Facebook</a>
       <a className="btn btn-block social-btn github" href={GITHUB_AUTH_URL}>
-          <img src={githubLogo} alt="Github" /> Log in with Github</a>
+          <img src={githubLogo} alt="Github" /> Log in with Github</a> -->
+  </div>
   </div>

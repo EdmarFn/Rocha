@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
 import { Validators, FormGroup, FormBuilder } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 
@@ -8,15 +8,15 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./login.component.sass']
 })
 export class LoginComponent implements OnInit{
-  
+
 
   public loginForm: FormGroup;
   public GOOGLE_AUTH_URL = '';
   public urlToRedirectAfterLogin = window.location.origin + '/centrais';
-  
+
   title = 'Rocha';
-  
-  constructor(private formBuilder: FormBuilder, private route: ActivatedRoute) {
+
+  constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, @Inject('urlCentralUsuarios') public urlCentralUsuarios: string) {
 
   }
 

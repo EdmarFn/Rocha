@@ -11,7 +11,7 @@ spring:
     jpa:
         show-sql: true
         hibernate:
-            ddl-auto: create
+            ddl-auto: create-drop
         properties:
             hibernate:
               jdbc:
@@ -23,8 +23,8 @@ spring:
         client:
           registration:
             google:
-              clientId: 5014057553-8gm9um6vnli3cle5rgigcdjpdrid14m9.apps.googleusercontent.com
-              clientSecret: tWZKVLxaD_ARWsriiiUFYoIk
+              clientId: 478399224907-glr3haeqo9u47l5uec5hht1mtlhcc7vv.apps.googleusercontent.com
+              clientSecret: G_EMBSx-ULrubMUQ9kbVxpTk
               redirectUriTemplate: "{baseUrl}/oauth2/callback/{registrationId}"
               scope:
                 - email
@@ -62,11 +62,15 @@ app:
       - myandroidapp://oauth2/redirect
       - myiosapp://oauth2/redirect
       - http://localhost:4200
+      - http://localhost:4200/centrais
       
 logging:
   level:
     org:
       springframework: ERROR
+    root: DEBUG
       
 server:
-  port: 0
+  port: 8280
+  
+  

@@ -6,5 +6,23 @@ spring:
     config:
       uri: 
       - http://localhost:8000
+    
 server:
   port: 8180
+  
+eureka:
+  instance:
+    lease-renewal-interval-in-seconds: 20
+    
+zuul:
+  routes:
+    rk-ms-central-usuarios:
+      path: /**
+      sensitiveHeaders: Authorization-X
+  sensitiveHeaders: 
+#  debug:
+#    request: true
+#    
+#logging:
+#  level:
+#    root: DEBUG

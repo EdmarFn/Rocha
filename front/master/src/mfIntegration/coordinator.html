@@ -1,0 +1,114 @@
+<html>
+<script>
+const inicializado = false;
+const iframesManager = {
+  iframesData: [], //{elemento: iframe, loaded: false}
+  ifAllFramesLoaded: function() {
+    const retorno = true;
+    iframesManager.iframesData.forEach(iframeData => {
+      if(!iframeData.loaded) {
+        retorno = false;
+      }
+    });
+    return retorno;
+  }
+};
+
+//Padrão mensagem enviada pelo postMessage: {tipoComunicacao: 'texto'}
+//Padrão mensagem enviada pelo postMessage para salvarNoLocalStorage: {tipoComunicacao: 'salvarLocalStorage', nomeVariavel, conteudo}
+
+//conteudo: any
+//nomeVariavel: string
+function salvarNoStorageDosMicrofronts(nomeVariavel, conteudo) {
+
+  if(!nomeVariavel || !conteudo) {
+    throw Error("Algum dos parâmetros de entrada necessários estão nulos");
+  }
+
+  if(!iframesManager.ifAllFramesLoaded()) {
+    throw new Error('Iframes ainda não foram plenamente carregados');
+  }
+
+  if(!iframesManager || !iframesManager.iframesData) {
+    throw new Error('iframesManager está inconsistente');
+  }
+
+  iframesManager.iframesData.forEach(iframeData => {
+    postMessage(iframeData.elemento.contentWindow, iframeData.elemento.src, {tipoComunicacao: 'salvarLocalStorage', nomeVariavel, conteudo});
+  });
+
+
+}
+
+//enderecos: string[]
+function inicializar(enderecos) {
+  const promisesIframe = [];
+  var promise1 = new Promise(function(resolve, reject) {
+  });
+
+  if(!window) {
+    throw new Error('Variável window é nula');
+  }
+
+  if(!enderecos || !enderecos.length) {
+    throw new Error('Variável enderecos é nula ou inválida');
+  }
+
+  const iframes = criarIframes(window, enderecos);
+  iframes.forEach(iframe => {
+    const iframeData = {elemento: iframe, loaded: false};
+    iframesManager.iframesData.push(iframeData);
+    const promise = new Promise(function(resolve, reject) {
+      iframe.onload = () => {
+        iframeData.loaded = true;
+        resolve(true);
+      }
+    });
+    promisesIframe.push(promise);
+  })
+
+  return Promise.all(promisesIframe);
+}
+//document: Document, url: string, return: HTMLElement
+function criarIframe(document, url) {
+  if(!document || !url) {
+    throw Error("Algum dos parâmetros de entrada necessários estão nulos");
+  }
+  const iframe = document.createElement('iframe');
+  iframe.src = url;
+  iframe.style.display = 'none';
+  return iframe;
+}
+
+//iframe: HTMLElement
+function removerIframe(iframe) {
+  iframe.parentElement.removeChild(iframe);
+}
+//window: Window, url: string, mensagem: Mensagem
+function postMessage(window, url, mensagem) {
+    if (!window || !url) {
+      throw new Error('Algum dos parâmetros necessários para execução estão nulos');
+    }
+    window.postMessage(mensagem, url);
+}
+//window: Window, urls: string[]
+function criarIframes(window, urls) {
+    if (!window || !window.document || !urls) {
+      throw new Error('Algum dos parâmetros necessários para execução estão nulos');
+    }
+    const iframesRetorno = [];
+    urls.forEach(urlMicrofront => {
+      const iframe = window.document.body.appendChild(this.criarIframe(window.document, urlMicrofront));
+      iframesRetorno.push(iframe);
+    });
+    return iframesRetorno;
+  }
+  window.parent.getCoordinator = () => {
+    return {inicializar, salvarNoStorageDosMicrofronts};
+  }
+
+</script>
+<body>
+</body>
+
+</html>

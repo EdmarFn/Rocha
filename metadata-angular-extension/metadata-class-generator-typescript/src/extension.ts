@@ -3,6 +3,8 @@
 import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
+import * as os from 'os';
+// var os = require("os");
 
 interface Configuracao {
 	pathsToInspect: string[];
@@ -17,6 +19,7 @@ interface ClasseEncontrada {
 	posicaoInicialConteudo: number;
 	posicaoFinalConteudo: number;
 	relativePath: string;
+	conteudoFileOriginal: string;
 
 }
 
@@ -65,13 +68,13 @@ export function activate(context: vscode.ExtensionContext) {
 function gravarMetadados() {
 	return loadConfiguration().then(configuracao => {
 
-		let descricaoDasClassesFinal = new Array<string>();
+		let classesEncontradas = new Array<ClasseEncontrada>();
 		let descricaoDasFunctionsExportedsFinal = new Array<string>();
-		const promisesDescricaoDasClasses = new Array<Promise<Array<string>>>();
+		const promisesDescricaoDasClasses = new Array<Promise<Array<ClasseEncontrada>>>();
 		const promisesDescricaoDasFunctionsExporteds = new Array<Promise<Array<string>>>();
 			
 		configuracao.pathsToInspect.forEach(pathToInspect => {
-			promisesDescricaoDasClasses.push(getDescriptionOfClassesMarked(obterEnderecoPastaRaiz() + pathToInspect, configuracao.markAboveClassToInspect));
+			promisesDescricaoDasClasses.push(getClassesMarked(obterEnderecoPastaRaiz() + pathToInspect, configuracao.markAboveClassToInspect));
 		});
 
 		configuracao.pathsToInspect.forEach(pathToInspect => {
@@ -80,7 +83,7 @@ function gravarMetadados() {
 
 		Promise.all(promisesDescricaoDasClasses).then(arrayDeArrayDescricoesClasses => {
 			arrayDeArrayDescricoesClasses.forEach(arrayDescricoesClasses => {
-				descricaoDasClassesFinal = descricaoDasClassesFinal.concat(arrayDescricoesClasses);
+				classesEncontradas = classesEncontradas.concat(arrayDescricoesClasses);
 			});
 
 			Promise.all(promisesDescricaoDasFunctionsExporteds).then(arrayDeArrayDescricoesFunctionsExporteds => {
@@ -89,23 +92,34 @@ function gravarMetadados() {
 					descricaoDasFunctionsExportedsFinal = descricaoDasFunctionsExportedsFinal.concat(arrayDescricoesFunctionsExporteds);
 				});
 
-				gravarMetadados(descricaoDasClassesFinal, descricaoDasFunctionsExportedsFinal);
+				
+				gravarMetadados(classesEncontradas, descricaoDasFunctionsExportedsFinal);
 
 
 			});
 		});
 
-		function gravarMetadados(descricaoDasClasse: Array<string>, descricaoDasFunctionsExported: Array<string>) {
-
+		function gravarMetadados(classesEncotradas: Array<ClasseEncontrada>, descricaoDasFunctionsExported: Array<string>) {
+			const descricaoDasClasse = getArrayOfDescriptionsOfPropriedadesDasClasses(classesEncontradas);
 
 			let contentOfMetadataFile = '';
+			classesEncotradas.forEach(classeEncontrada => {
+				contentOfMetadataFile = 'import {'+classeEncontrada.nome+'} from  \''+(classeEncontrada.relativePath.replace('.ts', '').split('\\\\').join('/')).replace('/','')+'\';' + os.EOL + os.EOL;
+			});
+
 			contentOfMetadataFile += 'export class Metadata {';
+			contentOfMetadataFile += os.EOL;
 			contentOfMetadataFile += 'static Classes = {';
 			contentOfMetadataFile += descricaoDasClasse.join(',');
+			contentOfMetadataFile += os.EOL;
 			contentOfMetadataFile += '};';
+			contentOfMetadataFile += os.EOL;
 			contentOfMetadataFile += 'static Decorators = {';
+			contentOfMetadataFile += os.EOL;
 				contentOfMetadataFile += descricaoDasFunctionsExported.join(',');
+				contentOfMetadataFile += os.EOL;
 				contentOfMetadataFile += '}';
+				contentOfMetadataFile += os.EOL;
 				contentOfMetadataFile += '}';
 				fs.writeFile(obterEnderecoPastaRaiz() + path.sep + configuracao.pathOfMetadataClass, contentOfMetadataFile, (error => {
 					if(error) {
@@ -119,6 +133,57 @@ function gravarMetadados() {
 			
 	});
 }
+
+
+function getArrayOfDescriptionsOfPropriedadesDasClasses(classes: Array<ClasseEncontrada>) {
+	const propriedades = new Array<string>();
+	classes.forEach(classe => {
+							if (classe.posicaoFinalConteudo) {
+								propriedades.push(descreverPropriedadesDaClasse(classe as ClasseEncontrada, classe.conteudoFileOriginal));
+							}
+						});
+						return propriedades;
+}
+
+function getClassesMarked(enderecoToInspect: string, markToFind: string): Promise<ClasseEncontrada[]> {
+	return walkAsync(enderecoToInspect, []).then((pathFiles: String[]) => {
+		let classesEncontradas = new Array<ClasseEncontrada>();
+		const promises = new Array<Promise<Array<ClasseEncontrada>>>();
+		pathFiles.forEach(pathFile => {
+			const promiseDescricaoPropriedadesClasse = new Promise<Array<ClasseEncontrada>>((resolve, reject) => {
+				fs.readFile(pathFile + '', (error, data) => {
+					if (error) {
+					}
+					else {
+						const conteudoFile = data.toString();
+						const relativePath = pathFile.replace(obterEnderecoPastaRaiz(), '').split('\\').join('\\\\');
+						const classesEncontradasNoArquivo = getClassesBuscadas(conteudoFile, markToFind, relativePath);
+						const propriedades = new Array<string>();
+						classesEncontradasNoArquivo.forEach(classe => {
+							classe.conteudoFileOriginal = conteudoFile;
+							// if (classe.posicaoFinalConteudo) {
+							// 	propriedades.push(descreverPropriedadesDaClasse(classe as ClasseEncontrada, conteudoFile));
+							// }
+						});
+						resolve(classesEncontradasNoArquivo);
+						// resolve(propriedades.join(','));
+					}
+				});
+			});
+			promises.push(promiseDescricaoPropriedadesClasse);
+			
+		});
+		return Promise.all(promises).then(responses => {
+			responses.forEach(response => {
+				// if(response !== '') {
+					classesEncontradas = classesEncontradas.concat(response);
+				// }
+			});
+			return classesEncontradas;
+		});
+	});
+}
+
 
 function getDescriptionOfClassesMarked(enderecoToInspect: string, markToFind: string): Promise<string[]> {
 	return walkAsync(enderecoToInspect, []).then((pathFiles: String[]) => {
@@ -153,7 +218,7 @@ function getDescriptionOfClassesMarked(enderecoToInspect: string, markToFind: st
 				}
 			});
 			return descricoesDeClassesEncontradasNosArquivos;
-		})
+		});
 	});
 }
 
@@ -172,7 +237,9 @@ function getDescriptionOfAnnotations(enderecoToInspect: string, markToFind: stri
 						const functionsExportedEncontradas = getFunctionsExported(conteudoFile, markToFind, relativePath);
 						const functionsExportedDescricao = new Array<string>();
 						functionsExportedEncontradas.forEach((functionExported: FunctionExportedEncontrada) => {
-							functionsExportedDescricao.push(functionExported.nome + ': {name: \''+functionExported.nome+'\', relativePath: \''+functionExported.relativePath+'\'}');
+							let descriptionFunctionExported = functionExported.nome + ': {name: \'' + functionExported.nome + '\', relativePath: \'' + functionExported.relativePath + '\'}';
+							descriptionFunctionExported += os.EOL;
+							functionsExportedDescricao.push(descriptionFunctionExported);
 						});
 						resolve(functionsExportedDescricao.join(','));
 					}
@@ -194,15 +261,20 @@ function getDescriptionOfAnnotations(enderecoToInspect: string, markToFind: stri
 
 function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: string) {
 	let propriedades = classe.nome + ': {';
+	propriedades += os.EOL;
 	propriedades += 'name' + ': \''+classe.nome +'\', ';
+	propriedades += os.EOL;
 	propriedades += 'relativePath' + ': \''+classe.relativePath +'\', ';
+	propriedades += os.EOL;
+	propriedades += 'newInstance' + ': () => new '+classe.nome +'(), ';
+	propriedades += os.EOL;
 	propriedades += 'fields' + ': {';
 	let regexp = /([A-z]+)[\s]*:[\s]*([A-z]+)[\s]*[;=]/g;
 	let match = null;
 	
 		let isFirsIterate = true;
 	const conteudoClasse = conteudoFile.substring(classe.posicaoInicialConteudo, classe.posicaoFinalConteudo);
-		while ((match = regexp.exec(conteudoClasse)) != null) {
+		while ((match = regexp.exec(conteudoClasse)) !== null) {
 			if (!isFirsIterate) {
 				propriedades += ", ";
 			}
@@ -210,13 +282,20 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 				isFirsIterate = false;
 			}
 			const nomeDaVariavel = match[1];
+			propriedades += os.EOL;
 			propriedades += nomeDaVariavel + ": {";
+			propriedades += os.EOL;
 			propriedades += 'name: ' + '\'' + nomeDaVariavel + '\', ';
+			propriedades += os.EOL;
 			propriedades += 'type: ' + '\'' + match[2] + '\', ';
+			propriedades += os.EOL;
 			propriedades += 'decorators: ' + obterAnnotationsDeUmaPropriedade(match.index, match[0], conteudoClasse);
+			propriedades += os.EOL;
 			propriedades += "}";
 		}
+		propriedades += os.EOL;
 	propriedades += '}';
+	propriedades += os.EOL;
 	propriedades += '}';
 	return propriedades;
 }
@@ -330,7 +409,7 @@ function getClassesBuscadas(conteudoFile: string, markToFind: string, relativePa
 
 		}
 		if(posicaoFinalDoConteudoDeUmaClasseMatched != null) {
-			classesEncontradas.push({nome: match[2], posicaoInicialConteudo: posicaoInicialDoConteudoDeUmaClasseMatched, posicaoFinalConteudo: posicaoFinalDoConteudoDeUmaClasseMatched, relativePath: relativePath});
+			classesEncontradas.push({nome: match[2], posicaoInicialConteudo: posicaoInicialDoConteudoDeUmaClasseMatched, posicaoFinalConteudo: posicaoFinalDoConteudoDeUmaClasseMatched, relativePath: relativePath, conteudoFileOriginal: ''});
 		}
 	}
 

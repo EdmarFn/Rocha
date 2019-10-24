@@ -1,0 +1,8 @@
+submodule:
+
+	git submodule foreach 'git add *'
+	git submodule foreach 'git commit -m "ajustes"'
+	git submodule foreach 'git push origin master'
+	
+angular:
+	ng g module home --routing=true --route=home --module=app

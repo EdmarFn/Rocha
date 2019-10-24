@@ -1,18 +1,28 @@
 
-import { Injectable } from '@angular/core';
+import { Injectable, Inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../../environments/environment';
 import { CanActivate, CanActivateChild, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
 import { Observable } from 'rxjs';
+import { Coordinator } from 'src/app/core/mfIntegration/get-coordinator';
+
+
 @Injectable({
   providedIn: 'root'
 })
 export class SessaoService implements CanActivate, CanActivateChild {
-  constructor(private httpClient: HttpClient, private router: Router) {
+
+  public iframesAux: HTMLElement[] = new Array<HTMLElement>();
+
+  constructor(private httpClient: HttpClient, private router: Router,
+              @Inject('urlCentralUsuarios') private urlCentralUsuarios: string,
+              @Inject('urlsMicroFronts') private urlsMicroFronts: string[],
+              @Inject('getCoordinator') private getCoordinator: () => Promise<Coordinator>) {
+
+
   }
   seUsuarioEstaLogado(): Promise<boolean> {
-    type BodyWithEmail = {email: string};
-    return this.httpClient.get(environment.prefixUrl + '/user/logged/email').toPromise().then((body: BodyWithEmail) => {
+    interface BodyWithEmail {email: string; }
+    return this.httpClient.get(this.urlCentralUsuarios + 'user/logged/email').toPromise().then((body: BodyWithEmail) => {
       if (body.email) {
         return true;
       }
@@ -22,10 +32,18 @@ export class SessaoService implements CanActivate, CanActivateChild {
     });
   }
 
+  getUrlsOfMicroFronts(): string[] {
+    return this.urlsMicroFronts;
+  }
+
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
     const token = route.queryParamMap.get('token');
     if (token) {
-      localStorage.setItem('token', token);
+      const authorizationData = { token };
+      localStorage.setItem('authorizationData', JSON.stringify(authorizationData));
+      this.getCoordinator().then(coordinator => {
+        coordinator.salvarNoStorageDosMicrofronts('authorizationData', authorizationData)
+      });
     }
     const currentUrl = window.location.origin + state.url;
     return this.seUsuarioEstaLogado().then((flag: boolean) => {

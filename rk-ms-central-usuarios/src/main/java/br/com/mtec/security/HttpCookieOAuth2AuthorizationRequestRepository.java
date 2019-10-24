@@ -21,6 +21,7 @@ public class HttpCookieOAuth2AuthorizationRequestRepository implements Authoriza
 
     @Override 
     public OAuth2AuthorizationRequest loadAuthorizationRequest(HttpServletRequest request) {
+    	System.out.println("loadAuthorizationRequest: " + request.getRequestURL());
         return CookieUtils.getCookie(request, OAUTH2_AUTHORIZATION_REQUEST_COOKIE_NAME)
                 .map(cookie -> CookieUtils.deserialize(cookie, OAuth2AuthorizationRequest.class))
                 .orElse(null);
@@ -28,13 +29,24 @@ public class HttpCookieOAuth2AuthorizationRequestRepository implements Authoriza
 
     @Override
     public void saveAuthorizationRequest(OAuth2AuthorizationRequest authorizationRequest, HttpServletRequest request, HttpServletResponse response) {
-        if (authorizationRequest == null) {
+    	System.out.println("saveAuthorizationRequest: request" + request.getRequestURL());
+    	if (authorizationRequest == null) {
             CookieUtils.deleteCookie(request, response, OAUTH2_AUTHORIZATION_REQUEST_COOKIE_NAME);
             CookieUtils.deleteCookie(request, response, REDIRECT_URI_PARAM_COOKIE_NAME);
             return;
         }
 
-        CookieUtils.addCookie(response, OAUTH2_AUTHORIZATION_REQUEST_COOKIE_NAME, CookieUtils.serialize(authorizationRequest), cookieExpireSeconds);
+        String serialize = CookieUtils.serialize(authorizationRequest);
+        System.out.println("saveAuthorizationRequest | authorization: " + serialize);
+		CookieUtils.addCookie(response, OAUTH2_AUTHORIZATION_REQUEST_COOKIE_NAME, serialize, cookieExpireSeconds);
+		
+		System.out.println("----HEADERS-----");
+		response.getHeaderNames().forEach(name -> {
+			System.out.println(name + " : " + response.getHeaders(name));
+		});
+		System.out.println("----HEADERS-FINAL-----");
+		
+		
         String redirectUriAfterLogin = request.getParameter(REDIRECT_URI_PARAM_COOKIE_NAME);
         if (StringUtils.isNotBlank(redirectUriAfterLogin)) {
             CookieUtils.addCookie(response, REDIRECT_URI_PARAM_COOKIE_NAME, redirectUriAfterLogin, cookieExpireSeconds);

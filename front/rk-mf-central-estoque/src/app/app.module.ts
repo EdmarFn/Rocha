@@ -1,3 +1,4 @@
+import { CustomHttpInterceptor } from './infra/custom-http-inteceptor';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 
@@ -5,7 +6,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
 import { environment } from '../environments/environment';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
 @NgModule({
@@ -19,8 +20,20 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
     HttpClientModule
   ],
   providers: [
-    { provide: 'urlCentralEstoque', useValue: environment.microservices.prefixoUrl + '/' + environment.microservices.centralEstoque.url + '/'}
+    { provide: 'urlCentralEstoque',
+    useValue: environment.microservices.prefixoUrl + '/' + environment.microservices.centralEstoque.url + '/'},
+    { provide: 'localStorage', useFactory: getLocalStorage },
+    { provide: 'window', useValue: window },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: CustomHttpInterceptor,
+      multi: true
+    }
   ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+
+export function getLocalStorage() {
+  return (typeof window !== "undefined") ? window.localStorage : null;
+}

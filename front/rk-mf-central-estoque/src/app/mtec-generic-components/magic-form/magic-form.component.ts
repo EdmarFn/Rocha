@@ -31,6 +31,7 @@ export class MagicFormComponent implements OnInit {
   servicePrincipal: GenericService<any>;
   metadataClass: MetadataClass;
   saveFunction: (item: any) => Promise<any>;
+  afterSaveFunction: (item: any) => void;
   repositoriosOpcoesTiposMedatadata: RepositorioOpcoesTiposMedatadata[] = new Array<RepositorioOpcoesTiposMedatadata>();
   private flagRepositoriosJaCarregados = false;
   private promisesThatLoadRepositories: Promise<any>[] = new Array<Promise<any>>();
@@ -48,6 +49,10 @@ export class MagicFormComponent implements OnInit {
       this.objectForm = this.config.data.objectForm;
       this.saveFunction = this.config.data.saveFunction;
       this.metadataClass = this.config.data.metadataClass;
+      if (!this.objectForm) {
+        this.objectForm = this.metadataClass.newInstance();
+      }
+      this.afterSaveFunction = this.config.data.afterSave;
     }
     this.edicaoForm = this.construirForm(this.obterMetadataClass(), this.objectForm);
   }
@@ -68,7 +73,7 @@ export class MagicFormComponent implements OnInit {
       if (this.seCampoIsDeTipoMapeadoNoMetadata(field)) {
         this.promisesThatLoadRepositories.push(this.adicionarRepositorioDeOpcoesParaSelecao(field, metadataClass));
       }
-      objetoToParameterGroup[field.name] = [objectForm ? objectForm[field.name] : '', Validators.required];
+      objetoToParameterGroup[field.name] = [objectForm ? objectForm[field.name] : '', this.ifFieldIsId(field) ? null : Validators.required];
     });
 
     if (this.promisesThatLoadRepositories.length !== 0) {
@@ -141,6 +146,7 @@ export class MagicFormComponent implements OnInit {
       if (this.ref) {
         this.ref.close(this.objectForm);
       }
+      this.afterSaveFunction(this.objectForm);
     });
   }
 }

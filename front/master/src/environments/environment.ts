@@ -4,7 +4,26 @@
 
 export const environment = {
   production: false,
-  prefixUrl: 'http://localhost:8080'
+  microservices: {
+    prefixoUrl: 'http://dipsi49-trf1.trf1.gov.br:8180',
+    centralEstoque: {
+      url: 'rk-ms-central-estoque'
+    },
+    centralUsuarios: {
+      url: 'rk-ms-central-usuarios'
+    }
+
+  },
+  mfIntegration : {
+    coordinator: {url: '/mfIntegration/coordinator.html'},
+    localStorage: {url: '/mfIntegration/localStorage.html'}
+  },
+  microfronts: {
+    prefixoUrl: '',
+    centralEstoque: {
+      url: 'http://localhost:4203'
+    }
+  }
 };
 
 /*

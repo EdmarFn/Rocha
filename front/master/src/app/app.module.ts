@@ -6,7 +6,12 @@ import { AppComponent } from './app.component';
 import { LoginModule } from './public/login/login.module';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AddAuthorizationInHeaderInteceptor } from './core/interceptors/AddAuthorizationInHeaderInteceptor';
+import { environment } from 'src/environments/environment';
+import { UtilsPipeModule } from './pipes/utils-pipe.module';
+import { getCoordinator } from './core/mfIntegration/get-coordinator';
 
+const mfUrlCentralEstoque = environment.microfronts.prefixoUrl + environment.microfronts.centralEstoque.url + '/';
+const urlsMicroFronts = [mfUrlCentralEstoque];
 @NgModule({
   declarations: [
     AppComponent
@@ -15,13 +20,25 @@ import { AddAuthorizationInHeaderInteceptor } from './core/interceptors/AddAutho
     BrowserModule,
     AppRoutingModule,
     LoginModule,
-    HttpClientModule
+    HttpClientModule,
+    UtilsPipeModule
   ],
-  providers: [{
+  providers: [
+    { provide: 'urlCentralUsuarios',
+    useValue: environment.microservices.prefixoUrl + '/' + environment.microservices.centralUsuarios.url + '/'},
+    { provide: 'mfUrlCentralEstoque', useValue: mfUrlCentralEstoque},
+    { provide: 'urlsMicroFronts', useValue: urlsMicroFronts},
+    { provide: 'urlMfIntegracaoCoordinator', useValue: location.origin + environment.mfIntegration.coordinator.url},
+    { provide: 'window', useValue: window },
+    { provide: 'getCoordinator', useValue: getCoordinator },
+    {
     provide: HTTP_INTERCEPTORS,
     useClass: AddAuthorizationInHeaderInteceptor,
     multi: true,
   }],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
 export class AppModule { }
+
+
+
