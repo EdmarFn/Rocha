@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
 import { MenuItem } from 'primeng/components/common/menuitem';
 
 @Component({
@@ -8,23 +8,34 @@ import { MenuItem } from 'primeng/components/common/menuitem';
 })
 export class HomeComponent implements OnInit {
   items: MenuItem[];
-  constructor() { }
+  items2: MenuItem[];
+  items3: MenuItem[];
+  public flagMenuHorizontalAberto = false;
+  public urlIframePrincipal: string;
+
+  constructor(@Inject('mfUrlCentralEstoque') private mfUrlCentralEstoque: string) { }
 
   ngOnInit() {
     this.items = [
       {
-          label: 'File',
-          items: [{
-                  label: 'New',
-                  icon: 'pi pi-fw pi-plus',
-                  items: [
-                      {label: 'Project'},
-                      {label: 'Other'},
-                  ]
-              },
-              {label: 'Open'},
-              {label: 'Quit'}
-          ]
+          label: 'Rock',
+          icon: 'pi pi-bars',
+          command: (event: Event) => {
+            this.flagMenuHorizontalAberto = !this.flagMenuHorizontalAberto;
+          }
+
+          // items: [{
+          //         label: 'New',
+          //         icon: 'pi pi-fw pi-plus',
+          //         items: [
+          //             {label: 'Project'},
+          //             {label: 'Other'},
+          //         ]
+          //     },
+          //     {label: 'Open'},
+          //     {separator:true},
+          //     {label: 'Quit'}
+          // ]
       },
       {
           label: 'Edit',
@@ -33,8 +44,78 @@ export class HomeComponent implements OnInit {
               {label: 'Delete', icon: 'pi pi-fw pi-trash'},
               {label: 'Refresh', icon: 'pi pi-fw pi-refresh'}
           ]
+      },
+      {
+          label: 'Help',
+          icon: 'pi pi-fw pi-question',
+          items: [
+              {
+                  label: 'Contents'
+              },
+              {
+                  label: 'Search',
+                  icon: 'pi pi-fw pi-search',
+                  items: [
+                      {
+                          label: 'Text',
+                          items: [
+                              {
+                                  label: 'Workspace'
+                              }
+                          ]
+                      },
+                      {
+                          label: 'File'
+                      }
+              ]}
+          ]
+      },
+      {
+          label: 'Actions',
+          icon: 'pi pi-fw pi-cog',
+          items: [
+              {
+                  label: 'Edit',
+                  icon: 'pi pi-fw pi-pencil',
+                  items: [
+                      {label: 'Save', icon: 'pi pi-fw pi-save'},
+                      {label: 'Update', icon: 'pi pi-fw pi-save'},
+                  ]
+              },
+              {
+                  label: 'Other',
+                  icon: 'pi pi-fw pi-tags',
+                  items: [
+                      {label: 'Delete', icon: 'pi pi-fw pi-minus'}
+                  ]
+              }
+          ]
+      },
+      {separator:true},
+      {
+          label: 'Quit', icon: 'pi pi-fw pi-times'
       }
   ];
+
+this.items3 = [{
+  label:'Serviços',
+  items: [{
+    label: 'Estoque',
+    icon: 'fas fa-boxes',
+    command: (event: Event) => {
+      this.urlIframePrincipal = this.mfUrlCentralEstoque;
+    }}
+  //     {label: 'Download', icon: 'pi pi-fw pi-download'}
+  ]
+},
+{
+  label: 'Edit',
+  items: [
+      {label: 'Add User', icon: 'pi pi-fw pi-user-plus'},
+      {label: 'Remove User', icon: 'pi pi-fw pi-user-minus'}
+  ]
+}];
 }
+
 
 }

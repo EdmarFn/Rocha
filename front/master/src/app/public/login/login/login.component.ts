@@ -1,6 +1,7 @@
+import { SessaoService } from './../../../services/core/sessao.service';
 import { Component, OnInit, Inject } from '@angular/core';
 import { Validators, FormGroup, FormBuilder } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -16,7 +17,7 @@ export class LoginComponent implements OnInit{
 
   title = 'Rocha';
 
-  constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, @Inject('urlCentralUsuarios') public urlCentralUsuarios: string) {
+  constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, @Inject('urlCentralUsuarios') public urlCentralUsuarios: string, private sessaoService: SessaoService,  private router: Router) {
 
   }
 
@@ -27,6 +28,11 @@ export class LoginComponent implements OnInit{
     });
     const currentUrlParam = this.route.snapshot.queryParamMap.get('currentUrl');
     this.urlToRedirectAfterLogin = currentUrlParam ? currentUrlParam : this.urlToRedirectAfterLogin;
+    this.sessaoService.seUsuarioEstaLogado().then((flagSeUsuarioEstaLogado => {
+      if (flagSeUsuarioEstaLogado === true) {
+        this.router.navigateByUrl('/home');
+      }
+    }));
   }
 }
 

@@ -9,7 +9,7 @@ import { AddAuthorizationInHeaderInteceptor } from './core/interceptors/AddAutho
 import { environment } from 'src/environments/environment';
 import { UtilsPipeModule } from './pipes/utils-pipe.module';
 import { getCoordinator } from './core/mfIntegration/get-coordinator';
-
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 const mfUrlCentralEstoque = environment.microfronts.prefixoUrl + environment.microfronts.centralEstoque.url + '/';
 const urlsMicroFronts = [mfUrlCentralEstoque];
 @NgModule({
@@ -18,6 +18,7 @@ const urlsMicroFronts = [mfUrlCentralEstoque];
   ],
   imports: [
     BrowserModule,
+    BrowserAnimationsModule,
     AppRoutingModule,
     LoginModule,
     HttpClientModule,

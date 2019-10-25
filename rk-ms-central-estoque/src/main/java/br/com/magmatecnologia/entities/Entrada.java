@@ -1,0 +1,35 @@
+package br.com.magmatecnologia.entities;
+
+import java.util.List;
+
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.OneToMany;
+import javax.persistence.Table;
+
+import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.experimental.FieldNameConstants;
+
+@FieldNameConstants
+@EqualsAndHashCode(callSuper = false)
+@Entity
+@Table
+@Data
+public class Entrada extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente{
+	@Id
+	@Column
+	@GeneratedValue(strategy = GenerationType.SEQUENCE)	
+	private Long id;
+	
+	@OneToMany(mappedBy = "entrada", cascade = CascadeType.PERSIST)
+	private List<GrupoItens> gruposDeItens;
+	
+	@Column(nullable = true)
+	private String informacoes;
+}

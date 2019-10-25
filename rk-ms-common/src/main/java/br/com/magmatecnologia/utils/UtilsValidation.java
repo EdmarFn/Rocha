@@ -6,7 +6,7 @@ public class UtilsValidation {
 	public static Boolean seClasseDoObjetoTemOsCamposComNome(Object objeto, String... nomeCampos) throws Exception {
 		for (String nomeCampo : nomeCampos) {
 			try {
-				Field field = objeto.getClass().getField(nomeCampo);
+				Field field = objeto.getClass().getDeclaredField(nomeCampo);
 				if(field == null) {
 					throw new NoSuchFieldException("Campo: "+nomeCampo+ " não foi encontrado.");
 				}

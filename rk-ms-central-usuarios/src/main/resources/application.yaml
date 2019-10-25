@@ -68,7 +68,7 @@ logging:
   level:
     org:
       springframework: ERROR
-    root: DEBUG
+#    root: DEBUG
       
 server:
   port: 8280

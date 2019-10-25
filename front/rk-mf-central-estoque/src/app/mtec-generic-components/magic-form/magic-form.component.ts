@@ -143,10 +143,14 @@ export class MagicFormComponent implements OnInit {
     }
 
     this.saveFunction(this.objectForm).then(res => {
-      if (this.ref) {
-        this.ref.close(this.objectForm);
-      }
+      this.fecharModal();
       this.afterSaveFunction(this.objectForm);
     });
+  }
+
+  private fecharModal() {
+    if (this.ref) {
+      this.ref.close(this.objectForm);
+    }
   }
 }

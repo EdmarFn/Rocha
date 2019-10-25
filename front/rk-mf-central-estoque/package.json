@@ -24,6 +24,7 @@
     "@mtec/mtec-simple-table-generic": "^0.1.12",
     "@types/jquery-param": "^1.0.2",
     "chart.js": "^2.8.0",
+    "iframe-resizer": "^4.2.2",
     "jquery-param": "^1.0.2",
     "mtec-auto-message-generic": "0.0.8",
     "mtec-generic-message-loading": "0.0.9",

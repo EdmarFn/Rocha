@@ -7,6 +7,8 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
@@ -34,6 +36,10 @@ public class Produto extends EntidadeLogicamenteDeletavelEAuditavelTemporalmente
 	
 	@Column(nullable = true)
 	private String descricao;
+	
+	@JoinColumn(nullable = false)
+	@ManyToOne
+	private ClasseProduto classeProduto;
 	
 	@OneToOne(mappedBy = "produto")
 	private SaidaProduto saida;

@@ -18,12 +18,15 @@ export class CustomHttpInterceptor implements HttpInterceptor {
     if (!authorizationData) {
       // this.window.parent.postMessage('testeeee', 'http://localhost:4200');
     }
-    if (!authorizationData || !authorizationData.expiraEm) {
+    if (!authorizationData
+      // || !authorizationData.expiraEm
+      ) {
       // TODO
-    } else if (new Date() > authorizationData.expiraEm) {
+    // } else if (new Date() > authorizationData.expiraEm) {
       // TODO
     } else {
       request = request.clone({headers: request.headers.set('Authorization', 'Bearer ' + authorizationData.token)});
+      request = request.clone({headers: request.headers.set('idEstabelecimentoAtivo', '2')});
     }
     // if (!request.headers.has('Accept')) {
       //   request = request.clone({headers: request.headers.set('Accept', 'application/json')});

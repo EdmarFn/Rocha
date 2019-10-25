@@ -32,10 +32,11 @@
               "node_modules/primeicons/primeicons.css",
               "node_modules/primeng/resources/themes/nova-light/theme.css",
               "node_modules/primeng/resources/primeng.min.css",
-              "src/styles.sass",
+              "src/styles.sass"
 
             ],
             "scripts": [
+              "node_modules/iframe-resizer/js/iframeResizer.min.js",
               "node_modules/chart.js/dist/Chart.js",
               "node_modules/quill/dist/quill.js"
             ]
