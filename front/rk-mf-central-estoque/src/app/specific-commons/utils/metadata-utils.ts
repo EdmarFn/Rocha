@@ -22,11 +22,22 @@ export class MetadataUtils {
     return fields;
   }
 
+
+  static getField(metadataClass: MetadataClass, nameField: string): Field {
+    let fieldRetorno: Field = null;
+    this.getFields(metadataClass).forEach(field => {
+      if (field.name === nameField) {
+        fieldRetorno = field;
+      }
+    });
+    return fieldRetorno;
+  }
+
   static getFieldsWithClassMapped(metadataClass: MetadataClass): Field[] {
     const fields = new Array<Field>();
     Object.keys(metadataClass.fields).forEach(key => {
       const field = metadataClass.fields[key] as Field;
-      if (this.seCampoIsDeTipoMapeadoNoMetadata(field)) {
+      if (this.seCampoIsDeTipoMapeadoNoMetadata(field) || (this.ifFieldIsArray(field) && this.getClass(this.getGenericTypeOfArrayField(field)) !== null)) {
         fields.push(field);
       }
     });
@@ -75,18 +86,20 @@ export class MetadataUtils {
       return false;
     }
   }
-
-  static getClassInMetadataThatRepresentsTypeOfField(field: Field): MetadataClass {
-    const arrayFields: Field[] = new Array<Field>();
+  static getClassInMetadataThatRepresentsTypeOfName(nomeTipoField: string): MetadataClass {
     const classes = Metadata.Classes;
-    let classeRetorno = null
+    let classeRetorno = null;
     Object.keys(classes).forEach(key => {
-      if ((classes[key] as MetadataClass).name === field.type) {
+      if ((classes[key] as MetadataClass).name === nomeTipoField) {
         classeRetorno = classes[key] as MetadataClass;
         return;
       }
     });
     return classeRetorno;
+  }
+  static getClassInMetadataThatRepresentsTypeOfField(field: Field): MetadataClass {
+    const nomeTipoField = field.type;
+    return this.getClassInMetadataThatRepresentsTypeOfName(nomeTipoField);
   }
 
 
@@ -100,6 +113,23 @@ export class MetadataUtils {
       }
     });
     return classeRetorno;
+  }
+
+  static ifFieldIsArray(field: Field) {
+    return field.type.indexOf('Array') !== -1;
+  }
+
+  static getGenericTypeOfArrayField(field: Field) {
+    if (this.ifFieldIsArray(field)) {
+      const match: Array<string> = field.type.match('[a-zA-Z]+[<]([a-zA-Z]+)[>]');
+      if (!match || match.length < 2) {
+        throw new Error('A busca pelo GenericType não retornou resultado');
+      }
+
+      return match[1];
+    } else {
+      throw new Error('Field is not Array type');
+    }
   }
 
   static seCampoIsDeTipoMapeadoNoMetadata(field: Field): boolean {

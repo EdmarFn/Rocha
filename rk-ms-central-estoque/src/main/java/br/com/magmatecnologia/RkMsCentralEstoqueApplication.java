@@ -9,7 +9,10 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.stereotype.Component;
 
 import br.com.magmatecnologia.entities.ClasseProduto;
+import br.com.magmatecnologia.entities.Entrada;
+import br.com.magmatecnologia.entities.GrupoItens;
 import br.com.magmatecnologia.repositories.ClasseProdutoRepository;
+import br.com.magmatecnologia.repositories.EntradaRepository;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -27,6 +30,9 @@ public class RkMsCentralEstoqueApplication {
 
 		@Autowired
 		private ClasseProdutoRepository classeProdutoRepository;
+		
+		@Autowired
+		private EntradaRepository entradaRepository;
 		
 		@Override
 		public void run(String... args) throws Exception {
@@ -52,6 +58,7 @@ public class RkMsCentralEstoqueApplication {
 			inserirClasseProduto("Teste13");
 			inserirClasseProduto("Teste14");
 			inserirClasseProduto("Teste15");
+			inserirEntrada(12L);
 		}
 
 		private void inserirClasseProduto(String nome) {
@@ -59,6 +66,16 @@ public class RkMsCentralEstoqueApplication {
 			classe.setIdEstabelecimento(1L);
 			classe.setNome(nome);;
 			classeProdutoRepository.save(classe);
+		}
+		
+		private void inserirEntrada(Long quantidadeItens) {
+			Entrada entrada = new Entrada();
+			GrupoItens gi = new GrupoItens();
+			gi.setClasseProduto(classeProdutoRepository.findAll().get(0));
+			entrada.setIdEstabelecimento(1L);
+			gi.setQuantidadeItens(quantidadeItens);
+			entrada.getGruposDeItens().add(gi);
+			entradaRepository.save(entrada);
 		}
 	}
 

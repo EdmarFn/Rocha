@@ -10,7 +10,6 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
-import br.com.magmatecnologia.entities.interfaces.EntidadeAuditavelTemporalmente;
 import br.com.magmatecnologia.entities.interfaces.EntidadeVinculavelAEstabelecimento;
 import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import lombok.Data;
@@ -22,7 +21,7 @@ import lombok.experimental.FieldNameConstants;
 @Data
 @Entity
 @Table
-public class ClasseProduto extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente implements EntidadeAuditavelTemporalmente, EntidadeVinculavelAEstabelecimento{
+public class ClasseProduto extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente implements EntidadeVinculavelAEstabelecimento{
 	
 	
 	@Id

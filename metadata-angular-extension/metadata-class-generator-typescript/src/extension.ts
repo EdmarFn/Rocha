@@ -104,7 +104,7 @@ function gravarMetadados() {
 
 			let contentOfMetadataFile = '';
 			classesEncotradas.forEach(classeEncontrada => {
-				contentOfMetadataFile = 'import {'+classeEncontrada.nome+'} from  \''+(classeEncontrada.relativePath.replace('.ts', '').split('\\\\').join('/')).replace('/','')+'\';' + os.EOL + os.EOL;
+				contentOfMetadataFile += 'import {'+classeEncontrada.nome+'} from  \''+(classeEncontrada.relativePath.replace('.ts', '').split('\\\\').join('/')).replace('/','')+'\';' + os.EOL + os.EOL;
 			});
 
 			contentOfMetadataFile += 'export class Metadata {';
@@ -269,7 +269,7 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 	propriedades += 'newInstance' + ': () => new '+classe.nome +'(), ';
 	propriedades += os.EOL;
 	propriedades += 'fields' + ': {';
-	let regexp = /([A-z]+)[\s]*:[\s]*([A-z]+)[\s]*[;=]/g;
+	let regexp = /([A-z]+)[\s]*:[\s]*([A-z<>]+)[\s]*[;=]/g;
 	let match = null;
 	
 		let isFirsIterate = true;

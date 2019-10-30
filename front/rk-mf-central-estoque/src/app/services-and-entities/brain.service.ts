@@ -1,14 +1,13 @@
-import { ClasseProduto } from 'src/app/services-and-entities/entities/classe-produto';
-import { ObjetoSpringDataRestIdentificavelENomeavel } from './../../commons/interfaces/utils/ObjetoSpringDataRestIdentificavel';
+import { GrupoItensService } from './services/grupo-itens.service';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { MetadataClass } from './../specific-commons/utils/metadata-class';
 import { ClassesProdutoService } from './services/classes-produto.service';
 import { Metadata } from './../metadata';
 import { Injectable, Injector, Type, InjectionToken } from '@angular/core';
+import { EntradaService } from './services/entrada.service';
 interface MapeamentoServiceEntidade {
   metadataClass: MetadataClass;
   service: Type<SpringBootService<any>> | InjectionToken<SpringBootService<any>>;
-  newInstance: () => ObjetoSpringDataRestIdentificavelENomeavel<any>;
 }
 
 
@@ -26,13 +25,14 @@ export class BrainService {
 
 
   private carregarMapeamentos() {
-    this.mapeamentos.push({metadataClass: Metadata.Classes.ClasseProduto,
-      service: ClassesProdutoService,
-      newInstance: () => new ClasseProduto()});
+    this.mapeamentos.push(
+      {metadataClass: Metadata.Classes.ClasseProduto, service: ClassesProdutoService},
+      {metadataClass: Metadata.Classes.Entrada, service: EntradaService},
+      {metadataClass: Metadata.Classes.GrupoItens, service: GrupoItensService});
   }
 
   newInstance(metadataClass: MetadataClass) {
-    return this.obterMapeamento(metadataClass).newInstance();
+    return metadataClass.newInstance();
   }
 
   obterService(metadataClass: MetadataClass): SpringBootService<any> {

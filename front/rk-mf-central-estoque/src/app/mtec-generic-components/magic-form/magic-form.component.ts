@@ -1,3 +1,5 @@
+import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
+import { UtilsArray } from './../../../commons/classes/uteis/UtilsArray';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { GenericService } from 'src/commons/classes/core/generic.service';
@@ -28,7 +30,7 @@ export class MagicFormComponent implements OnInit {
 
 
   edicaoForm: FormGroup;
-  servicePrincipal: GenericService<any>;
+  servicePrincipal: SpringBootService<any>;
   metadataClass: MetadataClass;
   saveFunction: (item: any) => Promise<any>;
   afterSaveFunction: (item: any) => void;
@@ -44,7 +46,7 @@ export class MagicFormComponent implements OnInit {
               public brainService: BrainService) { }
 
   ngOnInit() {
-    this.servicePrincipal = this.brainService.obterService(this.obterMetadataClass());
+
     if (this.config.data) {
       this.objectForm = this.config.data.objectForm;
       this.saveFunction = this.config.data.saveFunction;
@@ -54,6 +56,7 @@ export class MagicFormComponent implements OnInit {
       }
       this.afterSaveFunction = this.config.data.afterSave;
     }
+    this.servicePrincipal = this.brainService.obterService(this.obterMetadataClass());
     this.edicaoForm = this.construirForm(this.obterMetadataClass(), this.objectForm);
   }
 
@@ -71,9 +74,23 @@ export class MagicFormComponent implements OnInit {
     let textoParametroGroupToEval = '{';
     fields.forEach((field: Field, index) => {
       if (this.seCampoIsDeTipoMapeadoNoMetadata(field)) {
-        this.promisesThatLoadRepositories.push(this.adicionarRepositorioDeOpcoesParaSelecao(field, metadataClass));
+        this.promisesThatLoadRepositories.push(
+          this.adicionarRepositorioDeOpcoesParaSelecao(field, MetadataUtils.getClassInMetadataThatRepresentsTypeOfField(field)));
       }
-      objetoToParameterGroup[field.name] = [objectForm ? objectForm[field.name] : '', this.ifFieldIsId(field) ? null : Validators.required];
+      if (this.ifFieldIsArray(field)) {
+        if (!objectForm[field.name]) {
+          objectForm[field.name] = new Array<any>();
+        } else {
+          this.servicePrincipal.obterPropriedadeDoObjetoViaHateoas(objectForm, field).then(resp => {
+            const objeto = {};
+            objeto[field.name] = resp;
+            this.edicaoForm.patchValue(objeto);
+            // objetoToParameterGroup[field.name] = [objectForm ? objectForm[field.name] : '', this.ifFieldIsId(field) ? null : this.ifFieldIsArray(field) ? []: Validators.required];
+          });
+        }
+      }
+
+      objetoToParameterGroup[field.name] = [objectForm ? objectForm[field.name] : '', this.ifFieldIsId(field) ? null : this.ifFieldIsArray(field) ? []: Validators.required];
     });
 
     if (this.promisesThatLoadRepositories.length !== 0) {
@@ -105,6 +122,26 @@ export class MagicFormComponent implements OnInit {
 
   ifFieldIsId(field: Field) {
     return MetadataUtils.ifFieldHasDecorator(field, Metadata.Decorators.Id);
+  }
+
+  ifFieldIsArray(field: Field) {
+    return MetadataUtils.ifFieldIsArray(field);
+  }
+
+  getMetadataClassOfGenericTypeInField(field: Field) {
+    const nameType = MetadataUtils.getGenericTypeOfArrayField(field);
+    if (!nameType || nameType.length < 1) {
+      throw new Error('Houve um erro ao obter o nome do tipo genérico do field informado');
+    }
+    let metadataClassEncontrada = null;
+    UtilsArray.forEachPropertiesOfObject(Metadata.Classes, (metadataClass: MetadataClass) => {
+      if (metadataClass.name === nameType) {
+        metadataClassEncontrada = metadataClass;
+        return;
+      }
+    });
+
+    return metadataClassEncontrada;
   }
 
   obterMetadataDoTipoDoCampo(field: Field): MetadataClass {

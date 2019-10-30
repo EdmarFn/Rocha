@@ -1,10 +1,13 @@
+import { Identificavel } from './../../../commons/interfaces/utils/Identificavel';
+import { Distinguivel } from './../../../commons/interfaces/utils/Distinguivel';
+import { Nomeavel } from './../../../commons/interfaces/utils/Nomeavel';
 import { UtilsString } from './../../../commons/classes/uteis/UtilsString';
 import { Metadata } from 'src/app/metadata';
 import { MetadataUtils } from 'src/app/specific-commons/utils/metadata-utils';
 import { UtilsArray } from './../../../commons/classes/uteis/UtilsArray';
 import { MagicFormComponent } from './../magic-form/magic-form.component';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, forwardRef, AfterViewInit } from '@angular/core';
 import { ConfiguracaoColuna, ConfiguracaoColunaBuilder } from '@mtec/mtec-simple-table-generic';
 import { MetadataClass } from 'src/app/specific-commons/utils/metadata-class';
 import { BrainService } from 'src/app/services-and-entities/brain.service';
@@ -12,6 +15,7 @@ import { ConfirmationService, DialogService } from 'primeng/api';
 import { ObjetoSpringDataRestIdentificavelENomeavel } from 'src/commons/interfaces/utils/ObjetoSpringDataRestIdentificavel';
 import { Field } from 'src/app/specific-commons/utils/field';
 import { Cacheador } from 'src/commons/classes/core/cacheador';
+import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 
 
 interface TypeCache {objeto: ObjetoSpringDataRestIdentificavelENomeavel<any>; promiseGetPropertyViaHateoas: Promise<string>; }
@@ -26,10 +30,54 @@ interface ParametroEntradaCacheadorPropertyViaHateoas {
   selector: 'mtec-magic-crud',
   templateUrl: './magic-crud.component.html',
   styleUrls: ['./magic-crud.component.scss'],
-  providers: [ConfirmationService, DialogService],
+  providers: [ConfirmationService, DialogService, {
+    provide: NG_VALUE_ACCESSOR,
+    multi: true,
+    useExisting: forwardRef(() => MagicCrudComponent),
+  }],
   entryComponents: [MagicFormComponent],
 })
-export class MagicCrudComponent implements OnInit {
+export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAccessor {
+  ngAfterViewInit(): void {
+    this.saveFunction = this.loadSaveFunction();
+    this.deleteFunction = this.loadDeleteFunction();
+  }
+
+
+  // get accessor
+  get value(): any {
+    if (this.valorFormControl && this.valorFormControl.length !== this.count) {
+      this.count = this.valorFormControl.length;
+      this.onChangeCallback(this.valorFormControl);
+    }
+    return this.valorFormControl;
+  }
+
+  // set accessor including call the onchange callback
+  set value(v: any) {
+    if (v !== this.valorFormControl) {
+      this.valorFormControl = v;
+      this.onChangeCallback(v);
+    }
+  }
+
+  constructor(public brainService: BrainService,
+              private confirmationService: ConfirmationService,
+              private dialogService: DialogService) { }
+
+
+  // form control
+
+  public valorFormControl: Array<any>;
+  count = 0;
+  public onTouchedCallback: () => void;
+  public onChangeCallback: (_: any) => void;
+
+
+
+
+
+
 
   public configuracoesColunas: Array<ConfiguracaoColuna> = new Array<ConfiguracaoColuna>();
 
@@ -43,16 +91,32 @@ export class MagicCrudComponent implements OnInit {
   @Input()
   private fieldsToShowInList: Field[];
 
+  @Input()
+  saveFunction: (item: ObjetoSpringDataRestIdentificavelENomeavel<any>) => Promise<any>;
+
+  @Input()
+  deleteFunction: (item: ObjetoSpringDataRestIdentificavelENomeavel<any>) => Promise<any>;
+
+
   private fieldsToShow: Field[];
 
   public service: SpringBootService<ObjetoSpringDataRestIdentificavelENomeavel<any>>;
-
-  constructor(public brainService: BrainService,
-              private confirmationService: ConfirmationService,
-              private dialogService: DialogService) { }
+  writeValue(obj: any): void {
+    this.valorFormControl = obj;
+  }
+  registerOnChange(fn: any): void {
+    this.onChangeCallback = fn;
+  }
+  registerOnTouched(fn: any): void {
+    this.onTouchedCallback = fn;
+  }
+  setDisabledState?(isDisabled: boolean): void {
+    throw new Error('Method not implemented.');
+  }
 
   ngOnInit() {
     this.verificarInputsObrigatorios();
+
     const service = this.carregarService(this.getMetadataClass());
     this.service = service;
     const fieldsToShow = this.carregarFieldsToShow(this.getMetadataClass());
@@ -137,13 +201,18 @@ export class MagicCrudComponent implements OnInit {
                                fieldsToShow: Field[],
                                service: SpringBootService<ObjetoSpringDataRestIdentificavelENomeavel<any>>) {
     UtilsArray.clear(this.configuracoesColunas);
+    const saveFunction = this.saveFunction;
     fieldsToShow.forEach((field => {
       if (MetadataUtils.seCampoIsDeTipoMapeadoNoMetadata(field)) {
-        const cacheador = this.criarCacheadorToGetPropertyViaHateoas(service);
+        // const cacheador = this.criarCacheadorToGetPropertyViaHateoas(service);
 
         this.configuracoesColunas.push(new ConfiguracaoColuna(field.name,
           field.name,
           false, null, (objeto: ObjetoSpringDataRestIdentificavelENomeavel<any>) => {
+            if (objeto[field.name] && (objeto[field.name] as Nomeavel).getNome && (objeto[field.name] as Nomeavel).getNome()) {
+              return (objeto[field.name] as Nomeavel).getNome();
+            } else if (objeto && objeto._links && objeto._links[field.name]) {
+
             return service.obterPropriedadeDoObjetoViaHateoas(objeto, field)
           .then((objetoViaHateoas: ObjetoSpringDataRestIdentificavelENomeavel<any>) => {
               objeto[field.name] = objetoViaHateoas;
@@ -154,7 +223,11 @@ export class MagicCrudComponent implements OnInit {
               }
               return '';
             });
-          }));
+
+          } else {
+            return '';
+          }
+        }));
       } else {
         this.configuracoesColunas.push(new ConfiguracaoColuna(field.name, field.name, true, null));
       }
@@ -173,10 +246,58 @@ export class MagicCrudComponent implements OnInit {
 
   public abrirFormulario(metadataClass: MetadataClass, item: any) {
     this.dialogService.open(MagicFormComponent, {
-      data: { metadataClass, objectForm: item, afterSave: (object) => this.afterSave(object) },
+      data: { metadataClass, objectForm: item, saveFunction: this.saveFunction, afterSave: (object) => this.afterSave(object) },
       header: 'Formulário ' + UtilsString.toTitleCaseWithSpace(this.metadataClass.name),
       width: '70%'
     });
+  }
+
+  loadDeleteFunction() {
+    if (this.deleteFunction) {
+      return this.deleteFunction;
+    } else if (this.valorFormControl) {
+      return (item: ObjetoSpringDataRestIdentificavelENomeavel<any> | Distinguivel) => {
+        return new Promise<any>((resolve, reject) => {
+        UtilsArray.excluirDoArray(this.value, item);
+        resolve(item);
+        });
+      };
+    } else {
+      return ((objeto: ObjetoSpringDataRestIdentificavelENomeavel<any>) => {
+        return this.service.excluirLogicamente(objeto.getId());
+      });
+    }
+
+  }
+
+
+
+  loadSaveFunction() {
+    if (this.saveFunction) {
+      return this.saveFunction;
+    } else if (this.valorFormControl) {
+      return (item: ObjetoSpringDataRestIdentificavelENomeavel<any>) => {
+        return new Promise<any>((resolve, reject) => {
+        this.salvarNaLista(this.valorFormControl, item);
+        resolve(item);
+        });
+      };
+    }
+
+    return null;
+  }
+
+  private salvarNaLista(lista: Array<any>, item: ObjetoSpringDataRestIdentificavelENomeavel<any>) {
+    const indiceDoObjetoNaLista = UtilsArray
+    .obterIndiceDoObjetoNaListaPorFuncaoDeComparacao(this.valorFormControl,
+       (itemInner: ObjetoSpringDataRestIdentificavelENomeavel<any>) => {
+      return itemInner.getId && item && item.getId && item.getId() && itemInner.getId() && itemInner.getId() === item.getId();
+    });
+    if (indiceDoObjetoNaLista === -1) {
+      lista.push(item);
+    } else {
+      lista[indiceDoObjetoNaLista] = item;
+    }
   }
 
   refreshTable() {
@@ -191,7 +312,7 @@ export class MagicCrudComponent implements OnInit {
     this.confirmationService.confirm({
         message: 'Deseja realmente excluir este item?',
         accept: () => {
-            this.service.excluirLogicamente(objeto.getId());
+            this.deleteFunction(objeto);
         }
     });
 }

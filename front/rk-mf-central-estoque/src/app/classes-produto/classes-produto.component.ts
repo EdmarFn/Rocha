@@ -35,48 +35,7 @@ export class ClassesProdutoComponent implements OnInit {
     // this.carregarConfiguracoesColunas(this.getMetadataClass());
   }
 
-//   verificarInputsObrigatorios() {
-//     if (!this.metadataClass) {
-//       throw new Error('O campo "metadataClass" deve ser informado');
-//     }
-//   }
 
-//   getMetadataClass() {
-//     return this.metadataClass;
-//   }
-
-
-//   carregarConfiguracoesColunas(metadataClass: MetadataClass) {
-//     const fieldsClasseProduto = metadataClass.fields;
-
-//     Object.keys(fieldsClasseProduto).forEach((key => {
-//       this.configuracoesColunas.push(new ConfiguracaoColuna(fieldsClasseProduto[key].name, fieldsClasseProduto[key].name, true, null));
-//     }));
-//     this.configuracoesColunas.push(ConfiguracaoColunaBuilder.new().addBotao('fas fa-edit', 'ui-button-info', null, (item: any) => {
-
-//       this.dialogService.open(FormularioClassesProdutoComponent, {
-//         data: {metadataClass, objectForm: item},
-//         header: 'Formulário Classe Produto',
-//         width: '70%'
-//       });
-
-//     }, 'teste').addBotao('fas fa-trash', 'ui-button-danger', null, (item: ObjetoSpringDataRestIdentificavel<any>) => {
-//       this.excluirItem(item);
-//     }, 'teste').build());
-//   }
-
-//   excluirItem<T extends ObjetoSpringDataRestIdentificavel<any>>(objeto: T) {
-//     this.confirmationService.confirm({
-//         message: 'Deseja realmente excluir este item?',
-//         accept: () => {
-//             this.brainService.obterService(this.getMetadataClass()).excluirLogicamente(objeto.getId());
-//         }
-//     });
-// }
-
-// onObjetoSelecionado(item: ObjetoSpringDataRestIdentificavel<any>) {
-
-// }
 getMetadataClass(): MetadataClass {
   return Metadata.Classes.ClasseProduto;
 }

@@ -1,4 +1,4 @@
-import { Injectable, Inject } from '@angular/core';
+import { Injectable, Inject, Injector } from '@angular/core';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { ClasseProduto } from 'src/app/services-and-entities/entities/classe-produto';
 import { HttpClient } from '@angular/common/http';
@@ -16,8 +16,8 @@ export class ClassesProdutoService extends SpringBootService<ClasseProduto>{
     return new ClasseProduto();
   }
 
-  constructor(@Inject('urlCentralEstoque') protected urlCentralEstoque: string, protected httpClient: HttpClient) {
-    super(urlCentralEstoque, httpClient);
+  constructor(@Inject('urlCentralEstoque') protected urlCentralEstoque: string, protected httpClient: HttpClient, protected injector: Injector) {
+    super(urlCentralEstoque, httpClient, injector);
 
   }
 }
