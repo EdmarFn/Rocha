@@ -5,7 +5,7 @@ atualizar angular última versão:
 
 
 ng new nomeDoMicroFront
-npm install primeng primeicons @angular/cdk @angular/animations ng2-currency-mask chart.js quill primeflex --save
+npm install primeng primeicons @angular/cdk @angular/animations ng2-currency-mask chart.js quill primeflex jquery-param @types/jquery-param --save
 
 npm install mtec-auto-message-generic --save
 npm install mtec-generic-message-loading --save
@@ -23,9 +23,19 @@ npm install @mtec/mtec-simple-table-generic --save
               "node_modules/primeng/resources/themes/nova-light/theme.css",
               "node_modules/primeng/resources/primeng.min.css",
 			  ""node_modules/primeflex/primeflex.css"
-              "src/styles.scss"q
+              "src/styles.scss"
             ],
 			
 			
 copiar src/mfIntegration/localStorage.html
 adicionar no assets do angular.json: "src/mfIntegration"
+
+adicionar módulo commons
+criar pasta: src/app/services-and-entities
+				-entities
+				-services
+				-brain.service.ts:
+					
+					
+gerar o repositorymetadata:
+	

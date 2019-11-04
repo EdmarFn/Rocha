@@ -1,7 +1,7 @@
 import { Distinguivel } from './../../../commons/interfaces/utils/Distinguivel';
 import { ClasseProduto } from './classe-produto';
-import { Id } from './utils/annotations/id';
-import { GenerateMetadata } from './utils/annotations/generate-metadata';
+import { Id } from '../../../commons/metadata-generator/annotations/id';
+import { GenerateMetadata } from '../../../commons/metadata-generator/annotations/generate-metadata';
 import { IdentificavelENomeavel } from 'src/commons/interfaces/utils/IdentificavelENomeavel';
 import { ObjetoSpringDataRest } from 'src/commons/interfaces/utils/ObjetoSpringDataRest';
 import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';

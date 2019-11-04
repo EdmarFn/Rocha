@@ -1,0 +1,55 @@
+import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
+import { MetadataClass } from '../../commons/metadata-generator/metadata-class';
+import { Metadata } from './../metadata';
+import { Injectable, Injector, Type, InjectionToken } from '@angular/core';
+interface MapeamentoServiceEntidade {
+  metadataClass: MetadataClass;
+  service: Type<SpringBootService<any>> | InjectionToken<SpringBootService<any>>;
+}
+
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class BrainService {
+
+  mapeamentos = new Array<MapeamentoServiceEntidade>();
+
+  constructor(private injector: Injector) {
+    this.carregarMapeamentos();
+  }
+
+
+  private carregarMapeamentos() {
+    // this.mapeamentos.push(
+    //   {metadataClass: Metadata.Classes.ClasseProduto, service: ClassesProdutoService},
+    //   {metadataClass: Metadata.Classes.Entrada, service: EntradaService},
+    //   {metadataClass: Metadata.Classes.GrupoItens, service: GrupoItensService});
+  }
+
+  newInstance(metadataClass: MetadataClass) {
+    return metadataClass.newInstance();
+  }
+
+  obterService(metadataClass: MetadataClass): SpringBootService<any> {
+    const mapeamentoEncontrado: MapeamentoServiceEntidade = this.obterMapeamento(metadataClass);
+    if (mapeamentoEncontrado) {
+      return this.injetar(mapeamentoEncontrado.service);
+    }
+  }
+
+  private obterMapeamento(metadataClass: MetadataClass): MapeamentoServiceEntidade {
+    let mapeamentoEncontrado: MapeamentoServiceEntidade = null;
+    this.mapeamentos.forEach(mapeamento => {
+      if (mapeamento.metadataClass === metadataClass) {
+        mapeamentoEncontrado = mapeamento;
+      }
+    });
+    return mapeamentoEncontrado;
+  }
+
+  private injetar(classe: Type<any> | InjectionToken<any>) {
+    return this.injector.get(classe);
+  }
+}
