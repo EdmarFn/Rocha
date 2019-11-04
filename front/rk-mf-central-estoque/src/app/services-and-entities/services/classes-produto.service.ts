@@ -1,3 +1,4 @@
+import { BrainService } from './../brain.service';
 import { Metadata } from './../../metadata';
 import { Injectable, Inject, Injector } from '@angular/core';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
@@ -17,8 +18,8 @@ export class ClassesProdutoService extends SpringBootService<ClasseProduto>{
     return new ClasseProduto();
   }
 
-  constructor(@Inject('urlCentralEstoque') protected urlCentralEstoque: string, protected httpClient: HttpClient, protected injector: Injector) {
-    super(urlCentralEstoque, httpClient, injector, Metadata);
+  constructor(@Inject('urlCentralEstoque') protected urlCentralEstoque: string, protected httpClient: HttpClient, protected brainService: BrainService) {
+    super(urlCentralEstoque, httpClient, brainService, Metadata);
 
   }
 }
