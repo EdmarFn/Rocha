@@ -1,5 +1,5 @@
 <div class="p-grid p-dir-col" [formGroup]="edicaoForm">
-  <ng-container  *ngFor="let field of obterFieldsDaMetadataClass(obterMetadataClass()); let i = index">
+  <ng-container  *ngFor="let field of obterFieldsDaMetadataClass(obterRepositoryMetadata(),obterMetadataClass()); let i = index">
     <div [hidden]="ifFieldIsId(field)" class="p-col">
     <input  *ngIf="!seCampoIsDeTipoMapeadoNoMetadata(field) && !ifFieldIsArray(field) && !ifFieldIsBigText(field)" pInputText type="text" name="{{field.name}}"
         formControlName="{{field.name}}"

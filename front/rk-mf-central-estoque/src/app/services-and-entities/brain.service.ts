@@ -10,26 +10,35 @@ interface MapeamentoServiceEntidade {
   service: Type<SpringBootService<any>> | InjectionToken<SpringBootService<any>>;
 }
 
-
+class MapeamentosUtils {
+  static getMapeamentos() {
+    const mapeamentos = new Array<MapeamentoServiceEntidade>();
+    mapeamentos.push(
+      {metadataClass: Metadata.Classes.ClasseProduto, service: ClassesProdutoService},
+      {metadataClass: Metadata.Classes.Entrada, service: EntradaService},
+      {metadataClass: Metadata.Classes.GrupoItens, service: GrupoItensService});
+    return mapeamentos;
+  }
+}
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BrainService {
 
   mapeamentos = new Array<MapeamentoServiceEntidade>();
 
   constructor(private injector: Injector) {
-    this.carregarMapeamentos();
+    this.mapeamentos = MapeamentosUtils.getMapeamentos();
   }
 
 
-  private carregarMapeamentos() {
-    this.mapeamentos.push(
-      {metadataClass: Metadata.Classes.ClasseProduto, service: ClassesProdutoService},
-      {metadataClass: Metadata.Classes.Entrada, service: EntradaService},
-      {metadataClass: Metadata.Classes.GrupoItens, service: GrupoItensService});
-  }
+  // private carregarMapeamentos() {
+  //   this.mapeamentos.push(
+  //     {metadataClass: Metadata.Classes.ClasseProduto, service: ClassesProdutoService},
+  //     {metadataClass: Metadata.Classes.Entrada, service: EntradaService},
+  //     {metadataClass: Metadata.Classes.GrupoItens, service: GrupoItensService});
+  // }
 
   newInstance(metadataClass: MetadataClass) {
     return metadataClass.newInstance();

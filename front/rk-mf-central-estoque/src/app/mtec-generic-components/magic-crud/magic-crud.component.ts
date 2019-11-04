@@ -260,6 +260,10 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
     });
   }
 
+  getRepositoryMetadata(): RepositoryMetadata {
+    return this.repositoryMetadata;
+  }
+
   loadDeleteFunction() {
     if (this.deleteFunction) {
       return this.deleteFunction;

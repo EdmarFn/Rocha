@@ -1,3 +1,4 @@
+import { RepositoryMetadata } from './../../commons/metadata-generator/repository-metadata';
 import { Metadata } from './../metadata';
 import { MetadataClass } from 'src/commons/metadata-generator/metadata-class';
 // import { ObjetoSpringDataRestIdentificavel } from './../../commons/interfaces/utils/ObjetoSpringDataRestIdentificavel';
@@ -38,6 +39,10 @@ export class ClassesProdutoComponent implements OnInit {
 
 getMetadataClass(): MetadataClass {
   return Metadata.Classes.ClasseProduto;
+}
+
+getRepositoryMetadata(): RepositoryMetadata {
+  return Metadata;
 }
 
 }
