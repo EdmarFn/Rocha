@@ -1,19 +1,20 @@
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { UtilsArray } from './../../../commons/classes/uteis/UtilsArray';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { GenericService } from 'src/commons/classes/core/generic.service';
-import { MetadataClass } from 'src/app/specific-commons/utils/metadata-class';
+import { MetadataClass } from 'src/commons/metadata-generator/metadata-class';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/api';
 import { BrainService } from 'src/app/services-and-entities/brain.service';
-import { Field } from 'src/app/specific-commons/utils/field';
-import { MetadataUtils } from 'src/app/specific-commons/utils/metadata-utils';
+import { Field } from 'src/commons/metadata-generator/field';
+import { MetadataUtils } from 'src/commons/metadata-generator/metadata-utils';
 import { forkJoin } from 'rxjs';
 import { IdentificavelENomeavel } from 'src/commons/interfaces/utils/IdentificavelENomeavel';
 import { UtilsComponentsPrime } from 'src/commons/classes/uteis/UtilsComponentsPrime';
 import { Metadata } from 'src/app/metadata';
 import { ItemDropDown } from 'src/commons/interfaces/utils/ItemDropDown';
 import { UtilsObjeto } from 'src/commons/classes/uteis/UtilsObjeto';
+import { RepositoryMetadata } from 'src/commons/metadata-generator/repository-metadata';
 
 interface RepositorioOpcoesTiposMedatadata {
   metadataClass: MetadataClass;
@@ -28,6 +29,8 @@ interface RepositorioOpcoesTiposMedatadata {
 })
 export class MagicFormComponent implements OnInit {
 
+  @Input()
+  private repositoryMetadata: RepositoryMetadata;
 
   edicaoForm: FormGroup;
   servicePrincipal: SpringBootService<any>;
@@ -51,10 +54,14 @@ export class MagicFormComponent implements OnInit {
       this.objectForm = this.config.data.objectForm;
       this.saveFunction = this.config.data.saveFunction;
       this.metadataClass = this.config.data.metadataClass;
+      this.repositoryMetadata = this.config.data.repositoryMetadata;
       if (!this.objectForm) {
         this.objectForm = this.metadataClass.newInstance();
       }
       this.afterSaveFunction = this.config.data.afterSave;
+    }
+    if (!this.repositoryMetadata) {
+      throw new Error('O repositoryMetadata deve ser informado.');
     }
     this.servicePrincipal = this.brainService.obterService(this.obterMetadataClass());
     this.edicaoForm = this.construirForm(this.obterMetadataClass(), this.objectForm);
@@ -64,8 +71,10 @@ export class MagicFormComponent implements OnInit {
     return this.metadataClass;
   }
 
+
+
   obterFieldsDaMetadataClass(metadataClass: MetadataClass): Field[] {
-    return MetadataUtils.getFieldsAsArray(metadataClass);
+    return MetadataUtils.get(this.repositoryMetadata).getFieldsAsArray(metadataClass);
   }
 
   private construirForm(metadataClass: MetadataClass, objectForm: any): FormGroup {
@@ -75,7 +84,8 @@ export class MagicFormComponent implements OnInit {
     fields.forEach((field: Field, index) => {
       if (this.seCampoIsDeTipoMapeadoNoMetadata(field)) {
         this.promisesThatLoadRepositories.push(
-          this.adicionarRepositorioDeOpcoesParaSelecao(field, MetadataUtils.getClassInMetadataThatRepresentsTypeOfField(field)));
+          this.adicionarRepositorioDeOpcoesParaSelecao(field,
+            MetadataUtils.get(this.repositoryMetadata).getClassInMetadataThatRepresentsTypeOfField(field)));
       }
       if (this.ifFieldIsArray(field)) {
         if (!objectForm[field.name]) {
@@ -107,7 +117,7 @@ export class MagicFormComponent implements OnInit {
 
 
   private adicionarRepositorioDeOpcoesParaSelecao(field: Field, metadataClass: MetadataClass): Promise<any> {
-    return this.brainService.obterService(MetadataUtils.getClassInMetadataThatRepresentsTypeOfField(field))
+    return this.brainService.obterService(MetadataUtils.get(this.repositoryMetadata).getClassInMetadataThatRepresentsTypeOfField(field))
       .listarTodosAtivos()
       .then((items: Array<IdentificavelENomeavel<any>>) => {
         const listItemDropDown = UtilsComponentsPrime
@@ -117,19 +127,23 @@ export class MagicFormComponent implements OnInit {
   }
 
   seCampoIsDeTipoMapeadoNoMetadata(field: Field): boolean {
-    return MetadataUtils.seCampoIsDeTipoMapeadoNoMetadata(field);
+    return MetadataUtils.get(this.repositoryMetadata).seCampoIsDeTipoMapeadoNoMetadata(field);
   }
 
   ifFieldIsId(field: Field) {
-    return MetadataUtils.ifFieldHasDecorator(field, Metadata.Decorators.Id);
+    return MetadataUtils.get(this.repositoryMetadata).ifFieldHasDecorator(field, Metadata.Decorators.Id);
   }
 
   ifFieldIsArray(field: Field) {
-    return MetadataUtils.ifFieldIsArray(field);
+    return MetadataUtils.get(this.repositoryMetadata).ifFieldIsArray(field);
+  }
+
+  ifFieldIsBigText(field: Field): boolean {
+    return MetadataUtils.get(this.repositoryMetadata).ifFieldHasDecorator(field, Metadata.Decorators.BigText);
   }
 
   getMetadataClassOfGenericTypeInField(field: Field) {
-    const nameType = MetadataUtils.getGenericTypeOfArrayField(field);
+    const nameType = MetadataUtils.get(this.repositoryMetadata).getGenericTypeOfArrayField(field);
     if (!nameType || nameType.length < 1) {
       throw new Error('Houve um erro ao obter o nome do tipo genérico do field informado');
     }
@@ -145,7 +159,7 @@ export class MagicFormComponent implements OnInit {
   }
 
   obterMetadataDoTipoDoCampo(field: Field): MetadataClass {
-    return MetadataUtils.getClassInMetadataThatRepresentsTypeOfField(field);
+    return MetadataUtils.get(this.repositoryMetadata).getClassInMetadataThatRepresentsTypeOfField(field);
   }
 
   obterOpcoesDisponiveisSelecao(metadataClass: MetadataClass): Array<ItemDropDown> {

@@ -1,10 +1,16 @@
 <div class="p-grid p-dir-col" [formGroup]="edicaoForm">
   <ng-container  *ngFor="let field of obterFieldsDaMetadataClass(obterMetadataClass()); let i = index">
     <div [hidden]="ifFieldIsId(field)" class="p-col">
-    <input  *ngIf="!seCampoIsDeTipoMapeadoNoMetadata(field) && !ifFieldIsArray(field)" pInputText type="text" name="{{field.name}}"
+    <input  *ngIf="!seCampoIsDeTipoMapeadoNoMetadata(field) && !ifFieldIsArray(field) && !ifFieldIsBigText(field)" pInputText type="text" name="{{field.name}}"
         formControlName="{{field.name}}"
         placeholder="Preencha o {{field.name}}"
         autofocus/>
+
+        <textarea [rows]="5" style="width: 100%;" autoResize="true" *ngIf="ifFieldIsBigText(field)" pInputTextarea type="text" name="{{field.name}}"
+        formControlName="{{field.name}}"
+        placeholder="Preencha o {{field.name}}"
+        autofocus></textarea>
+
     <p-dropdown *ngIf="seCampoIsDeTipoMapeadoNoMetadata(field)" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecao(obterMetadataDoTipoDoCampo(field))"></p-dropdown>
     <mtec-magic-crud *ngIf="ifFieldIsArray(field)" formControlName="{{field.name}}" [metadataClass]="getMetadataClassOfGenericTypeInField(field)"></mtec-magic-crud>
       </div>

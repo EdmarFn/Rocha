@@ -1,5 +1,5 @@
 import { Metadata } from './../metadata';
-import { MetadataClass } from 'src/app/specific-commons/utils/metadata-class';
+import { MetadataClass } from 'src/commons/metadata-generator/metadata-class';
 // import { ObjetoSpringDataRestIdentificavel } from './../../commons/interfaces/utils/ObjetoSpringDataRestIdentificavel';
 // import { MetadataClass } from './../specific-commons/utils/metadata-class';
 // import { FormularioClassesProdutoComponent } from './formulario-classes-produto/formulario-classes-produto.component';

@@ -1,0 +1,25 @@
+<html>
+<script>
+const nameEventSalvarLocalStorage = 'salvarLocalStorage';
+window.addEventListener('message', (objeto) => {
+      const tipoComunicacao = nameEventSalvarLocalStorage;
+      if (objeto.data && objeto.data.tipoComunicacao === tipoComunicacao) {
+        const conteudo = objeto.data.conteudo;
+
+        if (!conteudo) {
+          throw new Error('Conteudo da mensagem de ' + tipoComunicacao + ' está vazio');
+        }
+
+        const nomeVariavel = objeto.data.nomeVariavel;
+
+        if (!nomeVariavel) {
+          throw new Error('Nome da variável está vazio');
+        }
+
+        window.localStorage.setItem(nomeVariavel, JSON.stringify(conteudo));
+      }
+
+   }, false);
+</script>
+
+</html>

@@ -44,7 +44,7 @@ decorators: []
 informacoes: {
 name: 'informacoes', 
 type: 'string', 
-decorators: []
+decorators: [{name: 'BigText', declaration: '@BigText()'}]
 }
 }
 },GrupoItens: {
@@ -71,7 +71,8 @@ decorators: []
 }
 };
 static Decorators = {
-GenerateMetadata: {name: 'GenerateMetadata', relativePath: '\\src\\app\\services-and-entities\\entities\\utils\\annotations\\generate-metadata.ts'}
+BigText: {name: 'BigText', relativePath: '\\src\\app\\services-and-entities\\entities\\utils\\annotations\\big-text.ts'}
+,GenerateMetadata: {name: 'GenerateMetadata', relativePath: '\\src\\app\\services-and-entities\\entities\\utils\\annotations\\generate-metadata.ts'}
 ,Id: {name: 'Id', relativePath: '\\src\\app\\services-and-entities\\entities\\utils\\annotations\\id.ts'}
 
 }

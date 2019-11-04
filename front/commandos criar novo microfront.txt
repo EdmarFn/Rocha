@@ -5,18 +5,12 @@ atualizar angular última versão:
 
 
 ng new nomeDoMicroFront
-npm install primeng --save
-npm install primeicons --save
+npm install primeng primeicons @angular/cdk @angular/animations ng2-currency-mask chart.js quill primeflex --save
 
 npm install mtec-auto-message-generic --save
 npm install mtec-generic-message-loading --save
 npm install @mtec/mtec-simple-table-generic --save
-npm install @angular/cdk --save
-npm install @angular/animations --save
-npm install ng2-currency-mask --save
-npm install chart.js --save
-npm install quill --save
-npm install primeflex --save
+
 
 "scripts": [
               "node_modules/chart.js/dist/Chart.js",

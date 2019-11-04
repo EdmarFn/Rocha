@@ -1,3 +1,4 @@
+import { Metadata } from './../../metadata';
 import { Injectable, Inject, Injector } from '@angular/core';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { HttpClient } from '@angular/common/http';
@@ -17,7 +18,7 @@ export class EntradaService extends SpringBootService<Entrada> {
   }
 
   constructor(@Inject('urlCentralEstoque') protected urlCentralEstoque: string, protected httpClient: HttpClient, protected injector: Injector) {
-    super(urlCentralEstoque, httpClient, injector);
+    super(urlCentralEstoque, httpClient, injector, Metadata);
 
   }
 }

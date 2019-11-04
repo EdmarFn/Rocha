@@ -1,3 +1,4 @@
+import { Metadata } from 'src/app/metadata';
 import { Injectable, Inject, Injector } from '@angular/core';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { GrupoItens } from 'src/app/services-and-entities/entities/grupo-itens';
@@ -15,7 +16,7 @@ export class GrupoItensService extends SpringBootService<GrupoItens> {
   }
 
   constructor(@Inject('urlCentralEstoque') protected urlCentralEstoque: string, protected httpClient: HttpClient, protected injector: Injector) {
-    super(urlCentralEstoque, httpClient, injector);
+    super(urlCentralEstoque, httpClient, injector, Metadata);
 
   }
 }

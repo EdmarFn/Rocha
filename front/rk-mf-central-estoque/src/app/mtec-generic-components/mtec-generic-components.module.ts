@@ -10,7 +10,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import {InputTextModule} from 'primeng/inputtext';
 import {ButtonModule} from 'primeng/button';
 import { DropdownModule } from 'primeng/primeng';
-
+import {InputTextareaModule} from 'primeng/inputtextarea';
 
 @NgModule({
   declarations: [MagicCrudComponent, MagicFormComponent],
@@ -24,7 +24,8 @@ import { DropdownModule } from 'primeng/primeng';
     // GenericMessageLoadingModule,
     ReactiveFormsModule,
     InputTextModule,
-    DropdownModule
+    DropdownModule,
+    InputTextareaModule,
   ],
   exports: [MagicCrudComponent, MagicFormComponent]
 })

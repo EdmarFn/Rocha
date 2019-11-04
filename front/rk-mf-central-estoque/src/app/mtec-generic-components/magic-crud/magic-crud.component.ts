@@ -3,19 +3,20 @@ import { Distinguivel } from './../../../commons/interfaces/utils/Distinguivel';
 import { Nomeavel } from './../../../commons/interfaces/utils/Nomeavel';
 import { UtilsString } from './../../../commons/classes/uteis/UtilsString';
 import { Metadata } from 'src/app/metadata';
-import { MetadataUtils } from 'src/app/specific-commons/utils/metadata-utils';
+import { MetadataUtils } from 'src/commons/metadata-generator/metadata-utils';
 import { UtilsArray } from './../../../commons/classes/uteis/UtilsArray';
 import { MagicFormComponent } from './../magic-form/magic-form.component';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { Component, OnInit, Input, forwardRef, AfterViewInit } from '@angular/core';
 import { ConfiguracaoColuna, ConfiguracaoColunaBuilder } from '@mtec/mtec-simple-table-generic';
-import { MetadataClass } from 'src/app/specific-commons/utils/metadata-class';
+import { MetadataClass } from 'src/commons/metadata-generator/metadata-class';
 import { BrainService } from 'src/app/services-and-entities/brain.service';
 import { ConfirmationService, DialogService } from 'primeng/api';
 import { ObjetoSpringDataRestIdentificavelENomeavel } from 'src/commons/interfaces/utils/ObjetoSpringDataRestIdentificavel';
-import { Field } from 'src/app/specific-commons/utils/field';
+import { Field } from 'src/commons/metadata-generator/field';
 import { Cacheador } from 'src/commons/classes/core/cacheador';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
+import { RepositoryMetadata } from 'src/commons/metadata-generator/repository-metadata';
 
 
 interface TypeCache {objeto: ObjetoSpringDataRestIdentificavelENomeavel<any>; promiseGetPropertyViaHateoas: Promise<string>; }
@@ -83,6 +84,9 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
 
 
   @Input()
+  private repositoryMetadata: RepositoryMetadata;
+
+  @Input()
   private metadataClass: MetadataClass;
 
   @Input()
@@ -115,6 +119,10 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
   }
 
   ngOnInit() {
+    if(!this.repositoryMetadata) {
+      throw new Error('Favor informar o repositoryMetadata');
+    }
+
     this.verificarInputsObrigatorios();
 
     const service = this.carregarService(this.getMetadataClass());
@@ -176,7 +184,7 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
   }
 
   carregarFieldsToShow(metadataClass: MetadataClass): Field[] {
-    const fieldsToShow = MetadataUtils.getFieldsAsArray(metadataClass);
+    const fieldsToShow = MetadataUtils.get(this.repositoryMetadata).getFieldsAsArray(metadataClass);
     if (this.fieldsToExcludeToShowInList) {
       this.fieldsToExcludeToShowInList.forEach(field => {
         UtilsArray.removerIndiceDeUmArray(fieldsToShow,
@@ -203,7 +211,7 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
     UtilsArray.clear(this.configuracoesColunas);
     const saveFunction = this.saveFunction;
     fieldsToShow.forEach((field => {
-      if (MetadataUtils.seCampoIsDeTipoMapeadoNoMetadata(field)) {
+      if (MetadataUtils.get(this.repositoryMetadata).seCampoIsDeTipoMapeadoNoMetadata(field)) {
         // const cacheador = this.criarCacheadorToGetPropertyViaHateoas(service);
 
         this.configuracoesColunas.push(new ConfiguracaoColuna(field.name,
@@ -237,16 +245,16 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
     }));
     this.configuracoesColunas.push(ConfiguracaoColunaBuilder.new().addBotao('fas fa-edit', 'ui-button-info', null, (item: any) => {
 
-      this.abrirFormulario(metadataClass, item);
+      this.abrirFormulario(this.repositoryMetadata, metadataClass, item);
 
     }, 'teste').addBotao('fas fa-trash', 'ui-button-danger', null, (item: ObjetoSpringDataRestIdentificavelENomeavel<any>) => {
       this.excluirItem(item);
     }, 'teste').build());
   }
 
-  public abrirFormulario(metadataClass: MetadataClass, item: any) {
+  public abrirFormulario(repositoryMetadata : RepositoryMetadata, metadataClass: MetadataClass, item: any) {
     this.dialogService.open(MagicFormComponent, {
-      data: { metadataClass, objectForm: item, saveFunction: this.saveFunction, afterSave: (object) => this.afterSave(object) },
+      data: {repositoryMetadata, metadataClass, objectForm: item, saveFunction: this.saveFunction, afterSave: (object) => this.afterSave(object) },
       header: 'Formulário ' + UtilsString.toTitleCaseWithSpace(this.metadataClass.name),
       width: '70%'
     });

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MetadataClass } from '../specific-commons/utils/metadata-class';
+import { MetadataClass } from '../../commons/metadata-generator/metadata-class';
 import { Metadata } from '../metadata';
 
 @Component({

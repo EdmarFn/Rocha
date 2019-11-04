@@ -1,6 +1,6 @@
 import { GrupoItensService } from './services/grupo-itens.service';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
-import { MetadataClass } from './../specific-commons/utils/metadata-class';
+import { MetadataClass } from '../../commons/metadata-generator/metadata-class';
 import { ClassesProdutoService } from './services/classes-produto.service';
 import { Metadata } from './../metadata';
 import { Injectable, Injector, Type, InjectionToken } from '@angular/core';
