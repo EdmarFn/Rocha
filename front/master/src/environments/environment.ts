@@ -22,6 +22,9 @@ export const environment = {
     prefixoUrl: '',
     centralEstoque: {
       url: 'http://localhost:4203'
+    },
+    centralVendas: {
+      url: 'http://localhost:4201'
     }
   }
 };

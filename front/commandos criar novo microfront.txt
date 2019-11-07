@@ -38,4 +38,12 @@ criar pasta: src/app/services-and-entities
 					
 					
 gerar o repositorymetadata:
+
+declarar o interceptor:
+	{
+    provide: HTTP_INTERCEPTORS,
+    useClass: CustomHttpInterceptor,
+    multi: true
+  }
+	
 	

@@ -1,10 +1,10 @@
 spring:
   application:
     name: rk-ms-central-mercadolivre
-  cloud:
-    config:
-      uri:
-      - http://localhost:8000
+#  cloud:
+#    config:
+#      uri:
+#      - http://localhost:8000
 
   datasource:
     initialization-mode: always
@@ -14,7 +14,7 @@ spring:
     password: 123456
   jpa:
     hibernate:
-      ddl-auto: create
+      ddl-auto: update
     properties:
       hibernate:
         jdbc:
@@ -25,3 +25,8 @@ spring:
 
 server:
   port: 0
+
+  
+logging:
+  level:
+    br.com.magmatecnologia.feign.clients.ItemsMLClient: DEBUG 

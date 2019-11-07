@@ -1,3 +1,5 @@
+import { DadosAutenticacaoMlService } from './../services-and-entities/services/dados-autenticacao-ml.service';
+import { AutenticacaoMlService } from './../services-and-entities/services/autenticacao-ml.service';
 import { Component, OnInit } from '@angular/core';
 
 @Component({
@@ -7,9 +9,18 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ConfiguracoesComponent implements OnInit {
 
-  constructor() { }
+  constructor(private autenticacaoMlService: AutenticacaoMlService, private dadosAutenticacaoMlService: DadosAutenticacaoMlService) { }
 
   ngOnInit() {
+      this.dadosAutenticacaoMlService.obter()
+  }
+
+  logar() {
+    this.autenticacaoMlService.logar();
+  }
+
+  seJaExisteTokenAtivo() {
+
   }
 
 }

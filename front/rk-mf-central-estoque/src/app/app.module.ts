@@ -1,4 +1,4 @@
-import { CustomHttpInterceptor } from './infra/custom-http-inteceptor';
+import { CustomHttpInterceptor } from '../commons/commons-rocha/interceptor/custom-http-inteceptor';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 

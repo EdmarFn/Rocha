@@ -8,7 +8,8 @@ export interface Coordinator {
 }
 
 const mfUrlCentralEstoque = environment.microfronts.prefixoUrl + environment.microfronts.centralEstoque.url + '/';
-const urlsMicroFronts = [mfUrlCentralEstoque];
+const mfUrlCentralVendas = environment.microfronts.prefixoUrl + environment.microfronts.centralVendas.url + '/';
+const urlsMicroFronts = [mfUrlCentralEstoque, mfUrlCentralVendas];
 let coordinator: Coordinator = null;
 let promiseCoordinator: Promise<Coordinator> = null;
 let statusCoordinator: 'carregando' | 'done' = null;

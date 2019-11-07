@@ -7,7 +7,11 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
 
-import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
+
+import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.FieldNameConstants;
@@ -17,7 +21,8 @@ import lombok.experimental.FieldNameConstants;
 @FieldNameConstants
 @Entity
 @Table
-public class DadosAutenticacaoML extends EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente {
+public class DadosAutenticacaoML extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente {
+	
 	@Id
 	@Column
 	@GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -29,6 +34,7 @@ public class DadosAutenticacaoML extends EntidadeLogicamenteDeletavelEAuditavelT
 	@Column(nullable = false)
 	private Boolean flagPadrao;
 	
+	@JsonProperty(access = Access.WRITE_ONLY)
 	@Column(nullable = false)
 	private String token;
 }

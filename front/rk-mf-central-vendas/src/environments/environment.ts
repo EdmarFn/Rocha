@@ -3,7 +3,19 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  urlToRedirectAfterLoginML: 'http://localhost:4201/configuracoes/tokenMl',
+  microservices: {
+    prefixoUrl: 'http://localhost:8180',
+    centralEstoque: {
+      url: 'rk-ms-central-estoque'
+    },
+    centralMercadoLivre: {
+      url: 'rk-ms-central-mercadolivre'
+    },
+
+
+  }
 };
 
 /*

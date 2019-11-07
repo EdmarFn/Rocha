@@ -1,6 +1,6 @@
 [submodule "front/rk-mf-central-estoque/src/commons"]
 	path = front/rk-mf-central-estoque/src/commons
 	url = https://EdmarJr:ed020893@bitbucket.org/magmatecnologia/arqfront-utils
-[submodule ".\\front\\rk-mf-central-vendas\\src\\commons"]
-	path = .\\front\\rk-mf-central-vendas\\src\\commons
+[submodule "front/rk-mf-central-vendas/src/commons"]
+	path = front/rk-mf-central-vendas/src/commons
 	url = https://EdmarJr:ed020893@bitbucket.org/magmatecnologia/arqfront-utils
