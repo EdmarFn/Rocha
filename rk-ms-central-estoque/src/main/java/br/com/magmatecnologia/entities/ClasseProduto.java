@@ -32,6 +32,9 @@ public class ClasseProduto extends EntidadeVinculavelAEstabelecimentoELogicament
 	@Column(nullable = false)
 	private String nome;
 	
+	@Column(nullable = true)
+	private String descricao;
+	
 	@ManyToOne
 	@JoinColumn(nullable = true)
 	private ClasseProduto classeProdutoSuperior;

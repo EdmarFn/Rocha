@@ -30,7 +30,7 @@ public class AccessToken extends EntidadeVinculavelAEstabelecimentoELogicamenteD
 	 private Long user_id;
 	 private String scope;
 	 
-	 public static AccessToken cast(io.swagger.client.model.AccessToken accessToken) {
+	 public static AccessToken cast(Object accessToken) {
 			Mapper mapper = new DozerBeanMapper();
 			AccessToken accessTokenReturn =  
 	            mapper.map(accessToken, AccessToken.class);
