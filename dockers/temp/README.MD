@@ -1,0 +1,1 @@
+docker build -f dockerfile -t magmatecnologia/svs-teste . docker run -p 8080:8080 -p 9990:9990 -p 22:22 -it magmatecnologia/svs-teste

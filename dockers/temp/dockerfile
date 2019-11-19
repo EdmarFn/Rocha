@@ -1,0 +1,12 @@
+FROM sickp/alpine-sshd:latest
+VOLUME /tmp
+USER root
+RUN echo "root:root" | chpasswd
+RUN apk add git
+RUN apk add maven
+RUN git clone https://EdmarJr:ed020893@bitbucket.org/magmatecnologia/rocha.git
+RUN apk add openjdk8
+RUN mvn package -DskipTests -f /rocha/rk-eureka-server
+COPY './updateAndRedeployEureka.sh' '/updateAndRedeployEureka.sh'
+COPY './entrypoint.sh' '/entrypoint.sh' 
+# ENTRYPOINT ["./updateAndRedeploy.sh"]
