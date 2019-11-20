@@ -4,9 +4,16 @@ USER root
 RUN echo "root:root" | chpasswd
 RUN apk add git
 RUN apk add maven
+
 RUN git clone https://EdmarJr:ed020893@bitbucket.org/magmatecnologia/rocha.git
 RUN apk add openjdk8
 RUN mvn package -DskipTests -f /rocha/rk-eureka-server
+RUN mvn package -DskipTests -f /rocha/rk-config-server
+RUN mvn package -DskipTests -f /rocha/rk-zuul-server
 COPY './updateAndRedeployEureka.sh' '/updateAndRedeployEureka.sh'
+COPY './updateAndRedeployConfig.sh' '/updateAndRedeployConfig.sh'
+COPY './updateAndRedeployZuulServer.sh' '/updateAndRedeployZuulServer.sh'
+COPY './updateRepository.sh' '/updateRepository.sh'
 COPY './entrypoint.sh' '/entrypoint.sh' 
+RUN git config --global http.sslVerify false
 # ENTRYPOINT ["./updateAndRedeploy.sh"]
