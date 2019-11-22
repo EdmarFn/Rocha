@@ -1,0 +1,2 @@
+NOME_APLICACAO="master"
+${PATH_SCRIPTS_ROCK}/core/deployFront.sh $NOME_APLICACAO

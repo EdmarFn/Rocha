@@ -1,19 +1,79 @@
 FROM sickp/alpine-sshd:latest
 VOLUME /tmp
 USER root
+
+# definindo senha do root
 RUN echo "root:root" | chpasswd
+
+
+# # adicionando nginx
+RUN apk update
+RUN apk add nginx
+# # RUN adduser -D -g 'www' www
+RUN mkdir /www
+# # RUN chown -R www:www /var/lib/nginx
+# # RUN chown -R www:www /www
+RUN cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.orig
+COPY './etc/nginx/nginx.conf' '/etc/nginx/nginx.conf'
+COPY './www/index.html' '/www/index.html'
+RUN mkdir -p /run/nginx
+
+# adicionando rc-service
+RUN apk add openrc --no-cache
+EXPOSE 80
+EXPOSE 8087
+
+# adicionando npm
+RUN apk add npm
+RUN echo n | npm install -g --silent @angular/cli@latest
+
+# adicionando jdk8
+RUN apk add openjdk8
+
+# adicionando git
 RUN apk add git
+
+# # adicionando postgresql
+# RUN apk add postgresql
+
+# #criando usuário postgres
+# RUN adduser -D -g  'postgres' postgres
+
+# adicionando maven
 RUN apk add maven
 
-RUN git clone https://EdmarJr:ed020893@bitbucket.org/magmatecnologia/rocha.git
-RUN apk add openjdk8
-RUN mvn package -DskipTests -f /rocha/rk-eureka-server
-RUN mvn package -DskipTests -f /rocha/rk-config-server
-RUN mvn package -DskipTests -f /rocha/rk-zuul-server
-COPY './updateAndRedeployEureka.sh' '/updateAndRedeployEureka.sh'
-COPY './updateAndRedeployConfig.sh' '/updateAndRedeployConfig.sh'
-COPY './updateAndRedeployZuulServer.sh' '/updateAndRedeployZuulServer.sh'
-COPY './updateRepository.sh' '/updateRepository.sh'
-COPY './entrypoint.sh' '/entrypoint.sh' 
+ENV PATH_ROCK=/rock/project
+ENV PATH_SCRIPTS_ROCK=/rock/scripts
+ENV PATH_LOG_ROCK=/var/log/rock
+
+# clone do projeto rocha
 RUN git config --global http.sslVerify false
-# ENTRYPOINT ["./updateAndRedeploy.sh"]
+RUN git clone https://EdmarJr:ed020893@bitbucket.org/magmatecnologia/rocha.git ${PATH_ROCK:-/rocha} --recursive -v
+
+# adicionando construindo projetos para deixar dependencias já salvas
+RUN mvn package -DskipTests -f ${PATH_ROCK:-/rocha}/rk-eureka-server
+RUN mvn package -DskipTests -f ${PATH_ROCK:-/rocha}/rk-config-server
+RUN mvn package -DskipTests -f ${PATH_ROCK:-/rocha}/rk-zuul-server
+RUN mvn package -DskipTests -f ${PATH_ROCK:-/rocha}/rk-ms-common
+
+# copiando shs que faz deploy dos projetos back
+ADD ./rock /rock
+# COPY './updateAndRedeployEureka.sh' '/updateAndRedeployEureka.sh'
+# COPY './updateAndRedeployConfig.sh' '/updateAndRedeployConfig.sh'
+# COPY './updateAndRedeployZuulServer.sh' '/updateAndRedeployZuulServer.sh'
+# COPY './deployRkMfCentralEstoque.sh' '/deployRkMfCentralEstoque.sh'
+# COPY './updateRepository.sh' '/updateRepository.sh'
+COPY './entrypoint.sh' '/entrypoint.sh' 
+
+
+
+# COPY './restartNginx.sh' '/restartNginx.sh' 
+
+# baixar libs do centralestoque front
+RUN cd ${PATH_ROCK:-/rocha}/front/rk-mf-central-estoque
+RUN echo n | npm install --silent
+RUN cd /
+
+
+# RUN rc-service nginx start
+# ENTRYPOINT ["./updateAndRedeploy.sh"]w
