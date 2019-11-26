@@ -69,6 +69,15 @@ logging:
       springframework: ERROR
 #    root: DEBUG
       
+eureka:
+  client:
+    enabled: true
+    service-url:
+      default-zone: http://@eureka.endereco@:@eureka.porta@/eureka/
+  instance:
+    status-page-url-path: ${server.servletPath}/info
+    health-check-url-path: ${server.servletPath}/health
+      
 server:
   port: @rkMsCentralUsuarios.porta@
   

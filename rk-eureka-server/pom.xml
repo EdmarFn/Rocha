@@ -17,6 +17,17 @@
 
 	<properties>
 		<java.version>1.8</java.version>
+		<eureka.endereco>rocksoft.hopto.org</eureka.endereco>
+		<eureka.porta>8762</eureka.porta>
+		<rkMsCentralVendas.porta>8762</rkMsCentralVendas.porta>
+		<rkMsFluxo.porta>8763</rkMsFluxo.porta>
+		<rkMsCentralEstoque.porta>8764</rkMsCentralEstoque.porta>
+		<rkMsCentralMercadoLivre.porta>8765</rkMsCentralMercadoLivre.porta>
+		<rkMsCentralUsuarios.porta>8766</rkMsCentralUsuarios.porta>
+		<banco.endereco>localhost</banco.endereco>
+		<banco.porta>5432</banco.porta>
+		<banco.usuario>postgres</banco.usuario>
+		<banco.senha>123456</banco.senha>
 	</properties>
 
 	<dependencyManagement>

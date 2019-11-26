@@ -1,12 +1,14 @@
 server:
-  port: 8761
+  port: @eureka.porta@
 eureka:
   instance:
 #    statusPageUrlPath: ${management.contextPath}/info
 #    healthCheckUrlPath: ${management.contextPath}/info
-    hostname: localhost
+    hostname: @eureka.endereco@
+    non-secure-port: @eureka.porta@
+    leaseRenewalIntervalInSeconds: 10
   client:
     registerWithEureka: false
     fetchRegistry: false
-#    service-url:
-#      defaultZone: http://server:port/eureka/,http://server:port/eureka/
+    serviceUrl:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka
