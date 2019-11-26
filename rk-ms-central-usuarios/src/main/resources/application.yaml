@@ -72,12 +72,13 @@ logging:
 eureka:
   client:
     enabled: true
-    service-url:
-      default-zone: http://@eureka.endereco@:@eureka.porta@/eureka/
+    serviceUrl:
+      defaultZone: http://127.0.0.1:8762/eureka/
   instance:
-    status-page-url-path: ${server.servletPath}/info
-    health-check-url-path: ${server.servletPath}/health
-      
+    preferIpAddress: true
+    nonSecurePortEnabled: true
+    nonSecurePort: 8762
+    
 server:
   port: @rkMsCentralUsuarios.porta@
   

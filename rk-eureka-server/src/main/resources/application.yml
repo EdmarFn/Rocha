@@ -4,11 +4,13 @@ eureka:
   instance:
 #    statusPageUrlPath: ${management.contextPath}/info
 #    healthCheckUrlPath: ${management.contextPath}/info
-    hostname: @eureka.endereco@
+    hostname: localhost
+    non-secure-port-enabled: true
     non-secure-port: @eureka.porta@
     leaseRenewalIntervalInSeconds: 10
+    prefer-ip-address: true
   client:
     registerWithEureka: false
     fetchRegistry: false
     serviceUrl:
-      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
