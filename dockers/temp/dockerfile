@@ -3,7 +3,7 @@ VOLUME /tmp
 USER root
 
 # definindo senha do root
-RUN echo "root:root" | chpasswd
+RUN echo "root:ed020893" | chpasswd
 
 
 # # adicionando nginx
@@ -26,6 +26,10 @@ EXPOSE 8087
 # adicionando npm
 RUN apk add npm
 RUN echo n | npm install -g --silent @angular/cli@latest
+
+
+# adicionando postgresql-client
+RUN apk add postgresql-client
 
 # adicionando jdk8
 RUN apk add openjdk8
@@ -73,7 +77,6 @@ COPY './entrypoint.sh' '/entrypoint.sh'
 RUN cd ${PATH_ROCK:-/rocha}/front/rk-mf-central-estoque
 RUN echo n | npm install --silent
 RUN cd /
-
 
 # RUN rc-service nginx start
 # ENTRYPOINT ["./updateAndRedeploy.sh"]w
