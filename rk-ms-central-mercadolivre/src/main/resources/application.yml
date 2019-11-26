@@ -9,9 +9,9 @@ spring:
   datasource:
     initialization-mode: always
     platform: postgres
-    url: jdbc:postgresql://localhost:5432/rk_ms_central_mercadolivre
-    username: postgres
-    password: 123456
+    url: jdbc:postgresql://@banco.endereco@:@banco.porta@/rk_ms_central_mercadolivre
+    username: @banco.usuario@
+    password: @banco.senha@
   jpa:
     hibernate:
       ddl-auto: update
@@ -24,7 +24,7 @@ spring:
     show-sql: true
 
 server:
-  port: 0
+  port: @rkMsCentralMercadoLivre.porta@
 
   
 logging:

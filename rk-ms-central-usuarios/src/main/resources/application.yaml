@@ -2,12 +2,11 @@ spring:
     application:
       name: rk-ms-central-usuarios
     datasource:
-        url: jdbc:postgresql://localhost:5432/rk_ms_central_usuarios
-        username: postgres
-        password: 123456
-        initialization-mode: always
-        platform: postgres
-
+      initialization-mode: always
+      platform: postgres
+      url: jdbc:postgresql://@banco.endereco@:@banco.porta@/rk_ms_central_usuarios
+      username: @banco.usuario@
+      password: @banco.senha@
     jpa:
         show-sql: true
         hibernate:
@@ -71,6 +70,6 @@ logging:
 #    root: DEBUG
       
 server:
-  port: 8280
+  port: @rkMsCentralUsuarios.porta@
   
   

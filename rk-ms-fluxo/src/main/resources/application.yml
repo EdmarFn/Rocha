@@ -9,9 +9,9 @@ spring:
   datasource:
     initialization-mode: always
     platform: postgres
-    url: jdbc:postgresql://localhost:5432/rk-ms-fluxo
-    username: postgres
-    password: 123456
+    url: jdbc:postgresql://@banco.endereco@:@banco.porta@/rk-ms-fluxo
+    username: @banco.usuario@
+    password: @banco.senha@
   jpa:
     hibernate:
       ddl-auto: create
@@ -24,4 +24,4 @@ spring:
     show-sql: true
 
 server:
-  port: 0
+  port: @rkMsFluxo.porta@
