@@ -1,5 +1,6 @@
 FROM sickp/alpine-sshd:latest
 VOLUME /tmp
+COPY ./root/.bash_profile /root/.bash_profile
 USER root
 
 # definindo senha do root

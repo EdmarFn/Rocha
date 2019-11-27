@@ -10,4 +10,4 @@ cd $PATH_ROCK
 # mvn package -DskipTests -f ./$NOME_APLICACAO > /var/log/rock/config.log
 mvn package -DskipTests -f ./$NOME_APLICACAO
 pgrep -f '$NOME_APLICACAO-0.0.1-SNAPSHOT.jar' | xargs kill -9 2>&1 >/dev/null
-java -jar ./$NOME_APLICACAO/target/$NOME_APLICACAO-0.0.1-SNAPSHOT.jar > /var/log/rock/$NOME_APLICACAO.log
+java -jar ./$NOME_APLICACAO/target/$NOME_APLICACAO-0.0.1-SNAPSHOT.jar > /var/log/rock/$NOME_APLICACAO.log &

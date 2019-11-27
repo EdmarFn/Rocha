@@ -22,13 +22,13 @@ ${PATH_SCRIPTS_ROCK}/deployRkEurekaServer.sh &
 ${PATH_SCRIPTS_ROCK}/deployRkZuulServer.sh &
 ${PATH_SCRIPTS_ROCK}/deployRkConfigServer.sh &
 
-#backs
-${PATH_SCRIPTS_ROCK}/deployRkMsCentralUsuarios.sh &
-${PATH_SCRIPTS_ROCK}/deployRkMsCentralEstoque.sh &
-${PATH_SCRIPTS_ROCK}/deployRkMsCentralMercadoLivre.sh &
+# #backs
+# ${PATH_SCRIPTS_ROCK}/deployRkMsCentralUsuarios.sh &
+# ${PATH_SCRIPTS_ROCK}/deployRkMsCentralEstoque.sh &
+# ${PATH_SCRIPTS_ROCK}/deployRkMsCentralMercadoLivre.sh &
 
-# fronts
-${PATH_SCRIPTS_ROCK}/core/restartNginx.sh &
-${PATH_SCRIPTS_ROCK}/deployRkMfCentralEstoque.sh &
-${PATH_SCRIPTS_ROCK}/deployRkMfMaster.sh &
+# # fronts
+# ${PATH_SCRIPTS_ROCK}/core/restartNginx.sh &
+# ${PATH_SCRIPTS_ROCK}/deployRkMfCentralEstoque.sh &
+# ${PATH_SCRIPTS_ROCK}/deployRkMfMaster.sh &
 exec /usr/sbin/sshd -D -e "$@"
