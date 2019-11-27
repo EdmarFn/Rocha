@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "Rocha": {
+    "master": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -76,18 +76,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "Rocha:build"
+            "browserTarget": "master:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "Rocha:build:production"
+              "browserTarget": "master:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "Rocha:build"
+            "browserTarget": "master:build"
           }
         },
         "test": {
@@ -124,15 +124,15 @@
           "builder": "@angular-devkit/build-angular:protractor",
           "options": {
             "protractorConfig": "e2e/protractor.conf.js",
-            "devServerTarget": "Rocha:serve"
+            "devServerTarget": "master:serve"
           },
           "configurations": {
             "production": {
-              "devServerTarget": "Rocha:serve:production"
+              "devServerTarget": "master:serve:production"
             }
           }
         }
       }
     }},
-  "defaultProject": "Rocha"
+  "defaultProject": "master"
 }
