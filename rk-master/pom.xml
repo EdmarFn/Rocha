@@ -28,7 +28,7 @@
 		<rkConfigServer.host>rocksoft.hopto.org</rkConfigServer.host>
 		<rkConfigServer.port>8000</rkConfigServer.port>
 		<banco.port>5432</banco.port>
-		<banco.host>localhost</banco.host>
+		<banco.host>rock-postgres</banco.host>
 		<banco.user>postgres</banco.user>
 		<banco.password>123456</banco.password>
 	</properties>
