@@ -1,6 +1,9 @@
 {
   "name": "rocha",
   "version": "0.0.0",
+  "browserslist": [
+    "last 2 Chrome versions"
+  ],
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
