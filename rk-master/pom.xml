@@ -21,6 +21,7 @@
 		<eureka.port>8761</eureka.port>
 		<rkMsCentralVendas.port>8762</rkMsCentralVendas.port>
 		<rkMsFluxo.port>8763</rkMsFluxo.port>
+		<rkMsCentralUsuarios.port>8766</rkMsCentralUsuarios.port>
 		<rkMsCentralEstoque.port>8764</rkMsCentralEstoque.port>
 		<rkMsCentralMercadoLivre.port>8765</rkMsCentralMercadoLivre.port>
 		<rkZuulServer.port>8180</rkZuulServer.port>
@@ -28,7 +29,6 @@
 		<rkConfigServer.port>8000</rkConfigServer.port>
 		<banco.port>5432</banco.port>
 		<banco.host>localhost</banco.host>
-		<banco.port>5432</banco.port>
 		<banco.user>postgres</banco.user>
 		<banco.password>123456</banco.password>
 	</properties>
