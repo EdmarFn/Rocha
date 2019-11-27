@@ -17,8 +17,8 @@
 
 	<properties>
 		<java.version>1.8</java.version>
-		<eureka.endereco>rocksoft.hopto.org</eureka.endereco>
-		<eureka.porta>8762</eureka.porta>
+		<eureka.host>rocksoft.hopto.org</eureka.host>
+		<eureka.porta>8761</eureka.porta>
 		<rkMsCentralVendas.porta>8762</rkMsCentralVendas.porta>
 		<rkMsFluxo.porta>8763</rkMsFluxo.porta>
 		<rkMsCentralEstoque.porta>8764</rkMsCentralEstoque.porta>

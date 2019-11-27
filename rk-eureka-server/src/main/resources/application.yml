@@ -4,7 +4,7 @@ eureka:
   instance:
 #    statusPageUrlPath: ${management.contextPath}/info
 #    healthCheckUrlPath: ${management.contextPath}/info
-    hostname: localhost
+    hostname: @eureka.host@
     non-secure-port-enabled: true
     non-secure-port: @eureka.porta@
     leaseRenewalIntervalInSeconds: 10
