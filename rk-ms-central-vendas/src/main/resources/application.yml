@@ -5,14 +5,14 @@ spring:
   cloud:
     config:
       uri:
-      - http://localhost:8000
+      - http://@rkConfigServer.host@:@rkConfigServer.port@
 
   datasource:
     initialization-mode: always
     platform: postgres
-    url: jdbc:postgresql://@banco.endereco@:@banco.porta@/rk_ms_central_vendas
-    username: @banco.usuario@
-    password: @banco.senha@
+    url: jdbc:postgresql://@banco.host@:@banco.port@/rk_ms_central_vendas
+    username: @banco.user@
+    password: @banco.password@
   jpa:
     hibernate:
       ddl-auto: create
@@ -24,5 +24,15 @@ spring:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     show-sql: true
 
+eureka:
+  client:
+    enabled: true
+    serviceUrl:
+      defaultZone: http://@eureka.host@:@eureka.port@/eureka/
+  instance:
+    preferIpAddress: true
+    nonSecurePortEnabled: true
+    nonSecurePort: @eureka.port@
+
 server:
-  port: @rkMsCentralVendas.porta@
+  port: @rkMsCentralVendas.port@

@@ -1,6 +1,6 @@
 ---
 server:
-  port: 8000
+  port: @rkConfigServer.port@
 spring: 
   cloud: 
     config: 

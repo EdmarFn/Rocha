@@ -5,13 +5,20 @@ spring:
   cloud:
     config:
       uri: 
-      - http://localhost:8000
+      - http://@rkConfigServer.host@:@rkConfigServer.port@
     
 server:
-  port: 8180
+  port: @rkZuulServer.port@
   
 eureka:
+  client:
+    enabled: true
+    serviceUrl:
+      defaultZone: http://@eureka.host@:@eureka.port@/eureka/
   instance:
+    preferIpAddress: true
+    nonSecurePortEnabled: true
+    nonSecurePort: @eureka.port@
     lease-renewal-interval-in-seconds: 20
     
 zuul:

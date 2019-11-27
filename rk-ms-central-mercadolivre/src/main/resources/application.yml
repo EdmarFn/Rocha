@@ -1,17 +1,17 @@
 spring:
   application:
     name: rk-ms-central-mercadolivre
-#  cloud:
-#    config:
-#      uri:
-#      - http://localhost:8000
+  cloud:
+    config:
+      uri:
+      - http://@rkConfigServer.host@:@rkConfigServer.port@
 
   datasource:
     initialization-mode: always
     platform: postgres
-    url: jdbc:postgresql://@banco.endereco@:@banco.porta@/rk_ms_central_mercadolivre
-    username: @banco.usuario@
-    password: @banco.senha@
+    url: jdbc:postgresql://@banco.host@:@banco.port@/rk_ms_central_mercadolivre
+    username: @banco.user@
+    password: @banco.password@
   jpa:
     hibernate:
       ddl-auto: update
@@ -24,8 +24,17 @@ spring:
     show-sql: true
 
 server:
-  port: @rkMsCentralMercadoLivre.porta@
+  port: @rkMsCentralMercadoLivre.port@
 
+eureka:
+  client:
+    enabled: true
+    serviceUrl:
+      defaultZone: http://@eureka.host@:@eureka.port@/eureka/
+  instance:
+    preferIpAddress: true
+    nonSecurePortEnabled: true
+    nonSecurePort: @eureka.port@
   
 logging:
   level:
