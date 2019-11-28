@@ -50,6 +50,8 @@ RUN apk add maven
 ENV PATH_ROCK=/rock/project
 ENV PATH_SCRIPTS_ROCK=/rock/scripts
 ENV PATH_LOG_ROCK=/var/log/rock
+ENV HOST_NAME=rocksoft.hopto.org
+ENV NGINX_PORT_EXTERNALLY=8080
 
 # clone do projeto rocha
 RUN git config --global http.sslVerify false
@@ -78,6 +80,9 @@ COPY './entrypoint.sh' '/entrypoint.sh'
 RUN cd ${PATH_ROCK:-/rocha}/front/rk-mf-central-estoque
 RUN echo n | npm install --silent
 RUN cd /
+
+RUN apk add curl
+RUN apk add bind-tools
 
 # RUN rc-service nginx start
 # ENTRYPOINT ["./updateAndRedeploy.sh"]w
