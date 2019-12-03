@@ -16,6 +16,7 @@ RUN mkdir /www
 # # RUN chown -R www:www /www
 RUN cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.orig
 COPY './etc/nginx/nginx.conf' '/etc/nginx/nginx.conf'
+COPY './etc/profile' '/etc/profile'
 COPY './www/index.html' '/www/index.html'
 RUN mkdir -p /run/nginx
 
@@ -83,6 +84,22 @@ RUN cd /
 
 RUN apk add curl
 RUN apk add bind-tools
+
+# para funcionar runit
+RUN echo "http://dl-cdn.alpinelinux.org/alpine/v3.7/community" >> /etc/apk/repositories  && \
+    apk --update upgrade && \
+    apk add  \
+    bash \
+    runit && \
+    rm -rf /var/cache/apk/* && \
+    chmod +x /sbin/boot.sh && \
+    mkdir /etc/run_once
+
+RUN mkdir /etc/service/RkConfigServer
+RUN cp ${PATH_SCRIPTS_ROCK}/deployRkConfigServer.sh /etc/service/RkConfigServer/run
+
+
+
 
 # RUN rc-service nginx start
 # ENTRYPOINT ["./updateAndRedeploy.sh"]w
