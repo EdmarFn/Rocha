@@ -23,11 +23,12 @@ ${PATH_SCRIPTS_ROCK}/core/buildInstallBack.sh rk-ms-common
 # # ${PATH_SCRIPTS_ROCK}/deployRkMsCentralEstoque.sh &
 # # ${PATH_SCRIPTS_ROCK}/deployRkMsCentralMercadoLivre.sh &
 
+# boot
+${PATH_SCRIPTS_ROCK}/core/boot.sh &
 # # # fronts
 ${PATH_SCRIPTS_ROCK}/core/restartNginx.sh &
 ${PATH_SCRIPTS_ROCK}/deployRkMfCentralEstoque.sh &
 ${PATH_SCRIPTS_ROCK}/deployRkMfMaster.sh &
 
-# boot
-${PATH_SCRIPTS_ROCK}/core/boot.sh & 
+
 exec /usr/sbin/sshd -D -e "$@"
