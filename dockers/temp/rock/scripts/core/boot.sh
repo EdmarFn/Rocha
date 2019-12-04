@@ -29,8 +29,12 @@ PATH=/usr/local/bin:/usr/local/sbin:/bin:/sbin:/usr/bin:/usr/sbin:/usr/X11R6/bin
 
 # run all scripts in the run_once folder
 /bin/run-parts /etc/run_once
-
-exec env - PATH=$PATH NAME_FILE_STANDALONE=$NAME_FILE_STANDALONE runsvdir -P /etc/service &
+# export PATH_ROCK=/rock/project
+# export PATH_SCRIPTS_ROCK=/rock/scripts
+# export PATH_LOG_ROCK=/var/log/rock
+# export HOST_NAME=rocksoft.hopto.org
+# export NGINX_PORT_EXTERNALLY=8080
+exec env - PATH=$PATH PATH_ROCK=$PATH_ROCK PATH_SCRIPTS_ROCK=$PATH_SCRIPTS_ROCK PATH_LOG_ROCK=$PATH_LOG_ROCK NGINX_PORT_EXTERNALLY=$NGINX_PORT_EXTERNALLY HOST_NAME=$HOST_NAME runsvdir -P /etc/service &
 
 RUNSVDIR=$!
 echo "Started runsvdir, PID is $RUNSVDIR"

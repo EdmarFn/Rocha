@@ -13,12 +13,10 @@ ${PATH_SCRIPTS_ROCK}/core/updateRepository.sh
 
 ${PATH_SCRIPTS_ROCK}/core/buildInstallBack.sh rk-ms-common
 
-${PATH_SCRIPTS_ROCK}/db/deployDB.sh
+# ${PATH_SCRIPTS_ROCK}/db/deployDB.sh
 
 # #infra backs
-# ${PATH_SCRIPTS_ROCK}/deployRkEurekaServer.sh &
 # ${PATH_SCRIPTS_ROCK}/deployRkZuulServer.sh &
-# ${PATH_SCRIPTS_ROCK}/deployRkConfigServer.sh &
 
 # # #backs
 # ${PATH_SCRIPTS_ROCK}/deployRkMsCentralUsuarios.sh &
@@ -26,9 +24,9 @@ ${PATH_SCRIPTS_ROCK}/db/deployDB.sh
 # # ${PATH_SCRIPTS_ROCK}/deployRkMsCentralMercadoLivre.sh &
 
 # # # fronts
-# ${PATH_SCRIPTS_ROCK}/core/restartNginx.sh &
-# # ${PATH_SCRIPTS_ROCK}/deployRkMfCentralEstoque.sh &
-# ${PATH_SCRIPTS_ROCK}/deployRkMfMaster.sh &
+${PATH_SCRIPTS_ROCK}/core/restartNginx.sh &
+${PATH_SCRIPTS_ROCK}/deployRkMfCentralEstoque.sh &
+${PATH_SCRIPTS_ROCK}/deployRkMfMaster.sh &
 
 # boot
 ${PATH_SCRIPTS_ROCK}/core/boot.sh & 

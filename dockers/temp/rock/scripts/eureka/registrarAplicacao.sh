@@ -1,3 +1,4 @@
+#!/bin/bash
 NOME_APLICACAO=$1
 IP_HOST_NAME=$(host ${HOST_NAME} | grep "${HOST_NAME} has" | awk '{print $4}')
 

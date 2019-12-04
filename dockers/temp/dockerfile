@@ -64,13 +64,8 @@ RUN mvn package -DskipTests -f ${PATH_ROCK:-/rocha}/rk-config-server
 RUN mvn package -DskipTests -f ${PATH_ROCK:-/rocha}/rk-zuul-server
 RUN mvn package -DskipTests -f ${PATH_ROCK:-/rocha}/rk-ms-common
 
-# copiando shs que faz deploy dos projetos back
-ADD ./rock /rock
-# COPY './updateAndRedeployEureka.sh' '/updateAndRedeployEureka.sh'
-# COPY './updateAndRedeployConfig.sh' '/updateAndRedeployConfig.sh'
-# COPY './updateAndRedeployZuulServer.sh' '/updateAndRedeployZuulServer.sh'
-# COPY './deployRkMfCentralEstoque.sh' '/deployRkMfCentralEstoque.sh'
-# COPY './updateRepository.sh' '/updateRepository.sh'
+
+
 COPY './entrypoint.sh' '/entrypoint.sh' 
 
 
@@ -85,6 +80,7 @@ RUN cd /
 RUN apk add curl
 RUN apk add bind-tools
 
+COPY ./rock/scripts/core/boot.sh /sbin/boot.sh 
 # para funcionar runit
 RUN echo "http://dl-cdn.alpinelinux.org/alpine/v3.7/community" >> /etc/apk/repositories  && \
     apk --update upgrade && \
@@ -95,9 +91,44 @@ RUN echo "http://dl-cdn.alpinelinux.org/alpine/v3.7/community" >> /etc/apk/repos
     chmod +x /sbin/boot.sh && \
     mkdir /etc/run_once
 
-RUN mkdir /etc/service/RkConfigServer
-RUN cp ${PATH_SCRIPTS_ROCK}/deployRkConfigServer.sh /etc/service/RkConfigServer/run
+# copiando shs que faz deploy dos projetos back
+ADD ./rock /rock
+# COPY './updateAndRedeployEureka.sh' '/updateAndRedeployEureka.sh'
+# COPY './updateAndRedeployConfig.sh' '/updateAndRedeployConfig.sh'
+# COPY './updateAndRedeployZuulServer.sh' '/updateAndRedeployZuulServer.sh'
+# COPY './deployRkMfCentralEstoque.sh' '/deployRkMfCentralEstoque.sh'
+# COPY './updateRepository.sh' '/updateRepository.sh'
 
+RUN mkdir /etc/service/RkConfigServer
+RUN cp ./rock/scripts/deployRkConfigServer.sh /etc/service/RkConfigServer/run
+
+RUN mkdir /etc/service/RkEurekaServer
+RUN cp ./rock/scripts/deployRkEurekaServer.sh /etc/service/RkEurekaServer/run
+
+RUN mkdir /etc/service/RkMfCentralEstoque
+RUN cp ./rock/scripts/deployRkMfCentralEstoque.sh /etc/service/RkMfCentralEstoque/run
+
+# RUN mkdir /etc/service/RkMfMaster
+# RUN cp ./rock/scripts/deployRkMfMaster.sh /etc/service/RkMfMaster/run
+
+# # RkMsCentralEstoque
+# RUN mkdir /etc/service/RkMsCentralEstoque
+# RUN cp ./rock/scripts/deployRkMsCentralEstoque.sh /etc/service/RkMsCentralEstoque/run
+
+# RkMsCentralMercadoLivre
+
+RUN mkdir /etc/service/RkMsCentralMercadoLivre
+RUN cp ./rock/scripts/deployRkMsCentralMercadoLivre.sh /etc/service/RkMsCentralMercadoLivre/run
+
+# RkMsCentralUsuarios
+
+RUN mkdir /etc/service/RkMsCentralUsuarios
+RUN cp ./rock/scripts/deployRkMsCentralUsuarios.sh /etc/service/RkMsCentralUsuarios/run
+
+# RkZuulServer
+
+RUN mkdir /etc/service/RkZuulServer
+RUN cp ./rock/scripts/deployRkZuulServer.sh /etc/service/RkZuulServer/run
 
 
 
