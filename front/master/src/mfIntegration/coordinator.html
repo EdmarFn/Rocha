@@ -1,11 +1,12 @@
 <html>
-<script src="scripts/jquery-3.4.1.min.js"></script>
+<!-- <script src="scripts/jquery-3.4.1.min.js"></script> -->
 <script>
-var jQueryCoordinator = $.noConflict(true);
+// var jQueryCoordinator = $.noConflict(true);
 
-inicializar("http://rocksoft.hopto.org:8761/eureka/apps", ["rk-mf-central-estoque"]);
+// inicializar("http://rocksoft.hopto.org:8761/eureka/apps", ["rk-mf-central-estoque"]);
 
 const inicializado = false;
+
 const iframesManager = {
   iframesData: [], //{elemento: iframe, loaded: false}
   ifAllFramesLoaded: function() {
@@ -17,6 +18,7 @@ const iframesManager = {
     });
     return retorno;
   }
+  // mapaEnderecos: []
 };
 
 //Padrão mensagem enviada pelo postMessage: {tipoComunicacao: 'texto'}
@@ -47,63 +49,102 @@ function salvarNoStorageDosMicrofronts(nomeVariavel, conteudo, tipoComunicacao) 
 
 }
 
-function obterJsonWithGet(endereco) {
-  const promise = new Promise(function(resolve, reject) {
+// function obterJsonWithGet(endereco) {
+//   const promise = new Promise(function(resolve, reject) {
 
-  jQueryCoordinator.getJSON(endereco, function( data ) {
-    resolve(data);
-  }).fail(function(error) {
-    reject(error);
-  });
-
-  });
-  return promise;
-}
-
-function inicializar(discoveryUrl, nomeAplicacoes) {
-  debugger
-  var promisesJsonDiscovery = [];
-  nomeAplicacoes.forEach(nomeAplicacao => {
-    promisesJsonDiscovery.push(obterJsonWithGet(discoveryUrl + "/" + nomeAplicacao));
-  });
-
-  return Promise.all(promisesJsonDiscovery).then(function(response) {
-    console.log(response);
-  });
-
-}
-
-// function inicializar(enderecos) {
-//   const promisesIframe = [];
-//   var promise1 = new Promise(function(resolve, reject) {
+//   jQueryCoordinator.getJSON(endereco, function( data ) {
+//     resolve(data);
+//   }).fail(function(error) {
+//     reject(error);
 //   });
 
-//   if(!window) {
-//     throw new Error('Variável window é nula');
-//   }
-
-//   if(!enderecos || !enderecos.length) {
-//     throw new Error('Variável enderecos é nula ou inválida');
-//   }
-
-//   const iframes = criarIframes(window, enderecos);
-//   iframes.forEach(iframe => {
-//     const iframeData = {elemento: iframe, loaded: false};
-//     iframesManager.iframesData.push(iframeData);
-//     const promise = new Promise(function(resolve, reject) {
-//       iframe.onload = () => {
-//         iframeData.loaded = true;
-//         resolve(true);
-//       }
-//     });
-//     promisesIframe.push(promise);
-//   })
-
-//   return Promise.all(promisesIframe).then(function(response) {
-//     salvarNoStorageDosMicrofronts
-//     return response;
-//   })
+//   });
+//   return promise;
 // }
+
+// function inicializar(discoveryUrl, nomeAplicacoes) {
+//   if (!discoveryUrl) {
+//     throw new Error("Endereço do discovery não foi informado");
+//   }
+
+//   if (!nomeAplicacoes || !nomeAplicacoes.length || nomeAplicacoes.length === 0) {
+//     nomeAplicacoes = [];
+//     console.log("Nenhuma aplicação microfont foi informada");
+//   }
+
+//   var promisesJsonDiscovery = [];
+//   nomeAplicacoes.forEach(nomeAplicacao => {
+//     promisesJsonDiscovery.push(obterJsonWithGet(discoveryUrl + "/" + nomeAplicacao));
+//   });
+//   // response is Array
+
+//   return Promise.all(promisesJsonDiscovery).then(function(responses) {
+//     iframesManager.mapaEnderecos = [];
+//     var enderecos = [];
+//     responses.forEach(response => {
+//       const homePageUrl = obterHomePageUrlOfResponseEureka(response);
+//       const app = obterPropriedadeOfResponseEureka(response, "app");
+//       enderecos.push(homePageUrl);
+//       iframesManager.mapaEnderecos.push({app: app, homePageUrl: homePageUrl});
+//     })
+//     return inicializarPorMeioDosEnderecosDeCadaMicroFront(enderecos);
+//   });
+
+// }
+
+// function obterHomePageUrlOfResponseEureka(response) {
+//   return obterPropriedadeOfResponseEureka(response, "homePageUrl");
+// }
+
+// function obterPropriedadeOfResponseEureka(response, nomePropriedade) {
+//   if (!response || !response.application || !response.application.instance) {
+//     throw new Error("Há um erro na response do eureka");
+//   }
+
+//   if(!nomePropriedade) {
+//     throw new Error("Nome da propriedade não foi informado");
+//   }
+//   var instancias = response.application.instance;
+//   if (instancias.length === 0) {
+//     throw new Error("Nenhuma instância foi encontrada para aquele serviço");
+//   }
+
+//   return instancias[0][nomePropriedade];
+// }
+
+
+
+function inicializar(enderecos) {
+  const promisesIframe = [];
+  // var promise1 = new Promise(function(resolve, reject) {
+  // });
+
+  if(!window) {
+    throw new Error('Variável window é nula');
+  }
+
+  if(!enderecos || !enderecos.length) {
+    throw new Error('Variável enderecos é nula ou inválida');
+  }
+
+  const iframes = criarIframes(window, enderecos);
+  iframes.forEach(iframe => {
+    const iframeData = {elemento: iframe, loaded: false};
+    iframesManager.iframesData.push(iframeData);
+    const promise = new Promise(function(resolve, reject) {
+      iframe.onload = () => {
+        iframeData.loaded = true;
+        resolve(true);
+      }
+    });
+    promisesIframe.push(promise);
+  })
+
+  return Promise.all(promisesIframe).then(function(response) {
+    salvarNoStorageDosMicrofronts
+    return response;
+  })
+}
 //document: Document, url: string, return: HTMLElement
 function criarIframe(document, url) {
   if(!document || !url) {
@@ -139,7 +180,7 @@ function criarIframes(window, urls) {
     return iframesRetorno;
   }
   window.parent.getCoordinator = () => {
-    return {inicializar, salvarNoStorageDosMicrofronts};
+    return {inicializar, inicializarPorMeioDosEnderecosDeCadaMicroFront, salvarNoStorageDosMicrofronts};
   }
 
 </script>

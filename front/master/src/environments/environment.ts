@@ -4,29 +4,40 @@
 
 export const environment = {
   production: false,
-  discoveryUrl: 'localhost:8761/eureka/apps/',
+  discoveryUrl: 'http://rocksoft.hopto.org:8761/eureka/apps/',
   microservices: {
-    prefixoUrl: 'http://dipsi49-trf1.trf1.gov.br:8180',
-    centralEstoque: {
-      url: 'rk-ms-central-estoque'
+    rkMsCentralUsuarios: {
+      nome: 'RK-MS-CENTRAL-USUARIOS'
     },
-    centralUsuarios: {
-      url: 'rk-ms-central-usuarios'
+    rkZuulServer: {
+      nome: 'RK-ZUUL-SERVER'
     }
+
+    // prefixoUrl: 'http://dipsi49-trf1.trf1.gov.br:8180',
+    // centralEstoque: {
+    //   url: 'rk-ms-central-estoque'
+    // },
+    // centralUsuarios: {
+    //   url: 'rk-ms-central-usuarios'
+    // }
 
   },
   mfIntegration : {
+    dns: {url: '/mfIntegration/dns.html'},
     coordinator: {url: '/mfIntegration/coordinator.html'},
     localStorage: {url: '/mfIntegration/localStorage.html'}
   },
   microfronts: {
-    prefixoUrl: '',
-    centralEstoque: {
-      url: 'http://localhost:4203'
+    // prefixoUrl: '',
+    rkMfCentralEstoque: {
+      nome: 'RK-MF-CENTRAL-ESTOQUE'
     },
-    centralVendas: {
-      url: 'http://localhost:4201'
-    }
+    rkMfCentralVendas: {
+      nome: 'RK-MF-CENTRAL-VENDAS'
+    },
+    // rkMfCentralEstoque: {
+    //   nome: 'RK-MF-CENTRAL-ESTOQUE'
+    // },
   }
 };
 

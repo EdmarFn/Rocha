@@ -1,0 +1,76 @@
+<html>
+<script src="scripts/jquery-3.4.1.min.js"></script>
+<script>
+var jQueryCoordinator = $.noConflict(true);
+
+getRegistriesOfDns("http://rocksoft.hopto.org:8761/eureka/apps", ["rk-mf-central-estoque"]);
+
+const inicializado = false;
+
+function obterJsonWithGet(endereco) {
+  const promise = new Promise(function(resolve, reject) {
+
+  jQueryCoordinator.getJSON(endereco, function( data ) {
+    resolve(data);
+  }).fail(function(error) {
+    reject(error);
+  });
+
+  });
+  return promise;
+}
+
+function getRegistriesOfDns(discoveryUrl, nomeAplicacoes) {
+  if (!discoveryUrl) {
+    throw new Error("Endereço do discovery não foi informado");
+  }
+
+  if (!nomeAplicacoes || !nomeAplicacoes.length || nomeAplicacoes.length === 0) {
+    nomeAplicacoes = [];
+    console.log("Nenhuma aplicação microfont foi informada");
+  }
+
+  var promisesJsonDiscovery = [];
+  nomeAplicacoes.forEach(nomeAplicacao => {
+    promisesJsonDiscovery.push(obterJsonWithGet(discoveryUrl + "/" + nomeAplicacao));
+  });
+  // response is Array
+
+  return Promise.all(promisesJsonDiscovery).then(function(responses) {
+    const mapaEnderecos = [];
+    responses.forEach(response => {
+      const homePageUrl = obterHomePageUrlOfResponseEureka(response);
+      const app = obterPropriedadeOfResponseEureka(response, "app");
+      mapaEnderecos.push({app: app, homePageUrl: homePageUrl});
+    })
+    return mapaEnderecos;
+  });
+
+}
+
+function obterHomePageUrlOfResponseEureka(response) {
+  return obterPropriedadeOfResponseEureka(response, "homePageUrl");
+}
+
+function obterPropriedadeOfResponseEureka(response, nomePropriedade) {
+  if (!response || !response.application || !response.application.instance) {
+    throw new Error("Há um erro na response do eureka");
+  }
+
+  if(!nomePropriedade) {
+    throw new Error("Nome da propriedade não foi informado");
+  }
+  var instancias = response.application.instance;
+  if (instancias.length === 0) {
+    throw new Error("Nenhuma instância foi encontrada para aquele serviço");
+  }
+
+  return instancias[0][nomePropriedade];
+}
+
+
+</script>
+<body>
+</body>
+
+</html>

@@ -30,6 +30,7 @@ const urlsMicroFronts = [mfUrlCentralEstoque];
     { provide: 'mfUrlCentralEstoque', useValue: mfUrlCentralEstoque},
     { provide: 'urlsMicroFronts', useValue: urlsMicroFronts},
     { provide: 'urlMfIntegracaoCoordinator', useValue: location.origin + environment.mfIntegration.coordinator.url},
+    { provide: 'urlMfIntegracaoDns', useValue: location.origin + environment.mfIntegration.dns.url},
     { provide: 'window', useValue: window },
     { provide: 'getCoordinator', useValue: getCoordinator },
     {
