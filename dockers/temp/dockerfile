@@ -134,3 +134,6 @@ RUN cp ./rock/scripts/deployRkZuulServer.sh /etc/service/RkZuulServer/run
 
 # RUN rc-service nginx start
 # ENTRYPOINT ["./updateAndRedeploy.sh"]w
+
+RUN apk add tzdata
+RUN ln -sf /usr/share/zoneinfo/Brazil/East /etc/localtime

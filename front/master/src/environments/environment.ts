@@ -4,6 +4,7 @@
 
 export const environment = {
   production: false,
+  discoveryUrl: 'localhost:8761/eureka/apps/',
   microservices: {
     prefixoUrl: 'http://dipsi49-trf1.trf1.gov.br:8180',
     centralEstoque: {

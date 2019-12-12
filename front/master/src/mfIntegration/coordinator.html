@@ -1,5 +1,10 @@
 <html>
+<script src="scripts/jquery-3.4.1.min.js"></script>
 <script>
+var jQueryCoordinator = $.noConflict(true);
+
+inicializar("http://localhost:8761/eureka/apps", ["rk-mf-central-estoque"]);
+
 const inicializado = false;
 const iframesManager = {
   iframesData: [], //{elemento: iframe, loaded: false}
@@ -19,8 +24,10 @@ const iframesManager = {
 
 //conteudo: any
 //nomeVariavel: string
-function salvarNoStorageDosMicrofronts(nomeVariavel, conteudo) {
-
+function salvarNoStorageDosMicrofronts(nomeVariavel, conteudo, tipoComunicacao) {
+  if(!tipoComunicacao) {
+    tipoComunicacao = 'salvarLocalStorage';
+  }
   if(!nomeVariavel || !conteudo) {
     throw Error("Algum dos parâmetros de entrada necessários estão nulos");
   }
@@ -34,41 +41,69 @@ function salvarNoStorageDosMicrofronts(nomeVariavel, conteudo) {
   }
 
   iframesManager.iframesData.forEach(iframeData => {
-    postMessage(iframeData.elemento.contentWindow, iframeData.elemento.src, {tipoComunicacao: 'salvarLocalStorage', nomeVariavel, conteudo});
+    postMessage(iframeData.elemento.contentWindow, iframeData.elemento.src, {tipoComunicacao: tipoComunicacao, nomeVariavel, conteudo});
   });
 
 
 }
 
-//enderecos: string[]
-function inicializar(enderecos) {
-  const promisesIframe = [];
-  var promise1 = new Promise(function(resolve, reject) {
+function obterJsonWithGet(endereco) {
+  const promise = new Promise(function(resolve, reject) {
+
+  jQueryCoordinator.getJSON(endereco, function( data ) {
+    resolve(data);
+  }).fail(function(error) {
+    reject(error);
   });
 
-  if(!window) {
-    throw new Error('Variável window é nula');
-  }
-
-  if(!enderecos || !enderecos.length) {
-    throw new Error('Variável enderecos é nula ou inválida');
-  }
-
-  const iframes = criarIframes(window, enderecos);
-  iframes.forEach(iframe => {
-    const iframeData = {elemento: iframe, loaded: false};
-    iframesManager.iframesData.push(iframeData);
-    const promise = new Promise(function(resolve, reject) {
-      iframe.onload = () => {
-        iframeData.loaded = true;
-        resolve(true);
-      }
-    });
-    promisesIframe.push(promise);
-  })
-
-  return Promise.all(promisesIframe);
+  });
+  return promise;
 }
+
+function inicializar(discoveryUrl, nomeAplicacoes) {
+  debugger
+  var promisesJsonDiscovery = [];
+  nomeAplicacoes.forEach(nomeAplicacao => {
+    promisesJsonDiscovery.push(obterJsonWithGet(discoveryUrl + "/" + nomeAplicacao));
+  });
+
+  return Promise.all(promisesJsonDiscovery).then(function(response) {
+    console.log(response);
+  });
+
+}
+
+// function inicializar(enderecos) {
+//   const promisesIframe = [];
+//   var promise1 = new Promise(function(resolve, reject) {
+//   });
+
+//   if(!window) {
+//     throw new Error('Variável window é nula');
+//   }
+
+//   if(!enderecos || !enderecos.length) {
+//     throw new Error('Variável enderecos é nula ou inválida');
+//   }
+
+//   const iframes = criarIframes(window, enderecos);
+//   iframes.forEach(iframe => {
+//     const iframeData = {elemento: iframe, loaded: false};
+//     iframesManager.iframesData.push(iframeData);
+//     const promise = new Promise(function(resolve, reject) {
+//       iframe.onload = () => {
+//         iframeData.loaded = true;
+//         resolve(true);
+//       }
+//     });
+//     promisesIframe.push(promise);
+//   })
+
+//   return Promise.all(promisesIframe).then(function(response) {
+//     salvarNoStorageDosMicrofronts
+//     return response;
+//   })
+// }
 //document: Document, url: string, return: HTMLElement
 function criarIframe(document, url) {
   if(!document || !url) {

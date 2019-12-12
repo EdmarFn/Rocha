@@ -29,6 +29,11 @@ ${PATH_SCRIPTS_ROCK}/core/boot.sh &
 ${PATH_SCRIPTS_ROCK}/core/restartNginx.sh &
 ${PATH_SCRIPTS_ROCK}/deployRkMfCentralEstoque.sh &
 ${PATH_SCRIPTS_ROCK}/deployRkMfMaster.sh &
+# sv down RkZuulServer &
+# sv down RkZuulServer &
+# sv down RkMsCentralUsuarios &
+# sv down RkMsCentralMercadoLivre &
+# sv down RkMsCentralMercadoLivre &
 
 
 exec /usr/sbin/sshd -D -e "$@"
