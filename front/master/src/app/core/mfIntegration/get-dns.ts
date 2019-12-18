@@ -25,9 +25,48 @@ const nomeApps = nomeAppsMicroFronts.concat(nomeAppsMicroServices);
 let registries: Array<RegistryDns> = null;
 let promiseRegistries: Promise<Array<RegistryDns>> = null;
 let statusRegistries: 'carregando' | 'done' = null;
-export function getDnsRegistries(): Promise<Array<RegistryDns>> {
+
+export interface Dns {
+  rkMfCentralEstoque: string;
+  rkMfCentralVendas: string;
+  rkMsCentralUsuarios: string;
+}
+
+export function getDns() {
+  let retorno: Dns = (window as any).dns;
+  if (!retorno) {
+    const dns: Dns = {
+      rkMfCentralEstoque : '',
+      rkMsCentralUsuarios: '',
+      rkMfCentralVendas: ''
+    };
+    setDns(dns);
+    retorno = dns;
+  }
+  return retorno;
+}
+
+function setDns(dns: Dns) {
+  ((window as any).dns as Dns) = dns;
+}
+
+export function loadDns() {
+  return loadDnsRegistries().then((registriesResp: Array<RegistryDns>) => {
+    const dns = {};
+    registriesResp.forEach(registry => {
+      if (registry.homePageurl) {
+
+        dns[registry.app] = registry.homePageurl;
+      }
+    });
+    setDns(dns as Dns);
+    return dns as Dns;
+  });
+}
+
+function loadDnsRegistries(): Promise<Array<RegistryDns>> {
   if (!registries) {
-    if (!(window as any).getRegistriesOfDns && !statusRegistries) {
+    if (!statusRegistries && (window as any).getRegistriesOfDns) {
 
       const promise = new Promise<Array<RegistryDns>>((resolve, reject) => {
 
@@ -36,13 +75,19 @@ export function getDnsRegistries(): Promise<Array<RegistryDns>> {
         //   urlsMicroFrontMfIntegration.push(urlMicroFront + environment.mfIntegration.localStorage.url);
         // });
 
-        window.document.getElementById('iframeDns').onload =
-      () => (window as any).getRegistriesOfDns(environment.discoveryUrl, nomeApps).then(registriesReturn => {
-        registries = registriesReturn;
-        // coordinator = (window as any).getCoordinator();
-        resolve(registries);
-        console.log('[INFO] MfDns OK!');
-      });
+        if (!window.document.getElementById('iframeDns')) {
+          throw new Error('iframeDns não foi encontrado');
+        }
+          (window as any).getRegistriesOfDns(environment.discoveryUrl, nomeApps).then(registriesReturn => {
+          registries = registriesReturn;
+          // coordinator = (window as any).getCoordinator();
+          resolve(registries);
+          console.log('[INFO] MfDns OK!');
+        });
+      //   window.document.getElementById('iframeDns').onload =
+      // () => {
+
+      // };
       });
       promiseRegistries = promise;
       statusRegistries = 'carregando';

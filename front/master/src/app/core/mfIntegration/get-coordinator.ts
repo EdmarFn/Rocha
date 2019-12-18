@@ -1,34 +1,48 @@
 
 
 import { environment } from 'src/environments/environment';
-
+import {getDns, Dns } from './get-dns';
+import { loadDns } from './get-dns';
 export interface Coordinator {
   inicializar: (enderecos: string[]) => Promise<any>;
   salvarNoStorageDosMicrofronts: (nomeVariavel: string, conteudo: any) => void;
 }
 
-const mfUrlCentralEstoque = environment.microfronts.prefixoUrl + environment.microfronts.centralEstoque.url + '/';
-const mfUrlCentralVendas = environment.microfronts.prefixoUrl + environment.microfronts.centralVendas.url + '/';
-const urlsMicroFronts = [mfUrlCentralEstoque, mfUrlCentralVendas];
+
+function getUrlsMicroFronts(): Promise<string[]> {
+  return loadDns().then((dns: Dns) => {
+    const mfUrlCentralEstoque = dns.rkMfCentralEstoque + '/';
+    const mfUrlCentralVendas =dns.rkMfCentralVendas + '/';
+    const urlsMicroFronts = [mfUrlCentralEstoque, mfUrlCentralVendas];
+    return urlsMicroFronts;
+  });
+}
+
 let coordinator: Coordinator = null;
 let promiseCoordinator: Promise<Coordinator> = null;
 let statusCoordinator: 'carregando' | 'done' = null;
 export function getCoordinator(): Promise<Coordinator> {
   if (!coordinator) {
-    if (!(window as any).getCoordinator && !statusCoordinator) {
+    if (!statusCoordinator && (window as any).getCoordinator()) {
 
       const promise = new Promise<Coordinator>((resolve, reject) => {
 
         const urlsMicroFrontMfIntegration = [];
-        urlsMicroFronts.forEach(urlMicroFront => {
-          urlsMicroFrontMfIntegration.push(urlMicroFront + environment.mfIntegration.localStorage.url);
+        getUrlsMicroFronts().then((urlsMicroFront: string[]) => {
+          urlsMicroFront.forEach(urlMicroFront => {
+            urlsMicroFrontMfIntegration.push(urlMicroFront + environment.mfIntegration.localStorage.url);
+          });
+
+          if (!window.document.getElementById('iframeMfIntegracao')) {
+            throw new Error('iframeMfIntegracao não pode ser encontrado');
+          }
+
+          (window as any).getCoordinator().inicializar(urlsMicroFrontMfIntegration).then(resp => {
+          coordinator = (window as any).getCoordinator();
+          resolve((window as any).getCoordinator());
+          console.log('[INFO] MfIntegracao OK!');
         });
-        window.document.getElementById('iframeMfIntegracao').onload =
-      () => (window as any).getCoordinator().inicializar(urlsMicroFrontMfIntegration).then(resp => {
-        coordinator = (window as any).getCoordinator();
-        resolve((window as any).getCoordinator());
-        console.log('[INFO] MfIntegracao OK!');
-      });
+        });
       });
       promiseCoordinator = promise;
       statusCoordinator = 'carregando';

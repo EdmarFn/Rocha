@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  discoveryUrl: 'http://rocksoft.hopto.org:8761/eureka/apps/',
+  discoveryUrl: 'http://rocksoft.hopto.org:8761/eureka/apps',
   microservices: {
     rkMsCentralUsuarios: {
       nome: 'RK-MS-CENTRAL-USUARIOS'

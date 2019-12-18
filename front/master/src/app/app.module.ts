@@ -10,7 +10,11 @@ import { environment } from 'src/environments/environment';
 import { UtilsPipeModule } from './pipes/utils-pipe.module';
 import { getCoordinator } from './core/mfIntegration/get-coordinator';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-const mfUrlCentralEstoque = environment.microfronts.prefixoUrl + environment.microfronts.centralEstoque.url + '/';
+import { loadDns } from './core/mfIntegration/get-dns';
+import { getDns } from './core/mfIntegration/get-dns';
+
+loadDns();
+const mfUrlCentralEstoque = getDns().rkMfCentralEstoque + '/';
 const urlsMicroFronts = [mfUrlCentralEstoque];
 @NgModule({
   declarations: [
@@ -26,13 +30,14 @@ const urlsMicroFronts = [mfUrlCentralEstoque];
   ],
   providers: [
     { provide: 'urlCentralUsuarios',
-    useValue: environment.microservices.prefixoUrl + '/' + environment.microservices.centralUsuarios.url + '/'},
+    useValue: getDns().rkMsCentralUsuarios + '/'},
     { provide: 'mfUrlCentralEstoque', useValue: mfUrlCentralEstoque},
     { provide: 'urlsMicroFronts', useValue: urlsMicroFronts},
     { provide: 'urlMfIntegracaoCoordinator', useValue: location.origin + environment.mfIntegration.coordinator.url},
     { provide: 'urlMfIntegracaoDns', useValue: location.origin + environment.mfIntegration.dns.url},
     { provide: 'window', useValue: window },
     { provide: 'getCoordinator', useValue: getCoordinator },
+    { provide: 'loadDns', useValue: loadDns },
     {
     provide: HTTP_INTERCEPTORS,
     useClass: AddAuthorizationInHeaderInteceptor,

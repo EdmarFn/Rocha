@@ -115,20 +115,20 @@ RUN cp ./rock/scripts/deployRkMfCentralEstoque.sh /etc/service/RkMfCentralEstoqu
 # RUN mkdir /etc/service/RkMsCentralEstoque
 # RUN cp ./rock/scripts/deployRkMsCentralEstoque.sh /etc/service/RkMsCentralEstoque/run
 
-# RkMsCentralMercadoLivre
+# # RkMsCentralMercadoLivre
 
-RUN mkdir /etc/service/RkMsCentralMercadoLivre
-RUN cp ./rock/scripts/deployRkMsCentralMercadoLivre.sh /etc/service/RkMsCentralMercadoLivre/run
+# RUN mkdir /etc/service/RkMsCentralMercadoLivre
+# RUN cp ./rock/scripts/deployRkMsCentralMercadoLivre.sh /etc/service/RkMsCentralMercadoLivre/run
 
-# RkMsCentralUsuarios
+# # RkMsCentralUsuarios
 
-RUN mkdir /etc/service/RkMsCentralUsuarios
-RUN cp ./rock/scripts/deployRkMsCentralUsuarios.sh /etc/service/RkMsCentralUsuarios/run
+# RUN mkdir /etc/service/RkMsCentralUsuarios
+# RUN cp ./rock/scripts/deployRkMsCentralUsuarios.sh /etc/service/RkMsCentralUsuarios/run
 
-# RkZuulServer
+# # RkZuulServer
 
-RUN mkdir /etc/service/RkZuulServer
-RUN cp ./rock/scripts/deployRkZuulServer.sh /etc/service/RkZuulServer/run
+# RUN mkdir /etc/service/RkZuulServer
+# RUN cp ./rock/scripts/deployRkZuulServer.sh /etc/service/RkZuulServer/run
 
 
 
