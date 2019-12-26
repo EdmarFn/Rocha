@@ -55,7 +55,15 @@ export function getCoordinator(): Promise<Coordinator> {
     //   return promiseCoordinator;
     // }
     else {
-      throw new Error('Coordinator ainda está sendo carregado');
+      console.log("passou aqui");
+      return new Promise((resolve, reject) => {
+        document.getElementById('iframeMfIntegracao').onload = () => {
+          resolve("ok");
+        };
+      }).then(() => {
+        return getCoordinator();
+      })
+      // throw new Error('Coordinator ainda está sendo carregado');
       // return new Promise<Coordinator>((resolve, reject) => {
       //   coordinator.inicializar(this.urlsMicroFronts).then(resp => {
       //     coordinator = (window as any).getCoordinator();

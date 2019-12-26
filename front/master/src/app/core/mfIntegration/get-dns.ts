@@ -58,7 +58,7 @@ function afterLoadDns(dns: Dns) {
 }
 
 export function loadDns() {
-  console.log('Iniciando load dns');
+
   return loadDnsRegistries().then((registriesResp: Array<RegistryDns>) => {
     const dns = {};
     registriesResp.forEach(registry => {
@@ -88,6 +88,7 @@ function loadDnsRegistries(): Promise<Array<RegistryDns>> {
         if (!window.document.getElementById('iframeDns')) {
           throw new Error('iframeDns não foi encontrado');
         }
+        console.log('Iniciando load dns');
           (window as any).getRegistriesOfDns(environment.discoveryUrl, nomeApps).then(registriesReturn => {
           registries = registriesReturn;
           // coordinator = (window as any).getCoordinator();
@@ -109,7 +110,17 @@ function loadDnsRegistries(): Promise<Array<RegistryDns>> {
     //   return promiseCoordinator;
     // }
     else {
-      throw new Error('Dns ainda está sendo carregado');
+      // throw new Error('Dns ainda está sendo carregado');
+
+      console.log('passou aqui: dns');
+      return new Promise((resolve, reject) => {
+        document.getElementById('iframeDns').onload = () => {
+          console.log('iframe dns carregado')
+          resolve('ok');
+        };
+      }).then(() => {
+        return loadDnsRegistries();
+      })
       // return new Promise<Coordinator>((resolve, reject) => {
       //   coordinator.inicializar(this.urlsMicroFronts).then(resp => {
       //     coordinator = (window as any).getCoordinator();

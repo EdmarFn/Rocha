@@ -13,7 +13,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { loadDns } from './core/mfIntegration/get-dns';
 import { getDns } from './core/mfIntegration/get-dns';
 
-loadDns();
+
 const mfUrlCentralEstoque = getDns().rkMfCentralEstoque + '/';
 const urlsMicroFronts = [mfUrlCentralEstoque];
 @NgModule({
