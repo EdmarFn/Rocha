@@ -105,8 +105,9 @@ RUN cp ./rock/scripts/deployRkConfigServer.sh /etc/service/RkConfigServer/run
 RUN mkdir /etc/service/RkEurekaServer
 RUN cp ./rock/scripts/deployRkEurekaServer.sh /etc/service/RkEurekaServer/run
 
-RUN mkdir /etc/service/RkMfCentralEstoque
-RUN cp ./rock/scripts/deployRkMfCentralEstoque.sh /etc/service/RkMfCentralEstoque/run
+# tem que ser rodado por fora
+# RUN mkdir /etc/service/RkMfCentralEstoque
+# RUN cp ./rock/scripts/deployRkMfCentralEstoque.sh /etc/service/RkMfCentralEstoque/run
 
 # RUN mkdir /etc/service/RkMfMaster
 # RUN cp ./rock/scripts/deployRkMfMaster.sh /etc/service/RkMfMaster/run
@@ -125,10 +126,10 @@ RUN cp ./rock/scripts/deployRkMfCentralEstoque.sh /etc/service/RkMfCentralEstoqu
 # RUN mkdir /etc/service/RkMsCentralUsuarios
 # RUN cp ./rock/scripts/deployRkMsCentralUsuarios.sh /etc/service/RkMsCentralUsuarios/run
 
-# # RkZuulServer
+# RkZuulServer
 
-# RUN mkdir /etc/service/RkZuulServer
-# RUN cp ./rock/scripts/deployRkZuulServer.sh /etc/service/RkZuulServer/run
+RUN mkdir /etc/service/RkZuulServer
+RUN cp ./rock/scripts/deployRkZuulServer.sh /etc/service/RkZuulServer/run
 
 
 
