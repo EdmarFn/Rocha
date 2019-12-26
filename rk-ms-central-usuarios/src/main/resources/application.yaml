@@ -83,7 +83,7 @@ eureka:
     hostname: localhost
     homePageUrl: localhost:@rkMsCentralUsuarios.port@
     nonSecurePortEnabled: true
-    nonSecurePort: @eureka.port@
+    nonSecurePort: @rkMsCentralUsuarios.port@
     
 server:
   port: @rkMsCentralUsuarios.port@
