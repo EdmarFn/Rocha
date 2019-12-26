@@ -80,8 +80,8 @@ eureka:
       defaultZone: http://@eureka.host@:@eureka.port@/eureka/
   instance:
     preferIpAddress: false
-    hostname: localhost
-    homePageUrl: localhost:@rkMsCentralUsuarios.port@
+    hostname: @eureka.host@
+    homePageUrl: @eureka.host@:@rkMsCentralUsuarios.port@
     nonSecurePortEnabled: true
     nonSecurePort: @rkMsCentralUsuarios.port@
     
