@@ -29,6 +29,7 @@ const urlsMicroFronts = [mfUrlCentralEstoque];
     UtilsPipeModule
   ],
   providers: [
+    { provide: 'getDns', useValue: getDns},
     { provide: 'urlCentralUsuarios',
     useValue: getDns().rkMsCentralUsuarios + '/'},
     { provide: 'mfUrlCentralEstoque', useValue: mfUrlCentralEstoque},

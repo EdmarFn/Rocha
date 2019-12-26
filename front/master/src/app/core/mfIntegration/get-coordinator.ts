@@ -1,8 +1,9 @@
 
 
 import { environment } from 'src/environments/environment';
-import {getDns, Dns } from './get-dns';
+import {getDns } from './get-dns';
 import { loadDns } from './get-dns';
+import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
 export interface Coordinator {
   inicializar: (enderecos: string[]) => Promise<any>;
   salvarNoStorageDosMicrofronts: (nomeVariavel: string, conteudo: any) => void;

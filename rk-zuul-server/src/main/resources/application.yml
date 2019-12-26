@@ -16,7 +16,8 @@ eureka:
     serviceUrl:
       defaultZone: http://@eureka.host@:@eureka.port@/eureka/
   instance:
-    preferIpAddress: true
+    hostname: @eureka.host@
+    preferIpAddress: false
     nonSecurePortEnabled: true
     nonSecurePort: @eureka.port@
     lease-renewal-interval-in-seconds: 20

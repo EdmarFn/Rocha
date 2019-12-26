@@ -32,13 +32,16 @@ function getRegistriesOfDns(discoveryUrl, nomeAplicacoes) {
 
   var promisesJsonDiscovery = [];
   nomeAplicacoes.forEach(nomeAplicacao => {
-    promisesJsonDiscovery.push(obterJsonWithGet(discoveryUrl + "/" + nomeAplicacao));
+    promisesJsonDiscovery.push(obterJsonWithGet(discoveryUrl + "/" + nomeAplicacao).catch(error => console.log('endereco da aplicação: ' + nomeAplicacao + ' não pode ser obtido')));
   });
   // response is Array
 
   return Promise.all(promisesJsonDiscovery).then(function(responses) {
     const mapaEnderecos = [];
     responses.forEach(response => {
+      if(!response) {
+        return;
+      }
       const homePageUrl = obterHomePageUrlOfResponseEureka(response);
       const app = obterPropriedadeOfResponseEureka(response, "app");
       mapaEnderecos.push({app: app, homePageUrl: homePageUrl});

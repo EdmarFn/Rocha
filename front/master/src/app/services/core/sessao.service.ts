@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { CanActivate, CanActivateChild, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Coordinator } from 'src/app/core/mfIntegration/get-coordinator';
+import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
 
 
 @Injectable({
@@ -14,15 +15,16 @@ export class SessaoService implements CanActivate, CanActivateChild {
   public iframesAux: HTMLElement[] = new Array<HTMLElement>();
 
   constructor(private httpClient: HttpClient, private router: Router,
-              @Inject('urlCentralUsuarios') private urlCentralUsuarios: string,
-              @Inject('urlsMicroFronts') private urlsMicroFronts: string[],
+              @Inject('getDns') private getDns: (() => Dns),
+              // @Inject('urlCentralUsuarios') private urlCentralUsuarios: string | (() => string),
+              // @Inject('urlsMicroFronts') private urlsMicroFronts: string[],
               @Inject('getCoordinator') private getCoordinator: () => Promise<Coordinator>) {
 
 
   }
   seUsuarioEstaLogado(): Promise<boolean> {
     interface BodyWithEmail {email: string; }
-    return this.httpClient.get(this.urlCentralUsuarios + 'user/logged/email').toPromise().then((body: BodyWithEmail) => {
+    return this.httpClient.get(this.getDns().rkMsCentralUsuarios + 'user/logged/email').toPromise().then((body: BodyWithEmail) => {
       if (body.email) {
         return true;
       }
@@ -33,7 +35,7 @@ export class SessaoService implements CanActivate, CanActivateChild {
   }
 
   getUrlsOfMicroFronts(): string[] {
-    return this.urlsMicroFronts;
+    return [this.getDns().rkMfCentralVendas, this.getDns().rkMfCentralEstoque];
   }
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {

@@ -1,10 +1,10 @@
-
-
 import { environment } from 'src/environments/environment';
+import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
+import { UtilsString } from 'src/commons/classes/uteis/UtilsString';
 
 export interface RegistryDns {
   app: string;
-  homePageurl: string;
+  homePageUrl: string;
 }
 
 const nomeAppsMicroFronts = [];
@@ -26,19 +26,16 @@ let registries: Array<RegistryDns> = null;
 let promiseRegistries: Promise<Array<RegistryDns>> = null;
 let statusRegistries: 'carregando' | 'done' = null;
 
-export interface Dns {
-  rkMfCentralEstoque: string;
-  rkMfCentralVendas: string;
-  rkMsCentralUsuarios: string;
-}
 
-export function getDns() {
+
+export function getDns(): Dns {
   let retorno: Dns = (window as any).dns;
   if (!retorno) {
     const dns: Dns = {
       rkMfCentralEstoque : '',
       rkMsCentralUsuarios: '',
-      rkMfCentralVendas: ''
+      rkMfCentralVendas: '',
+      rkZuulServer: ''
     };
     setDns(dns);
     retorno = dns;
@@ -49,16 +46,29 @@ export function getDns() {
 function setDns(dns: Dns) {
   ((window as any).dns as Dns) = dns;
 }
+function afterLoadDns(dns: Dns) {
+  if (dns.rkZuulServer) {
+    nomeAppsMicroServices.forEach(nomeAppMicroService => {
+      const nomeApp = UtilsString.toNamePropertyWithoutTrace(nomeAppMicroService);
+      if (dns[nomeApp] !== dns.rkZuulServer) {
+        dns[nomeApp] = dns.rkZuulServer + nomeApp + '/';
+      }
+    });
+  }
+}
 
 export function loadDns() {
+  console.log('Iniciando load dns');
   return loadDnsRegistries().then((registriesResp: Array<RegistryDns>) => {
     const dns = {};
     registriesResp.forEach(registry => {
-      if (registry.homePageurl) {
+      if (registry.homePageUrl) {
 
-        dns[registry.app] = registry.homePageurl;
+        dns[UtilsString.toNamePropertyWithoutTrace(registry.app)] = registry.homePageUrl + '/';
       }
     });
+    afterLoadDns(dns as Dns);
+    console.log('DNS: ' + dns);
     setDns(dns as Dns);
     return dns as Dns;
   });

@@ -1,3 +1,4 @@
+import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
 import { SessaoService } from './../../../services/core/sessao.service';
 import { Component, OnInit, Inject } from '@angular/core';
 import { Validators, FormGroup, FormBuilder } from '@angular/forms';
@@ -17,7 +18,7 @@ export class LoginComponent implements OnInit{
 
   title = 'Rocha';
 
-  constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, @Inject('urlCentralUsuarios') public urlCentralUsuarios: string, private sessaoService: SessaoService,  private router: Router) {
+  constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, @Inject('getDns') public getDns: () => Dns, private sessaoService: SessaoService,  private router: Router) {
 
   }
 
