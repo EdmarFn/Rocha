@@ -29,9 +29,9 @@ zuul:
       path: /**
       sensitiveHeaders: Authorization-X
   sensitiveHeaders: 
-#  debug:
-#    request: true
-#    
-#logging:
-#  level:
-#    root: DEBUG
+  debug:
+    request: true
+    
+logging:
+  level:
+    root: DEBUG

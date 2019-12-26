@@ -51,7 +51,7 @@ function afterLoadDns(dns: Dns) {
     nomeAppsMicroServices.forEach(nomeAppMicroService => {
       const nomeApp = UtilsString.toNamePropertyWithoutTrace(nomeAppMicroService);
       if (dns[nomeApp] !== dns.rkZuulServer) {
-        dns[nomeApp] = dns.rkZuulServer + nomeApp + '/';
+        dns[nomeApp] = dns.rkZuulServer + nomeAppMicroService.toLowerCase() + '/';
       }
     });
   }
