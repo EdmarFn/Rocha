@@ -36,7 +36,7 @@ function _getDns(nomeApps, discoveryUrl) {
   } else if((dns = window.localStorage.getItem(nomeRegistryOfDns))) {
     _getDns.dns = JSON.parse(dns);
     return _getDns.dns;
-  } else if(_loadDns){
+  } else if(_loadDns && nomeApps && discoveryUrl){
     _loadDns(nomeApps, discoveryUrl);
   }
 
