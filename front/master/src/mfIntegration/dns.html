@@ -1,9 +1,18 @@
 <html>
 <script src="scripts/jquery-3.4.1.min.js"></script>
 <script>
+'use strict';
+const nomeRegistryOfDns = 'mfIntegration-dns';
 var jQueryCoordinator = $.noConflict(true);
-
-// getRegistriesOfDns("http://rocksoft.hopto.org:8761/eureka/apps", ["rk-mf-central-estoque"]);
+var registries
+// : Array<RegistryDns>
+  = null;
+var promiseRegistries
+// : Promise<Array<RegistryDns>>
+  = null;
+var statusRegistries
+// : 'carregando' | 'done'
+= null;
 
 const inicializado = false;
 
@@ -19,6 +28,135 @@ function obterJsonWithGet(endereco) {
   });
   return promise;
 }
+
+function _getDns(nomeApps, discoveryUrl) {
+  var dns = null;
+  if(_getDns.dns) {
+    return _getDns.dns;
+  } else if((dns = window.localStorage.getItem(nomeRegistryOfDns))) {
+    _getDns.dns = JSON.parse(dns);
+    return _getDns.dns;
+  } else if(_loadDns){
+    _loadDns(nomeApps, discoveryUrl);
+  }
+
+  return null;
+
+}
+
+function _limparDns() {
+  _limparDnsMemory();
+  _limparDnsLocalStorage();
+}
+
+function _limparDnsMemory() {
+  _getDns.dns = null;
+}
+
+function _limparDnsLocalStorage() {
+  window.localStorage.setItem(nomeRegistryOfDns, '');
+}
+
+function _loadDns(nomeApps, discoveryUrl) {
+
+return _loadDnsRegistries(nomeApps, discoveryUrl).then((registriesResp) => {
+  const dns = {};
+  registriesResp.forEach(registry => {
+    if (registry.homePageUrl) {
+
+      dns[_toNamePropertyWithoutTrace(registry.app)] = registry.homePageUrl + '/';
+    }
+  });
+  // afterLoadDns(dns);
+  console.log('DNS: ' + dns);
+  window.localStorage.setItem(nomeRegistryOfDns, JSON.stringify(dns));
+  window.parent.getCoordinator().salvarNoStorageDosMicrofronts(nomeRegistryOfDns, dns);
+
+  return dns;
+});
+}
+
+function _loadDnsRegistries(nomeApps, discoveryUrl)
+// : Promise<Array<RegistryDns>>
+  {
+  if (!registries) {
+    if (!statusRegistries) {
+
+      const promise = new Promise
+      // <Array<RegistryDns>>
+        ((resolve, reject) => {
+
+        // const urlsMicroFrontMfIntegration = [];
+        // urlsMicroFronts.forEach(urlMicroFront => {
+        //   urlsMicroFrontMfIntegration.push(urlMicroFront + environment.mfIntegration.localStorage.url);
+        // });
+
+        // if (!window.document.getElementById('iframeDns')) {
+        //   throw new Error('iframeDns não foi encontrado');
+        // }
+        console.log('Iniciando load dns');
+          // (window as any)
+          getRegistriesOfDns(discoveryUrl, nomeApps).then(registriesReturn => {
+          registries = registriesReturn;
+          // coordinator = (window as any).getCoordinator();
+          resolve(registries);
+          console.log('[INFO] MfDns OK!');
+        });
+      //   window.document.getElementById('iframeDns').onload =
+      // () => {
+
+      // };
+      });
+      promiseRegistries = promise;
+      statusRegistries = 'carregando';
+      return promiseRegistries;
+    } else if (statusRegistries === 'carregando') {
+      return promiseRegistries;
+    }
+    // } else if ((window as any).getCoordinator && statusCoordinator === 'carregando') {
+    //   return promiseCoordinator;
+    // }
+    else {
+      console.log('passou aqui: dns');
+      throw new Error('Dns ainda está sendo carregado');
+
+      // return new Promise((resolve, reject) => {
+      //   document.getElementById('iframeDns').onload = () => {
+      //     console.log('iframe dns carregado')
+      //     resolve('ok');
+      //   };
+      // }).then(() => {
+      //   return loadDnsRegistries();
+      // })
+      // return new Promise<Coordinator>((resolve, reject) => {
+      //   coordinator.inicializar(this.urlsMicroFronts).then(resp => {
+      //     coordinator = (window as any).getCoordinator();
+      //     resolve((window as any).getCoordinator());
+      //     console.log('[INFO] MfIntegracao OK!');
+      //   });
+      // });
+    }
+  } else {
+    return new Promise
+    // <Array<RegistryDns>>
+      ((resolve, reject) => {
+      resolve(registries);
+    });
+  }
+}
+
+function _toNamePropertyWithoutTrace(texto) {
+    let retorno = '';
+    if (!texto) {
+      return retorno;
+    }
+    retorno = texto.toLowerCase();
+    // retorno = retorno.replace(/^([a-z])/,(group) => group.toUpperCase());
+    retorno = retorno.replace(/-([a-z])/g,(result, group1) => group1.toUpperCase());
+    return retorno;
+  }
+
+
 
 function getRegistriesOfDns(discoveryUrl, nomeAplicacoes) {
   if (!discoveryUrl) {
@@ -71,7 +209,7 @@ function obterPropriedadeOfResponseEureka(response, nomePropriedade) {
   return instancias[0][nomePropriedade];
 }
 
-window.parent.getRegistriesOfDns = getRegistriesOfDns;
+window.parent.mfIntegration = {getDns: _getDns, _loadDns, _limparDns, _limparDnsLocalStorage, _limparDnsMemory};
 
 
 </script>

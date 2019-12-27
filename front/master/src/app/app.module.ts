@@ -10,7 +10,6 @@ import { environment } from 'src/environments/environment';
 import { UtilsPipeModule } from './pipes/utils-pipe.module';
 import { getCoordinator } from './core/mfIntegration/get-coordinator';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { loadDns } from './core/mfIntegration/get-dns';
 import { getDns } from './core/mfIntegration/get-dns';
 
 
@@ -38,7 +37,7 @@ const urlsMicroFronts = [mfUrlCentralEstoque];
     { provide: 'urlMfIntegracaoDns', useValue: location.origin + environment.mfIntegration.dns.url},
     { provide: 'window', useValue: window },
     { provide: 'getCoordinator', useValue: getCoordinator },
-    { provide: 'loadDns', useValue: loadDns },
+    // { provide: 'loadDns', useValue: loadDns },
     {
     provide: HTTP_INTERCEPTORS,
     useClass: AddAuthorizationInHeaderInteceptor,

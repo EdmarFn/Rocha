@@ -10,6 +10,26 @@
 <body>
     <iframe id="iframeDns" src="/mfIntegration/dns.html" style="display: none;"></iframe>
     <iframe id="iframeMfIntegracao" src="/mfIntegration/coordinator.html" style="display: none;"></iframe>
+    <script>
+      window.promiseIframeDns = new Promise((resolve, reject) => {
+        const iframe = document.getElementById('iframeDns');
+        document.getElementById('iframeDns').onload = function() {
+          resolve(iframe);
+        };
+      });
+
+
+    </script>
+    <script>
+        window.promiseMfIntegracao = new Promise((resolve, reject) => {
+          const iframe = document.getElementById('iframeMfIntegracao');
+          document.getElementById('iframeMfIntegracao').onload = function() {
+            resolve(iframe);
+          };
+        });
+
+
+      </script>
   <app-root></app-root>
 </body>
 </html>

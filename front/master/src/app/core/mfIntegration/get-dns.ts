@@ -1,6 +1,7 @@
 import { environment } from 'src/environments/environment';
 import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
 import { UtilsString } from 'src/commons/classes/uteis/UtilsString';
+import { getPromiseIframeDns } from './get-utils';
 
 export interface RegistryDns {
   app: string;
@@ -29,7 +30,10 @@ let statusRegistries: 'carregando' | 'done' = null;
 
 
 export function getDns(): Dns {
-  let retorno: Dns = (window as any).dns;
+  let retorno: Dns = null;
+  if ((window as any) && (window as any).mfIntegration && (window as any).mfIntegration.getDns) {
+    retorno = afterLoadDns((window as any).mfIntegration.getDns(nomeApps, environment.discoveryUrl));
+  }
   if (!retorno) {
     const dns: Dns = {
       rkMfCentralEstoque : '',
@@ -37,15 +41,21 @@ export function getDns(): Dns {
       rkMfCentralVendas: '',
       rkZuulServer: ''
     };
-    setDns(dns);
+    // setDns(dns);
     retorno = dns;
   }
   return retorno;
 }
 
-function setDns(dns: Dns) {
-  ((window as any).dns as Dns) = dns;
+export function getDnsWhenLoaded() {
+  return getPromiseIframeDns().then(resp => {
+    return (window as any).mfIntegration._loadDns(nomeApps, environment.discoveryUrl);
+  });
 }
+
+// function setDns(dns: Dns) {
+//   ((window as any).dns as Dns) = dns;
+// }
 function afterLoadDns(dns: Dns) {
   if (dns.rkZuulServer) {
     nomeAppsMicroServices.forEach(nomeAppMicroService => {
@@ -55,83 +65,84 @@ function afterLoadDns(dns: Dns) {
       }
     });
   }
+  return dns;
 }
 
-export function loadDns() {
+// export function loadDns() {
 
-  return loadDnsRegistries().then((registriesResp: Array<RegistryDns>) => {
-    const dns = {};
-    registriesResp.forEach(registry => {
-      if (registry.homePageUrl) {
+//   return loadDnsRegistries().then((registriesResp: Array<RegistryDns>) => {
+//     const dns = {};
+//     registriesResp.forEach(registry => {
+//       if (registry.homePageUrl) {
 
-        dns[UtilsString.toNamePropertyWithoutTrace(registry.app)] = registry.homePageUrl + '/';
-      }
-    });
-    afterLoadDns(dns as Dns);
-    console.log('DNS: ' + dns);
-    setDns(dns as Dns);
-    return dns as Dns;
-  });
-}
+//         dns[UtilsString.toNamePropertyWithoutTrace(registry.app)] = registry.homePageUrl + '/';
+//       }
+//     });
+//     afterLoadDns(dns as Dns);
+//     console.log('DNS: ' + dns);
+//     setDns(dns as Dns);
+//     return dns as Dns;
+//   });
+// }
 
-function loadDnsRegistries(): Promise<Array<RegistryDns>> {
-  if (!registries) {
-    if (!statusRegistries && (window as any).getRegistriesOfDns) {
+// function loadDnsRegistries(): Promise<Array<RegistryDns>> {
+//   if (!registries) {
+//     if (!statusRegistries && (window as any).getRegistriesOfDns) {
 
-      const promise = new Promise<Array<RegistryDns>>((resolve, reject) => {
+//       const promise = new Promise<Array<RegistryDns>>((resolve, reject) => {
 
-        // const urlsMicroFrontMfIntegration = [];
-        // urlsMicroFronts.forEach(urlMicroFront => {
-        //   urlsMicroFrontMfIntegration.push(urlMicroFront + environment.mfIntegration.localStorage.url);
-        // });
+//         // const urlsMicroFrontMfIntegration = [];
+//         // urlsMicroFronts.forEach(urlMicroFront => {
+//         //   urlsMicroFrontMfIntegration.push(urlMicroFront + environment.mfIntegration.localStorage.url);
+//         // });
 
-        if (!window.document.getElementById('iframeDns')) {
-          throw new Error('iframeDns não foi encontrado');
-        }
-        console.log('Iniciando load dns');
-          (window as any).getRegistriesOfDns(environment.discoveryUrl, nomeApps).then(registriesReturn => {
-          registries = registriesReturn;
-          // coordinator = (window as any).getCoordinator();
-          resolve(registries);
-          console.log('[INFO] MfDns OK!');
-        });
-      //   window.document.getElementById('iframeDns').onload =
-      // () => {
+//         if (!window.document.getElementById('iframeDns')) {
+//           throw new Error('iframeDns não foi encontrado');
+//         }
+//         console.log('Iniciando load dns');
+//           (window as any).getRegistriesOfDns(environment.discoveryUrl, nomeApps).then(registriesReturn => {
+//           registries = registriesReturn;
+//           // coordinator = (window as any).getCoordinator();
+//           resolve(registries);
+//           console.log('[INFO] MfDns OK!');
+//         });
+//       //   window.document.getElementById('iframeDns').onload =
+//       // () => {
 
-      // };
-      });
-      promiseRegistries = promise;
-      statusRegistries = 'carregando';
-      return promiseRegistries;
-    } else if (statusRegistries === 'carregando') {
-      return promiseRegistries;
-    }
-    // } else if ((window as any).getCoordinator && statusCoordinator === 'carregando') {
-    //   return promiseCoordinator;
-    // }
-    else {
-      // throw new Error('Dns ainda está sendo carregado');
+//       // };
+//       });
+//       promiseRegistries = promise;
+//       statusRegistries = 'carregando';
+//       return promiseRegistries;
+//     } else if (statusRegistries === 'carregando') {
+//       return promiseRegistries;
+//     }
+//     // } else if ((window as any).getCoordinator && statusCoordinator === 'carregando') {
+//     //   return promiseCoordinator;
+//     // }
+//     else {
+//       // throw new Error('Dns ainda está sendo carregado');
 
-      console.log('passou aqui: dns');
-      return new Promise((resolve, reject) => {
-        document.getElementById('iframeDns').onload = () => {
-          console.log('iframe dns carregado')
-          resolve('ok');
-        };
-      }).then(() => {
-        return loadDnsRegistries();
-      })
-      // return new Promise<Coordinator>((resolve, reject) => {
-      //   coordinator.inicializar(this.urlsMicroFronts).then(resp => {
-      //     coordinator = (window as any).getCoordinator();
-      //     resolve((window as any).getCoordinator());
-      //     console.log('[INFO] MfIntegracao OK!');
-      //   });
-      // });
-    }
-  } else {
-    return new Promise<Array<RegistryDns>>((resolve, reject) => {
-      resolve(registries);
-    });
-  }
-}
+//       console.log('passou aqui: dns');
+//       return new Promise((resolve, reject) => {
+//         document.getElementById('iframeDns').onload = () => {
+//           console.log('iframe dns carregado')
+//           resolve('ok');
+//         };
+//       }).then(() => {
+//         return loadDnsRegistries();
+//       })
+//       // return new Promise<Coordinator>((resolve, reject) => {
+//       //   coordinator.inicializar(this.urlsMicroFronts).then(resp => {
+//       //     coordinator = (window as any).getCoordinator();
+//       //     resolve((window as any).getCoordinator());
+//       //     console.log('[INFO] MfIntegracao OK!');
+//       //   });
+//       // });
+//     }
+//   } else {
+//     return new Promise<Array<RegistryDns>>((resolve, reject) => {
+//       resolve(registries);
+//     });
+//   }
+// }

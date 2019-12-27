@@ -1,9 +1,10 @@
 
 
 import { environment } from 'src/environments/environment';
-import {getDns } from './get-dns';
-import { loadDns } from './get-dns';
+import {getDns, getDnsWhenLoaded } from './get-dns';
+// import { loadDns } from './get-dns';
 import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
+import { getPromiseIframeDns } from './get-utils';
 export interface Coordinator {
   inicializar: (enderecos: string[]) => Promise<any>;
   salvarNoStorageDosMicrofronts: (nomeVariavel: string, conteudo: any) => void;
@@ -11,12 +12,14 @@ export interface Coordinator {
 
 
 function getUrlsMicroFronts(): Promise<string[]> {
-  return loadDns().then((dns: Dns) => {
+
+  const promiseRetorno = getDnsWhenLoaded().then((dns: Dns) => {
     const mfUrlCentralEstoque = dns.rkMfCentralEstoque + '/';
-    const mfUrlCentralVendas =dns.rkMfCentralVendas + '/';
+    const mfUrlCentralVendas = dns.rkMfCentralVendas + '/';
     const urlsMicroFronts = [mfUrlCentralEstoque, mfUrlCentralVendas];
     return urlsMicroFronts;
   });
+  return promiseRetorno;
 }
 
 let coordinator: Coordinator = null;
