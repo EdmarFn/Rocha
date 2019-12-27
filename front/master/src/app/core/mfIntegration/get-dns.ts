@@ -34,10 +34,40 @@ export function getDns(): Dns {
   return retorno;
 }
 
+function getDnsByTimeout(timeout: number, callback: () => void): Dns {
+  let retorno: Dns = null;
+  if ((window as any) && (window as any).mfIntegration && (window as any).mfIntegration.getDns) {
+    retorno = afterLoadDns((window as any).mfIntegration.getDns(nomeApps, environment.discoveryUrl));
+  }
+  if (!retorno) {
+    const dns: Dns = {
+      rkMfCentralEstoque : '',
+      rkMsCentralUsuarios: '',
+      rkMfCentralVendas: '',
+      rkZuulServer: ''
+    };
+    // setDns(dns);
+    retorno = dns;
+  }
+  return retorno;
+}
+
 export function getDnsWhenLoaded() {
-  return getPromiseIframeDns().then(resp => {
-    return (window as any).mfIntegration._loadDns(nomeApps, environment.discoveryUrl);
-  });
+  const promiseIframeDns = getPromiseIframeDns();
+  let promiseRetorno = null;
+  if (promiseIframeDns) {
+    promiseRetorno = promiseIframeDns.then(resp => {
+      return (window as any).mfIntegration._loadDns(nomeApps, environment.discoveryUrl);
+    });
+  } else {
+    new Promise((resolve, reject) => {
+      
+
+
+    })
+  }
+  
+  return 
 }
 
 function afterLoadDns(dns: Dns) {
