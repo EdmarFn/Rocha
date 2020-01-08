@@ -42,10 +42,10 @@ export function getCoordinator(): Promise<Coordinator> {
           }
 
           (window as any).getCoordinator().inicializar(urlsMicroFrontMfIntegration).then(resp => {
-          coordinator = (window as any).getCoordinator();
-          resolve((window as any).getCoordinator());
-          console.log('[INFO] MfIntegracao OK!');
-        });
+            coordinator = (window as any).getCoordinator();
+            resolve((window as any).getCoordinator());
+            console.log('[INFO] MfIntegracao OK!');
+          });
         });
       });
       promiseCoordinator = promise;

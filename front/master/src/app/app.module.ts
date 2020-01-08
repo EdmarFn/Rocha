@@ -1,3 +1,4 @@
+import { getDnsWhenLoaded } from 'src/app/core/mfIntegration/get-dns';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 
@@ -29,8 +30,7 @@ const urlsMicroFronts = [mfUrlCentralEstoque];
   ],
   providers: [
     { provide: 'getDns', useValue: getDns},
-    { provide: 'urlCentralUsuarios',
-    useValue: getDns().rkMsCentralUsuarios + '/'},
+    { provide: 'getDnsWhenLoaded', useValue: getDnsWhenLoaded},
     { provide: 'mfUrlCentralEstoque', useValue: mfUrlCentralEstoque},
     { provide: 'urlsMicroFronts', useValue: urlsMicroFronts},
     { provide: 'urlMfIntegracaoCoordinator', useValue: location.origin + environment.mfIntegration.coordinator.url},

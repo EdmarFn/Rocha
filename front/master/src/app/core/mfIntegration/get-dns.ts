@@ -21,35 +21,32 @@ export function getDns(): Dns {
   if ((window as any) && (window as any).mfIntegration && (window as any).mfIntegration.getDns) {
     retorno = afterLoadDns((window as any).mfIntegration.getDns(nomeApps, environment.discoveryUrl));
   }
-  if (!retorno) {
-    const dns: Dns = {
-      rkMfCentralEstoque : '',
-      rkMsCentralUsuarios: '',
-      rkMfCentralVendas: '',
-      rkZuulServer: ''
-    };
-    // setDns(dns);
-    retorno = dns;
-  }
+  // if (!retorno) {
+  //   const dns: Dns = {
+  //     rkMfCentralEstoque : '',
+  //     rkMsCentralUsuarios: '',
+  //     rkMfCentralVendas: '',
+  //     rkZuulServer: ''
+  //   };
+  //   // setDns(dns);
+  //   retorno = dns;
+  // }
   return retorno;
 }
 
-function getDnsByTimeout(timeout: number, callback: () => void): Dns {
+function getDnsByTimeout(callback: (retorno: Dns) => void, timeout: number = 100) {
   let retorno: Dns = null;
   if ((window as any) && (window as any).mfIntegration && (window as any).mfIntegration.getDns) {
     retorno = afterLoadDns((window as any).mfIntegration.getDns(nomeApps, environment.discoveryUrl));
   }
-  if (!retorno) {
-    const dns: Dns = {
-      rkMfCentralEstoque : '',
-      rkMsCentralUsuarios: '',
-      rkMfCentralVendas: '',
-      rkZuulServer: ''
-    };
-    // setDns(dns);
-    retorno = dns;
+
+  if (retorno) {
+    callback(retorno);
+  } else {
+    setTimeout(() => {
+      getDnsByTimeout(callback, timeout);
+    }, timeout);
   }
-  return retorno;
 }
 
 export function getDnsWhenLoaded() {
@@ -60,14 +57,14 @@ export function getDnsWhenLoaded() {
       return (window as any).mfIntegration._loadDns(nomeApps, environment.discoveryUrl);
     });
   } else {
-    new Promise((resolve, reject) => {
-      
+    return new Promise((resolve, reject) => {
+      getDnsByTimeout((retorno: Dns) => {
+        resolve(retorno);
+      });
 
 
-    })
+    });
   }
-  
-  return 
 }
 
 function afterLoadDns(dns: Dns) {

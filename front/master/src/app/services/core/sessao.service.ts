@@ -5,7 +5,7 @@ import { CanActivate, CanActivateChild, ActivatedRouteSnapshot, RouterStateSnaps
 import { Observable } from 'rxjs';
 import { Coordinator } from 'src/app/core/mfIntegration/get-coordinator';
 import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
-import { getDnsWhenLoaded } from 'src/app/core/mfIntegration/get-dns';
+
 
 
 @Injectable({
@@ -17,6 +17,7 @@ export class SessaoService implements CanActivate, CanActivateChild {
 
   constructor(private httpClient: HttpClient, private router: Router,
               @Inject('getDns') private getDns: (() => Dns),
+              @Inject('getDnsWhenLoaded') private getDnsWhenLoaded: (() => Promise<Dns>),
               // @Inject('urlCentralUsuarios') private urlCentralUsuarios: string | (() => string),
               // @Inject('urlsMicroFronts') private urlsMicroFronts: string[],
               @Inject('getCoordinator') private getCoordinator: () => Promise<Coordinator>) {
@@ -25,7 +26,7 @@ export class SessaoService implements CanActivate, CanActivateChild {
   }
   seUsuarioEstaLogado(): Promise<boolean> {
     interface BodyWithEmail {email: string; }
-    return getDnsWhenLoaded().then((dns: Dns) => {
+    return this.getDnsWhenLoaded().then((dns: Dns) => {
       return this.httpClient.get(dns.rkMsCentralUsuarios + 'user/logged/email').toPromise().then((body: BodyWithEmail) => {
         if (body.email) {
           return true;
