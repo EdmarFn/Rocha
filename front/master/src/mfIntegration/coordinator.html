@@ -141,7 +141,7 @@ function inicializar(enderecos) {
   })
 
   return Promise.all(promisesIframe).then(function(response) {
-    salvarNoStorageDosMicrofronts
+    // salvarNoStorageDosMicrofronts
     return response;
   })
 }
@@ -174,7 +174,7 @@ function criarIframes(window, urls) {
     }
     const iframesRetorno = [];
     urls.forEach(urlMicrofront => {
-      const iframe = window.document.body.appendChild(this.criarIframe(window.document, urlMicrofront));
+      const iframe = window.document.body.appendChild(criarIframe(window.document, urlMicrofront));
       iframesRetorno.push(iframe);
     });
     return iframesRetorno;

@@ -16,8 +16,7 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   constructor(private formBuilder: FormBuilder,
               @Inject('urlMfIntegracaoCoordinator') public urlMfIntegracaoCoordinator: string,
-              @Inject('urlMfIntegracaoDns') public urlMfIntegracaoDns: string,
-              @Inject('urlsMicroFronts') private urlsMicroFronts: string[]) {
+              @Inject('urlMfIntegracaoDns') public urlMfIntegracaoDns: string) {
 
   }
 

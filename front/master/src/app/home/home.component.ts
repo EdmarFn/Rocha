@@ -1,5 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { MenuItem } from 'primeng/components/common/menuitem';
+import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
 
 @Component({
   selector: 'app-home',
@@ -13,7 +14,7 @@ export class HomeComponent implements OnInit {
   public flagMenuHorizontalAberto = false;
   public urlIframePrincipal: string;
 
-  constructor(@Inject('mfUrlCentralEstoque') private mfUrlCentralEstoque: string) { }
+  constructor(@Inject('getDnsWhenLoaded') private getDnsWhenLoaded: (() => Promise<Dns>)) { }
 
   ngOnInit() {
     this.items = [
@@ -96,25 +97,27 @@ export class HomeComponent implements OnInit {
           label: 'Quit', icon: 'pi pi-fw pi-times'
       }
   ];
+this.getDnsWhenLoaded().then((dns: Dns) => {
 
-this.items3 = [{
-  label:'Serviços',
-  items: [{
-    label: 'Estoque',
-    icon: 'fas fa-boxes',
-    command: (event: Event) => {
-      this.urlIframePrincipal = this.mfUrlCentralEstoque;
-    }}
-  //     {label: 'Download', icon: 'pi pi-fw pi-download'}
-  ]
-},
-{
-  label: 'Edit',
-  items: [
-      {label: 'Add User', icon: 'pi pi-fw pi-user-plus'},
-      {label: 'Remove User', icon: 'pi pi-fw pi-user-minus'}
-  ]
-}];
+  this.items3 = [{
+    label:'Serviços',
+    items: [{
+      label: 'Estoque',
+      icon: 'fas fa-boxes',
+      command: (event: Event) => {
+        this.urlIframePrincipal = dns.rkMsCentralUsuarios;
+      }}
+    //     {label: 'Download', icon: 'pi pi-fw pi-download'}
+    ]
+  },
+  {
+    label: 'Edit',
+    items: [
+        {label: 'Add User', icon: 'pi pi-fw pi-user-plus'},
+        {label: 'Remove User', icon: 'pi pi-fw pi-user-minus'}
+    ]
+  }];
+})
 }
 
 

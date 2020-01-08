@@ -9,7 +9,7 @@ export interface Coordinator {
   inicializar: (enderecos: string[]) => Promise<any>;
   salvarNoStorageDosMicrofronts: (nomeVariavel: string, conteudo: any) => void;
 }
-
+const nomeRegistryOfDns = 'mfIntegration-dns';
 
 function getUrlsMicroFronts(): Promise<string[]> {
 
@@ -31,9 +31,14 @@ export function getCoordinator(): Promise<Coordinator> {
 
       const promise = new Promise<Coordinator>((resolve, reject) => {
 
-        const urlsMicroFrontMfIntegration = [];
-        getUrlsMicroFronts().then((urlsMicroFront: string[]) => {
-          urlsMicroFront.forEach(urlMicroFront => {
+        getDnsWhenLoaded().then((dns: Dns) => {
+          const urlsMicroFrontMfIntegration = [];
+          Object.keys(dns).forEach((nameProperty) => {
+            if (nameProperty.indexOf('rkMf') === 0) {
+              urlsMicroFrontMfIntegration.push(dns[nameProperty] + 'mfIntegration/localStorage.html');
+            }
+          });
+          urlsMicroFrontMfIntegration.forEach(urlMicroFront => {
             urlsMicroFrontMfIntegration.push(urlMicroFront + environment.mfIntegration.localStorage.url);
           });
 
@@ -45,6 +50,7 @@ export function getCoordinator(): Promise<Coordinator> {
             coordinator = (window as any).getCoordinator();
             resolve((window as any).getCoordinator());
             console.log('[INFO] MfIntegracao OK!');
+            salvarDnsNoStorage(coordinator, dns);
           });
         });
       });
@@ -58,14 +64,13 @@ export function getCoordinator(): Promise<Coordinator> {
     //   return promiseCoordinator;
     // }
     else {
-      console.log("passou aqui");
       return new Promise((resolve, reject) => {
         document.getElementById('iframeMfIntegracao').onload = () => {
           resolve("ok");
         };
       }).then(() => {
         return getCoordinator();
-      })
+      });
       // throw new Error('Coordinator ainda está sendo carregado');
       // return new Promise<Coordinator>((resolve, reject) => {
       //   coordinator.inicializar(this.urlsMicroFronts).then(resp => {
@@ -81,3 +86,8 @@ export function getCoordinator(): Promise<Coordinator> {
     });
   }
 }
+function salvarDnsNoStorage(coordinatorInner: any, dns: Dns) {
+  window.localStorage.setItem(nomeRegistryOfDns, JSON.stringify(dns));
+  coordinatorInner.salvarNoStorageDosMicrofronts(nomeRegistryOfDns, dns);
+}
+

@@ -69,17 +69,8 @@ return _loadDnsRegistries(nomeApps, discoveryUrl).then((registriesResp) => {
   });
   // afterLoadDns(dns);
   console.log('DNS: ' + dns);
-  window.localStorage.setItem(nomeRegistryOfDns, JSON.stringify(dns));
-  const urlsMicroFrontMfIntegration = [dns.rkMfCentralEstoque];
-  debugger;
-  const windowPrincipal = window.parent;
-  return windowPrincipal.getCoordinator().inicializar(urlsMicroFrontMfIntegration).then(resp => {
-            const coordinator = windowPrincipal.getCoordinator();
-            // resolve(windowPrincipal.getCoordinator());
-            console.log('[INFO] MfIntegracao OK!');
-            coordinator.salvarNoStorageDosMicrofronts(nomeRegistryOfDns, dns);
-            return dns;
-          });
+
+  return dns;
 });
 }
 

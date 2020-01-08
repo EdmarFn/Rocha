@@ -57,7 +57,7 @@ export function getDnsWhenLoaded() {
       return (window as any).mfIntegration._loadDns(nomeApps, environment.discoveryUrl);
     });
   } else {
-    return new Promise((resolve, reject) => {
+    promiseRetorno = new Promise((resolve, reject) => {
       getDnsByTimeout((retorno: Dns) => {
         resolve(retorno);
       });
@@ -65,10 +65,12 @@ export function getDnsWhenLoaded() {
 
     });
   }
+
+  return promiseRetorno;
 }
 
 function afterLoadDns(dns: Dns) {
-  if (dns.rkZuulServer) {
+  if (dns && dns.rkZuulServer) {
     nomeAppsMicroServices.forEach(nomeAppMicroService => {
       const nomeApp = UtilsString.toNamePropertyWithoutTrace(nomeAppMicroService);
       if (dns[nomeApp] !== dns.rkZuulServer) {

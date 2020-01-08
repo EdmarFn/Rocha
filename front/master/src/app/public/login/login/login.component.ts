@@ -15,10 +15,10 @@ export class LoginComponent implements OnInit{
   public loginForm: FormGroup;
   public GOOGLE_AUTH_URL = '';
   public urlToRedirectAfterLogin = window.location.origin + '/centrais';
-
+  public urlRkMsCentralUsuarios = '';
   title = 'Rocha';
 
-  constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, @Inject('getDns') public getDns: () => Dns, private sessaoService: SessaoService,  private router: Router) {
+  constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, @Inject('getDnsWhenLoaded') private getDnsWhenLoaded: (() => Promise<Dns>), private sessaoService: SessaoService,  private router: Router) {
 
   }
 
@@ -34,6 +34,9 @@ export class LoginComponent implements OnInit{
         this.router.navigateByUrl('/home');
       }
     }));
+    this.getDnsWhenLoaded().then((dns: Dns) => {
+      this.urlRkMsCentralUsuarios = dns.rkMsCentralUsuarios;
+    });
   }
 }
 

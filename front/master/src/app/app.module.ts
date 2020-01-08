@@ -12,10 +12,10 @@ import { UtilsPipeModule } from './pipes/utils-pipe.module';
 import { getCoordinator } from './core/mfIntegration/get-coordinator';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { getDns } from './core/mfIntegration/get-dns';
+getCoordinator();
 
-
-const mfUrlCentralEstoque = getDns().rkMfCentralEstoque + '/';
-const urlsMicroFronts = [mfUrlCentralEstoque];
+// const mfUrlCentralEstoque = getDns().rkMfCentralEstoque + '/';
+// const urlsMicroFronts = [mfUrlCentralEstoque];
 @NgModule({
   declarations: [
     AppComponent
@@ -31,8 +31,8 @@ const urlsMicroFronts = [mfUrlCentralEstoque];
   providers: [
     { provide: 'getDns', useValue: getDns},
     { provide: 'getDnsWhenLoaded', useValue: getDnsWhenLoaded},
-    { provide: 'mfUrlCentralEstoque', useValue: mfUrlCentralEstoque},
-    { provide: 'urlsMicroFronts', useValue: urlsMicroFronts},
+    // { provide: 'mfUrlCentralEstoque', useValue: mfUrlCentralEstoque},
+    // { provide: 'urlsMicroFronts', useValue: urlsMicroFronts},
     { provide: 'urlMfIntegracaoCoordinator', useValue: location.origin + environment.mfIntegration.coordinator.url},
     { provide: 'urlMfIntegracaoDns', useValue: location.origin + environment.mfIntegration.dns.url},
     { provide: 'window', useValue: window },
