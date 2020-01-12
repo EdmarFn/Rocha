@@ -27,7 +27,7 @@ ${PATH_SCRIPTS_ROCK}/core/buildInstallBack.sh rk-ms-common
 ${PATH_SCRIPTS_ROCK}/core/boot.sh &
 # # # fronts
 ${PATH_SCRIPTS_ROCK}/core/restartNginx.sh &
-${PATH_SCRIPTS_ROCK}/deployRkMfCentralEstoque.sh &
+# ${PATH_SCRIPTS_ROCK}/deployRkMfCentralEstoque.sh &
 # ${PATH_SCRIPTS_ROCK}/deployRkMfMaster.sh &
 # sv down RkZuulServer &
 # sv down RkZuulServer &
