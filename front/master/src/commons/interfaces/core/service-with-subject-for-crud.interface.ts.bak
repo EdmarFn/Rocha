@@ -1,0 +1,10 @@
+import { Subject } from "rxjs";
+import { Identificavel } from "../utils/Identificavel";
+
+export interface ServiceWithSubjectForCrud<T extends Identificavel<any>> {
+    getSubjectParaObjetosSalvos(): Subject<T>;
+    getSubjectParaRemocaoDeObjetos(): Subject<T>;
+    getSubjectParaErroAoSalvarObjetos(): Subject<T>;
+    getSubjectParaErroAoExcluirObjetos(): Subject<T>;
+    getSubjectParaErroAoFazerLoadDeObjetos(): Subject<T>;
+}
