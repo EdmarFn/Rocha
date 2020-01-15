@@ -1,3 +1,3 @@
 #!/bin/bash
-NOME_APLICACAO="master"
+NOME_APLICACAO="rk-mf-master"
 exec ${PATH_SCRIPTS_ROCK}/core/deployFront.sh $NOME_APLICACAO -D -e "$@"
