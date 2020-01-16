@@ -16,7 +16,7 @@ curl -X POST \
         "app": "'$NOME_APLICACAO'",
         "vipAddress": "com.automationrhapsody.eureka.app",
         "secureVipAddress": "com.automationrhapsody.eureka.app",
-        "ipAddr": "'$IP_HOST_NAME'",
+        "ipAddr": "'$HOST_NAME'",
         "status": "UP",
         "port": {"$": "'$HOST_PORT'", "@enabled": "true"},
         "securePort": {"$": "8443", "@enabled": "false"},
