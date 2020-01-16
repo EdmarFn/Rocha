@@ -32,7 +32,7 @@
     <button pButton [disabled]="loginForm.invalid" type="submit" label="Login" class="btn btn-primary btn-block"></button>
   </div>
     <div className="p-col social-login">
-      <a pButton label="Log in with Google" href="{{urlRkMsCentralUsuarios}}oauth2/authorize/google?redirect_uri={{urlToRedirectAfterLogin}}"></a>
+      <a pButton label="Log in with Google" [href]="obterUrlLoginCompleta() | safe"></a>
       <!-- <a className="btn btn-block social-btn facebook" href={FACEBOOK_AUTH_URL}>
           <img src={fbLogo} alt="Facebook" /> Log in with Facebook</a>
       <a className="btn btn-block social-btn github" href={GITHUB_AUTH_URL}>

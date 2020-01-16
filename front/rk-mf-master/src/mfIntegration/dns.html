@@ -64,7 +64,7 @@ return _loadDnsRegistries(nomeApps, discoveryUrl).then((registriesResp) => {
   registriesResp.forEach(registry => {
     if (registry.homePageUrl) {
 
-      dns[_toNamePropertyWithoutTrace(registry.app)] = registry.homePageUrl + '/';
+      dns[_toNamePropertyWithoutTrace(registry.app)] = 'http://' + registry.homePageUrl + '/';
     }
   });
   // afterLoadDns(dns);

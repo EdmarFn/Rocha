@@ -1,3 +1,4 @@
+import { UtilsPipeModule } from 'src/app/pipes/utils-pipe.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -15,7 +16,8 @@ import { InputTextModule, ButtonModule, PasswordModule } from 'primeng/primeng';
     ReactiveFormsModule,
     ButtonModule,
     InputTextModule,
-    PasswordModule
+    PasswordModule,
+    UtilsPipeModule
   ]
 })
 export class LoginModule { }

@@ -38,5 +38,9 @@ export class LoginComponent implements OnInit{
       this.urlRkMsCentralUsuarios = dns.rkMsCentralUsuarios;
     });
   }
+
+  obterUrlLoginCompleta(): string {
+    return this.urlRkMsCentralUsuarios + 'oauth2/authorize/google?redirect_uri=' + this.urlToRedirectAfterLogin;
+  }
 }
 
