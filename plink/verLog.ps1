@@ -1,0 +1,1 @@
+plink.exe -ssh rocksoft.hopto.org -l root -pw ed020893 -m comandos.txt
