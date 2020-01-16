@@ -54,12 +54,15 @@ export function getDnsWhenLoaded() {
   let promiseRetorno = null;
   if (promiseIframeDns) {
     promiseRetorno = promiseIframeDns.then(resp => {
-      return (window as any).mfIntegration._loadDns(nomeApps, environment.discoveryUrl);
+      return (window as any).mfIntegration._loadDns(nomeApps, environment.discoveryUrl).then((dns: Dns) => {
+
+        return afterLoadDns(dns);
+      });
     });
   } else {
     promiseRetorno = new Promise((resolve, reject) => {
-      getDnsByTimeout((retorno: Dns) => {
-        resolve(retorno);
+      getDnsByTimeout((dns: Dns) => {
+        resolve(afterLoadDns(dns));
       });
 
 
@@ -73,7 +76,7 @@ function afterLoadDns(dns: Dns) {
   if (dns && dns.rkZuulServer) {
     nomeAppsMicroServices.forEach(nomeAppMicroService => {
       const nomeApp = UtilsString.toNamePropertyWithoutTrace(nomeAppMicroService);
-      if (dns[nomeApp] !== dns.rkZuulServer) {
+      if (dns[nomeApp] !== dns.rkZuulServer && nomeApp.indexOf('rkMs') === 0) {
         dns[nomeApp] = dns.rkZuulServer + nomeAppMicroService.toLowerCase() + '/';
       }
     });
