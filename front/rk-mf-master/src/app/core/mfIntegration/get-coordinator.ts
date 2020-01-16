@@ -27,7 +27,7 @@ let promiseCoordinator: Promise<Coordinator> = null;
 let statusCoordinator: 'carregando' | 'done' = null;
 export function getCoordinator(): Promise<Coordinator> {
   if (!coordinator) {
-    if (!statusCoordinator && (window as any).getCoordinator()) {
+    if (!statusCoordinator && (window as any).getCoordinator && (window as any).getCoordinator()) {
 
       const promise = new Promise<Coordinator>((resolve, reject) => {
 
