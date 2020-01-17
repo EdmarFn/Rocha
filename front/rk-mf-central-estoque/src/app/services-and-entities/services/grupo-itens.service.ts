@@ -20,9 +20,9 @@ export class GrupoItensService extends SpringBootService<GrupoItens> {
     return new GrupoItens();
   }
 
-  constructor(@Inject('urlCentralEstoque') protected urlCentralEstoque: string,
+  constructor(@Inject('promiseUrlCentralEstoque') protected promiseUrlCentralEstoque: Promise<string>,
               protected httpClient: HttpClient, protected injector: Injector) {
-    super(urlCentralEstoque, httpClient, Metadata);
+    super(promiseUrlCentralEstoque, httpClient, Metadata);
 
   }
 }

@@ -1,5 +1,5 @@
 import { environment } from 'src/environments/environment';
-import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
+import { Dns } from 'src/commons/commons-rocha/mfIntegration/types/dns';
 import { UtilsString } from 'src/commons/classes/uteis/UtilsString';
 import { getPromiseIframeDns } from './get-utils';
 

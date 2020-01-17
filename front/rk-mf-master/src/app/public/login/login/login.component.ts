@@ -1,4 +1,4 @@
-import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
+import { Dns } from 'src/commons/commons-rocha/mfIntegration/types/dns';
 import { SessaoService } from './../../../services/core/sessao.service';
 import { Component, OnInit, Inject } from '@angular/core';
 import { Validators, FormGroup, FormBuilder } from '@angular/forms';

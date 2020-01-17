@@ -22,8 +22,8 @@ export class ClassesProdutoService extends SpringBootService<ClasseProduto> {
     return new ClasseProduto();
   }
 
-  constructor(@Inject('urlCentralEstoque') protected urlCentralEstoque: string, protected httpClient: HttpClient, protected injector: Injector) {
-    super(urlCentralEstoque, httpClient, Metadata);
+  constructor(@Inject('promiseUrlCentralEstoque') protected promiseUrlCentralEstoque: Promise<string>, protected httpClient: HttpClient, protected injector: Injector) {
+    super(promiseUrlCentralEstoque, httpClient, Metadata);
 
   }
 }

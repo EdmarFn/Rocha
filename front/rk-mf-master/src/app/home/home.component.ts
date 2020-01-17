@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { MenuItem } from 'primeng/components/common/menuitem';
-import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
+import { Dns } from 'src/commons/commons-rocha/mfIntegration/types/dns';
 
 @Component({
   selector: 'app-home',

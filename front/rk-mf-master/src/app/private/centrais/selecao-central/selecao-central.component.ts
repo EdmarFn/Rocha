@@ -1,4 +1,4 @@
-import { Dns } from './../../../../commons/commons-rocha/interceptor/mfIntegration/types/dns';
+import { Dns } from '../../../../commons/commons-rocha/mfIntegration/types/dns';
 import { Component, OnInit, Inject, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 
 @Component({

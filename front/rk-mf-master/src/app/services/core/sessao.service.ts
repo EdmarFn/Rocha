@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { CanActivate, CanActivateChild, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Coordinator } from 'src/app/core/mfIntegration/get-coordinator';
-import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
+import { Dns } from 'src/commons/commons-rocha/mfIntegration/types/dns';
 
 
 

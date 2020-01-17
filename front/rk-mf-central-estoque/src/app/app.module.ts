@@ -8,6 +8,9 @@ import { AppComponent } from './app.component';
 import { environment } from '../environments/environment';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import { getDnsWhenLoaded } from 'src/commons/commons-rocha/mfIntegration/getDns';
+import { getUrlRkMsCentralEstoqueWhenLoaded } from 'src/commons/commons-rocha/functions/getUrlRkMsCentralEstoque';
+
 
 @NgModule({
   declarations: [
@@ -20,9 +23,11 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
     HttpClientModule
   ],
   providers: [
-    { provide: 'urlCentralEstoque',
-    useValue: environment.microservices.prefixoUrl + '/' + environment.microservices.centralEstoque.url + '/'},
+
+    { provide: 'promiseUrlCentralEstoque',
+    useValue: getUrlRkMsCentralEstoqueWhenLoaded()},
     { provide: 'localStorage', useFactory: getLocalStorage },
+    { provide: 'getDnsWhenLoaded', useValue: getDnsWhenLoaded},
     { provide: 'window', useValue: window },
     {
       provide: HTTP_INTERCEPTORS,

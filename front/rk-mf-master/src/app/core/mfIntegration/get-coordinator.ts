@@ -3,7 +3,7 @@
 import { environment } from 'src/environments/environment';
 import {getDns, getDnsWhenLoaded } from './get-dns';
 // import { loadDns } from './get-dns';
-import { Dns } from 'src/commons/commons-rocha/interceptor/mfIntegration/types/dns';
+import { Dns } from 'src/commons/commons-rocha/mfIntegration/types/dns';
 import { getPromiseIframeDns } from './get-utils';
 export interface Coordinator {
   inicializar: (enderecos: string[]) => Promise<any>;
