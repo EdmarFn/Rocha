@@ -105,7 +105,7 @@ this.getDnsWhenLoaded().then((dns: Dns) => {
       label: 'Estoque',
       icon: 'fas fa-boxes',
       command: (event: Event) => {
-        this.urlIframePrincipal = dns.rkMsCentralUsuarios;
+        this.urlIframePrincipal = dns.rkMfCentralEstoque;
       }}
     //     {label: 'Download', icon: 'pi pi-fw pi-download'}
     ]

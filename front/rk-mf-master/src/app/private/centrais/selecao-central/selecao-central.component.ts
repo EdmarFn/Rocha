@@ -1,3 +1,4 @@
+import { Dns } from './../../../../commons/commons-rocha/interceptor/mfIntegration/types/dns';
 import { Component, OnInit, Inject, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 
 @Component({
@@ -9,8 +10,12 @@ export class SelecaoCentralComponent implements OnInit, AfterViewInit {
 
 
   @ViewChild('iframeCentralEstoque', {static: true}) iframeCentralEstoque: ElementRef;
+  private mfUrlCentralEstoque: string;
 
-  constructor(@Inject('mfUrlCentralEstoque') public mfUrlCentralEstoque: string) { }
+  constructor(@Inject('getDnsWhenLoaded') private getDnsWhenLoaded: (() => Promise<Dns>)) {
+    this.getDnsWhenLoaded().then((dns: Dns) => this.mfUrlCentralEstoque = dns.rkMfCentralEstoque);
+
+   }
 
 
 

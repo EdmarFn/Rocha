@@ -35,7 +35,7 @@ export function getCoordinator(): Promise<Coordinator> {
           const urlsMicroFrontMfIntegration = [];
           Object.keys(dns).forEach((nameProperty) => {
             if (nameProperty.indexOf('rkMf') === 0) {
-              urlsMicroFrontMfIntegration.push(dns[nameProperty] + 'mfIntegration/localStorage.html');
+              urlsMicroFrontMfIntegration.push(dns[nameProperty]);
             }
           });
           urlsMicroFrontMfIntegration.forEach(urlMicroFront => {
