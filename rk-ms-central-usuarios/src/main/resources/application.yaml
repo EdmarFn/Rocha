@@ -65,7 +65,8 @@ app:
       - myandroidapp://oauth2/redirect
       - myiosapp://oauth2/redirect
       - http://localhost:4200
-      - http://localhost:4200/centrais
+      - http://localhost:4200/rk-mf-master/centrais
+      - http://rocksoft.hopto.org:8080/rk-mf-master/centrais
       
 logging:
   level:
