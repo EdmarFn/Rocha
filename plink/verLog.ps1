@@ -1,7 +1,7 @@
 Function verLog
 {
 Param($nomeApp)
-./plink.exe -ssh rocksoft.hopto.org -l root -pw ed020893 "tail -f /var/log/rock/$nomeApp.log"
+./plink.exe -no-antispoof -ssh rocksoft.hopto.org -l root -pw ed020893 "tail -f /var/log/rock/$nomeApp.log"
 }
 
 echo "Qual gostaria de ver?"
