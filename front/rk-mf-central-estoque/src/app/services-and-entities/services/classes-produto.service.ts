@@ -9,7 +9,7 @@ import { BrainServiceType } from 'src/commons/interfaces/core/brain.service.type
 @Injectable({
   providedIn: 'root'
 })
-export class ClassesProdutoService extends SpringBootService<ClasseProduto>{
+export class ClassesProdutoService extends SpringBootService<ClasseProduto> {
   protected getBrainService(): BrainServiceType {
     return this.injector.get(BrainService);
   }
