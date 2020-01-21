@@ -1,4 +1,3 @@
-cd C:\Desenvolvimento\Projetos\Java\rocha
-git fetch; git pull;
+git fetch; git pull origin master;
 ./updateSubmodules.ps1
 pause
