@@ -28,6 +28,9 @@ zuul:
     rk-ms-central-usuarios:
       path: /**
       sensitiveHeaders: Authorization-X
+    rk-ms-central-estoque:
+      path: /**
+      sensitiveHeaders: Authorization-X
   sensitiveHeaders: 
   debug:
     request: true
