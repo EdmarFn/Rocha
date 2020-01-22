@@ -36,15 +36,17 @@ public class CorsFilter implements Filter {
 		
 //		response.setHeader("Access-Control-Max-Age", "3600");
 		
-		System.out.println("Filter funcionando..");
+		System.out.println("Passou filter..");
 		
 		
 		HttpServletResponse responseNew = new HttpServletResponseWrapper((HttpServletResponse) response) {
 	        public void setHeader(String name, String value) {
 	            if (!name.equalsIgnoreCase(ACCESS_CONTROL_ALLOW_ORIGIN)) {
+	            	System.out.println("Set Header: " + name + "; Value: " + value);
 	                super.setHeader(name, value);
 	            } else {
 	            	try {
+	            		System.out.println(ACCESS_CONTROL_ALLOW_ORIGIN + " tentou ser definida ");
 						dispararExcecao();
 					} catch (Exception e) {
 						// TODO Auto-generated catch block
