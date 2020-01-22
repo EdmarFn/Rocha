@@ -24,7 +24,7 @@ public class CorsFilter implements Filter {
 		HttpServletRequest request = (HttpServletRequest) req;
 		String header = request.getHeader("x-forwarded-port");
 		System.out.println("Forwarded Port: " + header);
-		if(!header.equals("8180")) {
+		if(header == null || !header.equals("8180")) {
 			response.setHeader("Access-Control-Allow-Origin", "*");
 		}
 		response.setHeader("Access-Control-Allow-Methods", "POST, PUT, GET, OPTIONS, DELETE");
