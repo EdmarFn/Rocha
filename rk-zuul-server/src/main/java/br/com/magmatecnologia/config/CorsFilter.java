@@ -26,7 +26,7 @@ public class CorsFilter implements Filter {
 		HttpServletResponse response = (HttpServletResponse) res;
 //		response.get
 		HttpServletRequest request = (HttpServletRequest) req;
-//		response.setHeader(ACCESS_CONTROL_ALLOW_ORIGIN, "*");
+		response.setHeader(ACCESS_CONTROL_ALLOW_ORIGIN, "*");
 //		response.setHeader("Access-Control-Allow-Methods", "POST, PUT, GET, OPTIONS, DELETE, PATCH");
 //		response.setHeader("Access-Control-Allow-Headers",
 //				"*");
