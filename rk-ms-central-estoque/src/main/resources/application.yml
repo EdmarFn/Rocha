@@ -35,7 +35,6 @@ eureka:
 
 server:
   port: @rkMsCentralEstoque.port@
-  use-forward-headers: true
   tomcat:
     max-threads: 1
   
