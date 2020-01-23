@@ -31,10 +31,11 @@ eureka:
   instance:
     preferIpAddress: true
     nonSecurePortEnabled: true
-    nonSecurePort: @eureka.port@
+    nonSecurePort: @rkMsCentralEstoque.port@
 
 server:
   port: @rkMsCentralEstoque.port@
+  use-forward-headers: true
   tomcat:
     max-threads: 1
   

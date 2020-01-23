@@ -34,7 +34,7 @@ eureka:
   instance:
     preferIpAddress: true
     nonSecurePortEnabled: true
-    nonSecurePort: @eureka.port@
+    nonSecurePort: @rkMsCentralMercadoLivre.port@
   
 logging:
   level:

@@ -31,7 +31,7 @@ eureka:
   instance:
     preferIpAddress: true
     nonSecurePortEnabled: true
-    nonSecurePort: @eureka.port@
+    nonSecurePort: @rkMsFluxo.port@
 
 server:
   port: @rkMsFluxo.port@

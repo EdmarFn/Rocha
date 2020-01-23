@@ -32,7 +32,7 @@ eureka:
   instance:
     preferIpAddress: true
     nonSecurePortEnabled: true
-    nonSecurePort: @eureka.port@
+    nonSecurePort: @rkMsCentralVendas.port@
 
 server:
   port: @rkMsCentralVendas.port@
