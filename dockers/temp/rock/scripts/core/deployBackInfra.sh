@@ -1,6 +1,6 @@
 NOME_APLICACAO=$1
 PATH_ROCK=${PATH_ROCK:-/rocha}
-PORT_DEBUG=$2
+FLAG_DEBUG=$2
 
 #criar arquivo se ele não existir
 touch /var/log/rock/$NOME_APLICACAO.log
@@ -12,7 +12,7 @@ cd $PATH_ROCK
 pgrep -f '$NOME_APLICACAO' | xargs kill -9 | true > /var/log/rock/$NOME_APLICACAO.log
 mvn package -DskipTests -f ./$NOME_APLICACAO > /var/log/rock/$NOME_APLICACAO.log
 
-if [ -z "$PORT_DEBUG" ]
+if [ -z "$FLAG_DEBUG" ]
 then
 	echo "Starting deploy with debug in port: $PORT_DEBUG"
 	mvn spring-boot:run
