@@ -22,8 +22,7 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
-					<jvmArguments>-Xdebug
-						-Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=${rkMsCentralVendas.debugPort}</jvmArguments>
+					<jvmArguments>${debug-declaration}${rkMsCentralVendas.debugPort}</jvmArguments>
 				</configuration>
 			</plugin>
 		</plugins>

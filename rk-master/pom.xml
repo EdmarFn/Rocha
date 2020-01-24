@@ -36,6 +36,7 @@
 		<rkMsCentralUsuarios.debugPort>9766</rkMsCentralUsuarios.debugPort>
 		<rkMsCentralEstoque.debugPort>9764</rkMsCentralEstoque.debugPort>
 		<rkMsCentralMercadoLivre.debugPort>9765</rkMsCentralMercadoLivre.debugPort>
+		<debug-declaration>-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=${eureka.host}:</debug-declaration>
 	</properties>
 <dependencyManagement>
 		<dependencies>

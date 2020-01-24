@@ -34,8 +34,7 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
-					<jvmArguments>-Xdebug
-						-Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=${rkMsCentralMercadoLivre.debugPort}</jvmArguments>
+					<jvmArguments>${debug-declaration}${rkMsCentralMercadoLivre.debugPort}</jvmArguments>
 				</configuration>
 			</plugin>
 		</plugins>
