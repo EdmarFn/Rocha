@@ -9,6 +9,6 @@ import br.com.magmatecnologia.vos.UserVO;
 
 @FeignClient(Constantes.ID_EUREKA_CENTRAL_USUARIOS)
 public interface UserClient {
-	 	@GetMapping("/user/me")
-	    public UserVO getCurrentUser(@RequestHeader("Authorization") String authorization);
+ 	@GetMapping("/user/me")
+    public UserVO getCurrentUser(@RequestHeader("Authorization") String authorization);
 }

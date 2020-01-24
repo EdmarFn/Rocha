@@ -31,6 +31,11 @@
 		<banco.host>rock-postgres</banco.host>
 		<banco.user>postgres</banco.user>
 		<banco.password>123456</banco.password>
+		<rkMsCentralVendas.debugPort>9762</rkMsCentralVendas.debugPort>
+		<rkMsFluxo.debugPort>9763</rkMsFluxo.debugPort>
+		<rkMsCentralUsuarios.debugPort>9766</rkMsCentralUsuarios.debugPort>
+		<rkMsCentralEstoque.debugPort>9764</rkMsCentralEstoque.debugPort>
+		<rkMsCentralMercadoLivre.debugPort>9765</rkMsCentralMercadoLivre.debugPort>
 	</properties>
 <dependencyManagement>
 		<dependencies>

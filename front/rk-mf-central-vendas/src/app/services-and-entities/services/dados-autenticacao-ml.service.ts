@@ -13,8 +13,8 @@ export class DadosAutenticacaoMlService extends SpringBootService<DadosAutentica
 
   constructor(private brainService: BrainService,
     protected httpClient: HttpClient,
-    @Inject('urlCentralMercadoLivre') private urlCentralMercadoLivre: string) {
-    super(urlCentralMercadoLivre, httpClient, Metadata);
+    @Inject('promiseUrlRkMsCentralMercadoLivre') private promiseUrlRkMsCentralMercadoLivre: Promise<string>) {
+    super(promiseUrlRkMsCentralMercadoLivre, httpClient, Metadata);
   }
 
   protected getBrainService(): BrainServiceType {

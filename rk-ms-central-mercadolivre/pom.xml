@@ -20,15 +20,26 @@
 			<artifactId>swagger-java-client</artifactId>
 			<version>1.0.0</version>
 		</dependency>
-		
-		 <dependency>
-        <groupId>org.glassfish.jersey.inject</groupId>
-        <artifactId>jersey-hk2</artifactId>
-        <version>2.26</version>
-    </dependency>
+
+		<dependency>
+			<groupId>org.glassfish.jersey.inject</groupId>
+			<artifactId>jersey-hk2</artifactId>
+			<version>2.26</version>
+		</dependency>
 
 	</dependencies>
-
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<jvmArguments>-Xdebug
+						-Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=${rkMsCentralMercadoLivre.debugPort}</jvmArguments>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 
 
 </project>

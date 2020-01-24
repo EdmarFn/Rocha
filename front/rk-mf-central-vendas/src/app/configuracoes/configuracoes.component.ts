@@ -12,7 +12,7 @@ export class ConfiguracoesComponent implements OnInit {
   constructor(private autenticacaoMlService: AutenticacaoMlService, private dadosAutenticacaoMlService: DadosAutenticacaoMlService) { }
 
   ngOnInit() {
-      this.dadosAutenticacaoMlService.obter()
+      // this.dadosAutenticacaoMlService.obter()
   }
 
   logar() {

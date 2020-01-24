@@ -7,6 +7,7 @@ import { AppComponent } from './app.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { CustomHttpInterceptor } from 'src/commons/commons-rocha/interceptor/custom-http-inteceptor';
+import { getUrlRkMsCentralMercadoLivreWhenLoaded } from 'src/commons/commons-rocha/functions/getUrlRkMsCentraMercadoLivre';
 @NgModule({
   declarations: [
     AppComponent
@@ -17,8 +18,8 @@ import { CustomHttpInterceptor } from 'src/commons/commons-rocha/interceptor/cus
     HttpClientModule,
     AppRoutingModule,
   ],
-  providers: [{provide: 'urlCentralMercadoLivre',
-  useValue: environment.microservices.prefixoUrl + '/' + environment.microservices.centralMercadoLivre.url + '/'},
+  providers: [{provide: 'promiseUrlRkMsCentralMercadoLivre',
+  useValue: getUrlRkMsCentralMercadoLivreWhenLoaded()},
   {
     provide: HTTP_INTERCEPTORS,
     useClass: CustomHttpInterceptor,
