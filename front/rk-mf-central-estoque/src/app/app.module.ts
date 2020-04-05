@@ -10,6 +10,7 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { getDnsWhenLoaded } from 'src/commons/commons-rocha/mfIntegration/getDns';
 import { getUrlRkMsCentralEstoqueWhenLoaded } from 'src/commons/commons-rocha/functions/getUrlRkMsCentralEstoque';
+import { getUrlRkMsCentralMercadoLivreWhenLoaded } from 'src/commons/commons-rocha/functions/getUrlRkMsCentraMercadoLivre';
 
 
 @NgModule({
@@ -28,6 +29,7 @@ import { getUrlRkMsCentralEstoqueWhenLoaded } from 'src/commons/commons-rocha/fu
     useValue: getUrlRkMsCentralEstoqueWhenLoaded()},
     { provide: 'localStorage', useFactory: getLocalStorage },
     { provide: 'getDnsWhenLoaded', useValue: getDnsWhenLoaded},
+    { provide: 'getUrlRkMsCentralMercadoLivreWhenLoaded', useValue: getUrlRkMsCentralMercadoLivreWhenLoaded},
     { provide: 'window', useValue: window },
     {
       provide: HTTP_INTERCEPTORS,

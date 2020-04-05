@@ -8,7 +8,7 @@ Compress-Archive -Path .\files_jenkins -CompressionLevel Optimal -DestinationPat
 Remove-Item -Recurse -Force .\backups_jenkins\.git
 cd .\backups_jenkins
 git init
-git add-url origin https://EdmarJr:ed020893@bitbucket.org/magmatecnologia/backup_files_jenkins.git
+git remote add origin https://EdmarJr:ed020893@bitbucket.org/magmatecnologia/backup_files_jenkins.git
 git add *
 git commit -m "primeiro commit"
 git push --set-upstream origin master
