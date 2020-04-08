@@ -38,6 +38,10 @@ public class RequestFilterToDefineIdEstabelecimento implements Filter {
 			HttpServletRequest requestHttp = (HttpServletRequest) request;
 			String authorizationHeader = requestHttp.getHeader("Authorization");
 			String idEstabelecimentoAtivo = requestHttp.getHeader("idEstabelecimentoAtivo");
+			if(idEstabelecimentoAtivo == null) {
+				idEstabelecimentoAtivo = "1";
+				log.warn("idEstabelecimentoAtivo sendo definido estaticamente");
+			}
 			dadosRequisicao.setIdEstabelecimentoAtivo(idEstabelecimentoAtivo != null ? Long.parseLong(idEstabelecimentoAtivo) : null);
 			if(authorizationHeader != null && getFullURL(requestHttp).indexOf("/user/me") == -1) {
 				dadosRequisicao.setAuthorizationHeader(authorizationHeader);
