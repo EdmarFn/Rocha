@@ -1,3 +1,4 @@
+import { ButtonModule } from 'primeng/button';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -10,6 +11,7 @@ import { ConfMlComponent } from './conf-ml/conf-ml.component';
   declarations: [ConfiguracoesComponent, ConfMlComponent],
   imports: [
     CommonModule,
+    ButtonModule,
     ConfiguracoesRoutingModule
   ]
 })

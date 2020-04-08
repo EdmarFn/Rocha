@@ -3,17 +3,15 @@ package br.com.magmatecnologia.feign.vos;
 import java.util.ArrayList;
 
 import javax.persistence.Column;
-import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.Table;
 
 import lombok.Data;
 
 @Data
-@Entity
-@Table
+//@Entity
+//@Table
 public class ItemMLVO {
 	
 	@Column(name = "idMl")

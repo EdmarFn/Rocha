@@ -3,7 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 
 import { ConfiguracoesComponent } from './configuracoes.component';
 
-const routes: Routes = [{ path: '', component: ConfiguracoesComponent }];
+const routes: Routes = [{ path: '', component: ConfiguracoesComponent }, { path: 'ml', component: ConfiguracoesComponent }];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

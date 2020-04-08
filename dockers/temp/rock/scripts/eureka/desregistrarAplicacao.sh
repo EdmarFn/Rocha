@@ -1,7 +1,7 @@
 #!/bin/bash
 NOME_APLICACAO=$1
 INSTANCE_ID=$2
-IP_HOST_NAME=$(host ${HOST_NAME} | grep "${HOST_NAME} has" | awk '{print $4}')
+#IP_HOST_NAME=$(host ${HOST_NAME} | grep "${HOST_NAME} has" | awk '{print $4}')
 
 
 curl -X DELETE \

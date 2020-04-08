@@ -1,18 +1,22 @@
 package br.com.magmatecnologia.services;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import org.dozer.DozerBeanMapper;
 import org.dozer.Mapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.com.magmatecnologia.entities.DadosAutenticacaoML;
+import br.com.magmatecnologia.entities.ml.AccessToken;
 import br.com.magmatecnologia.feign.vos.ItemMLVO;
 import br.com.magmatecnologia.properties.DadosAutenticacaoSistema;
+import br.com.magmatecnologia.repositories.AccessTokenRepository;
 import io.swagger.client.ApiClient;
 import io.swagger.client.ApiException;
 import io.swagger.client.Configuration.AuthUrls;
 import io.swagger.client.api.DefaultApi;
-import io.swagger.client.model.AccessToken;
 import io.swagger.client.model.ItemJson;
 import io.swagger.client.model.ItemResponse;
 import io.swagger.client.model.RefreshToken;
@@ -25,13 +29,47 @@ public class AutenticacaoMLService {
 
 	@Autowired
 	private DadosAutenticacaoSistema dadosAutenticacaoSistema;
+	
+	@Autowired
+	private AccessTokenRepository accessTokenRepository;
 
 	public AccessToken obterAccessToken(Long idEstabelecimento) throws ApiException {
 		DadosAutenticacaoML dadosAutenticacao = dadosAutenticacaoMLService.obterPadrao(idEstabelecimento);
 		DefaultApi api = new DefaultApi(new ApiClient(), dadosAutenticacaoSistema.getClientId(),
 				dadosAutenticacaoSistema.getSecretKey());
-		AccessToken response = api.authorize(dadosAutenticacao.getToken(), dadosAutenticacaoSistema.getRedirectUri());
-		return response;
+		AccessToken accessToken = obterUltimoAccessToken(idEstabelecimento);
+		if(accessToken == null || !accessToken.isVigente()) {
+			accessToken = gerarNovoAccessToken(dadosAutenticacao, api);
+		}
+		
+		return accessToken;
+	}
+
+	private AccessToken gerarNovoAccessToken(DadosAutenticacaoML dadosAutenticacao, DefaultApi api)
+			throws ApiException {
+		LocalDateTime instanteGeracao = LocalDateTime.now();
+		io.swagger.client.model.AccessToken response = api.authorize(dadosAutenticacao.getToken(), dadosAutenticacaoSistema.getRedirectUri());
+		
+		AccessToken accessTokenNew = AccessToken.cast(response);
+		accessTokenNew.setInstanteGeracao(instanteGeracao);
+		return accessTokenRepository.save(accessTokenNew);
+	}
+	
+	public AccessToken obterUltimoAccessToken(Long idEstabelecimento) {
+		List<AccessToken> accessTokens = accessTokenRepository.findFirstByIdEstabelecimento(idEstabelecimento);
+		AccessToken retorno = null;
+		for (AccessToken accessToken : accessTokens) {
+			if(retorno == null) {
+				retorno = accessToken;
+				continue;
+			}
+			
+			if(retorno.getInstanteGeracao().isBefore(accessToken.getInstanteGeracao())) {
+				retorno = accessToken;
+				continue;
+			}
+		}
+		return retorno;
 	}
 
 	public String obterUrlDeAutenticacao() throws ApiException {

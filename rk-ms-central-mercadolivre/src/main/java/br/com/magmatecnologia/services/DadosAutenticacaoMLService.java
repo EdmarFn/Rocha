@@ -17,6 +17,7 @@ public class DadosAutenticacaoMLService {
 	private DadosAutenticacaoMLRepository dadosAutenticacaoMLRepository;
 
 	public DadosAutenticacaoML obterPadrao(Long idEstabelecimento) {
+//		return null;
 		List<DadosAutenticacaoML> dados = dadosAutenticacaoMLRepository
 				.findByIdEstabelecimentoAndFlagPadrao(idEstabelecimento, Boolean.TRUE);
 		if (dados.size() == 1) {

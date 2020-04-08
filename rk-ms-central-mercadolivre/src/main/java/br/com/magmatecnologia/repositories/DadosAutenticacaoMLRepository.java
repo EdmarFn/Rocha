@@ -9,7 +9,8 @@ import br.com.magmatecnologia.entities.DadosAutenticacaoML;
 import br.com.magmatecnologia.repositories.superinterfaces.EntidadeLogicamenteDeletavelRepository;
 @RestResource(path = "dadosAutenticacao", rel = "objetos")
 public interface DadosAutenticacaoMLRepository
-		extends EntidadeLogicamenteDeletavelRepository<DadosAutenticacaoML, Long> {
+		extends EntidadeLogicamenteDeletavelRepository<DadosAutenticacaoML, Long>
+{
 
 	@Query("FROM DadosAutenticacaoML WHERE " + DadosAutenticacaoML.Fields.idEstabelecimento + " = ?1 AND "
 			+ DadosAutenticacaoML.Fields.flagPadrao + " = ?2")

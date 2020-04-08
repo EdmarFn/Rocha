@@ -1,5 +1,8 @@
 package br.com.magmatecnologia.entities.ml;
 
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -29,8 +32,9 @@ public class AccessToken extends EntidadeVinculavelAEstabelecimentoELogicamenteD
 	 private Long expires_in;
 	 private Long user_id;
 	 private String scope;
+	 private LocalDateTime instanteGeracao = LocalDateTime.now();
 	 
-	 public static AccessToken cast(Object accessToken) {
+	 public static AccessToken cast(io.swagger.client.model.AccessToken accessToken) {
 			Mapper mapper = new DozerBeanMapper();
 			AccessToken accessTokenReturn =  
 	            mapper.map(accessToken, AccessToken.class);
@@ -43,5 +47,10 @@ public class AccessToken extends EntidadeVinculavelAEstabelecimentoELogicamenteD
 		 this.expires_in = novoAccessToken.expires_in;
 		 this.user_id= novoAccessToken.user_id;
 		 this.scope= novoAccessToken.scope;
+	 }
+	 
+	 public Boolean isVigente() {
+		 int tempoDeSobraParaExecucaoDoProcessamento = 3;
+		 return instanteGeracao.plus(expires_in, ChronoUnit.MILLIS).isAfter(LocalDateTime.now().plus(tempoDeSobraParaExecucaoDoProcessamento, ChronoUnit.MINUTES));
 	 }
 }
