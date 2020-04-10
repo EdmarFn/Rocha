@@ -1,0 +1,5 @@
+src/app/configuracoes/conf-ml
+
+src\app\services-and-entities\entities\anuncio-produto.ts
+src\app\services-and-entities\services\anuncio-produto.service.ts
+	*ver brainservice

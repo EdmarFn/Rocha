@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 import br.com.magmatecnologia.entities.DadosAutenticacaoML;
 import br.com.magmatecnologia.entities.ml.AccessToken;
-import br.com.magmatecnologia.feign.vos.ItemMLVO;
+import br.com.magmatecnologia.feign.vos.AnuncioProduto;
 import br.com.magmatecnologia.properties.DadosAutenticacaoSistema;
 import br.com.magmatecnologia.repositories.AccessTokenRepository;
 import io.swagger.client.ApiClient;
@@ -89,7 +89,7 @@ public class AutenticacaoMLService {
 		return api.refreshAccessToken(token);
 	}
 	
-	public ItemResponse postarAnuncio(String accessToken, ItemMLVO itemMLVO) throws ApiException {
+	public ItemResponse postarAnuncio(String accessToken, AnuncioProduto itemMLVO) throws ApiException {
 		DefaultApi api = newInstanceDefaultApi();
 //		ItemJson itemJson = new ItemJson();
 		Mapper mapper = new DozerBeanMapper();

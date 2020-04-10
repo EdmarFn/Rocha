@@ -165,7 +165,13 @@ export class MagicFormComponent implements OnInit {
         return;
       }
     });
-
+    if (!metadataClassEncontrada) {
+      throw new Error('Não há uma metadataClass para o tipo: '
+      + nameType + '. --- '
+      + 'Class: ' + this.metadataClass.name + '; '
+      + 'Field: ' + field.name + '; '
+      + 'Type of Field: ' + field.type + '.');
+    }
     return metadataClassEncontrada;
   }
 

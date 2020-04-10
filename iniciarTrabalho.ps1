@@ -4,7 +4,7 @@ cd ..
 # .\utilsScripts\desregistrarAppEureka.ps1 RK-ZUUL-SERVER
 Start-Process -NoNewWindow java '-jar ./rk-zuul-server/target/rk-zuul-server-0.0.1-SNAPSHOT.jar'
 cd ./front/rk-mf-central-estoque
-Start-Process -NoNewWindow ng 'serve --port 4201 --base-href /RK-MF-CENTRAL-ESTOQUE/'
+Start-Process ng 'serve --port 4201 --base-href /RK-MF-CENTRAL-ESTOQUE/ & pause'
 
 #subir rk-mf-master local
 # cd ./../rk-mf-master

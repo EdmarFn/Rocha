@@ -1,0 +1,12 @@
+imports:
+
+import {ButtonModule} from 'primeng/button';
+
+
+Rotas:
+
+	private router: Router
+	
+	this.router.navigate(['/your-path']).then() (then is optional)
+	or
+	this.router.navigate(['/user', 5]).then()

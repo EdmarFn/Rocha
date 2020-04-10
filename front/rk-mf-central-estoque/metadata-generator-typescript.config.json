@@ -1,1 +1,1 @@
-{"pathsToInspect":["\\src\\app\\services-and-entities\\entities"],"markAboveClassToInspect":"@GenerateMetadata()","timeToInspect":10,"pathOfMetadataClass":"\\src\\app\\metadata.ts"}
+{"pathsToInspect":["\\src\\app\\services-and-entities\\entities","\\src\\commons\\metadata-generator\\annotations"],"markAboveClassToInspect":"@GenerateMetadata()","timeToInspect":10,"pathOfMetadataClass":"\\src\\app\\metadata.ts"}

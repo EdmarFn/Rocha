@@ -1,3 +1,5 @@
+import { AnuncioProdutoService } from './services/anuncio-produto.service';
+import { AnuncioProduto } from './entities/anuncio-produto';
 import { GrupoItensService } from './services/grupo-itens.service';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { MetadataClass } from '../../commons/metadata-generator/metadata-class';
@@ -16,7 +18,9 @@ class MapeamentosUtils {
     mapeamentos.push(
       {metadataClass: Metadata.Classes.ClasseProduto, service: ClassesProdutoService},
       {metadataClass: Metadata.Classes.Entrada, service: EntradaService},
-      {metadataClass: Metadata.Classes.GrupoItens, service: GrupoItensService});
+      {metadataClass: Metadata.Classes.GrupoItens, service: GrupoItensService},
+      // ml
+      {metadataClass: Metadata.Classes.AnuncioProduto, service: AnuncioProdutoService});
     return mapeamentos;
   }
 }

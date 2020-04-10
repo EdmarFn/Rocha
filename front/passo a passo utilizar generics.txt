@@ -1,0 +1,39 @@
+1) Criar entity
+2) Gerar metadados
+	2.1) Gerar a extensão (tem um bat na pasta)
+	2.2) Instalar no vscode
+	2.3) Abrir ela e ver no readme como faz pra executá-la
+3) Criar service
+	3.1)Modelo: 
+		import { AnuncioProduto } from 'src/app/services-and-entities/entities/anuncio-produto';
+		import { Injectable } from '@angular/core';
+		import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
+		import { BrainServiceType } from 'src/commons/interfaces/core/brain.service.type';
+		import { BrainService } from '../brain.service';
+
+		@Injectable({
+		  providedIn: 'root'
+		})
+		export class AnuncioProdutoService extends SpringBootService<AnuncioProduto> {
+
+		  constructor(@Inject('getUrlRkMsCentralMercadoLivreWhenLoaded') private getUrlRkMsCentralMercadoLivreWhenLoaded: () => Promise<string>,
+					  protected httpClient: HttpClient,
+					  protected injector: Injector) { }
+
+		  protected getBrainService(): BrainServiceType {
+			return this.injector.get(BrainService);
+		  }
+
+		  public obterNomeRecurso(): string {
+			return 'anuncio-produto';
+
+			// throw new Error("Method not implemented.");
+		  }
+		  public criarNovoT(): AnuncioProduto {
+			return new AnuncioProduto();
+		  }
+		}
+
+
+4) Adicionar no brainservice
+5) 

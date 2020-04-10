@@ -3,6 +3,11 @@ public class DescriptionItemMLVO {
  private String plain_text;
 
 
+ 
+ public DescriptionItemMLVO(String descricao) {
+	 this.plain_text = descricao;
+ }
+ 
  // Getter Methods 
 
  public String getPlain_text() {
