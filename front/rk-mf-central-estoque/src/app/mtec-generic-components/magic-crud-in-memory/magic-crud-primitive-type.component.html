@@ -1,0 +1,10 @@
+<div class="p-grid p-dir-col" >
+  <div class="p-col">
+      <button pButton icon="far fa-plus-square" (click)="abrirFormulario(null)" class="ui-button-success" iconPos="left" label="Novo"></button>
+  </div>
+  <div class="p-col">
+<mt-simple-table-generic [colunas]="configuracoesColunas" (whenObjetoSelecionado)="onObjetoSelecionado($event)" [objetos]='valorFormControl'></mt-simple-table-generic>
+</div>
+</div>
+<p-confirmDialog acceptLabel="Sim" rejectLabel="Não"  header="Confirmação remoção" icon="pi pi-exclamation-triangle"></p-confirmDialog>
+

@@ -1,0 +1,13 @@
+﻿{
+  "name": "@magmatec/mtec-simple-table-generic",
+  "version": "0.1.26",
+  "private": false,
+  "description": "is a simple component that simplify the work of create a table with pagination in primeng. Is part of arqfront1.0 of the enterpreneur magmatecnologia ",
+  "peerDependencies": {
+    "@angular/common": "^6.0.0-rc.0 || ^6.0.0",
+    "@angular/core": "^6.0.0-rc.0 || ^6.0.0",
+    "primeicons": "^1.0.0-beta.10",
+    "primeng": "^6.1.4",
+    "ng2-currency-mask": "^5.3.1"
+  }
+}

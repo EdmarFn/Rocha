@@ -1,0 +1,50 @@
+<p-panel header="Consulta bens alienados">
+  <app-generic-message-loading></app-generic-message-loading>
+  <app-auto-message-generic-to-service [serviceComSubjectsParaCrud]="accalService"></app-auto-message-generic-to-service>
+  <p-dialog height="100" [contentStyle]="{'max-height':'400px'}" responsive="true" width="1200" resizable="true" header="Detalhes bem alienado"
+      [(visible)]="modalExibicaoDadosVisivel">
+
+      <app-formulario-dados-bens-alinados [carregamentoObjetoSubject]="linhaSelecionadaSubject" ></app-formulario-dados-bens-alinados>
+      <!-- <app-formulario-cadastro-tabela-financeira (afterSave)="modalCadastroVisivel = false" (whenClicarEmFechar)="modalCadastroVisivel = false"
+      [carregamentoObjetoSubject]="linhaSelecionadaSubject"></app-formulario-cadastro-tabela-financeira> -->
+      <p-footer>
+      </p-footer>
+    </p-dialog>
+  <div class="ui-g-12 ui-md-12 ui-lg-12">
+    <div class="ui-g-12 ui-md-4 ui-lg-2">
+      <label for="Situação">Situação:</label><br />
+      <p-dropdown filter="true" required class="dropdownLargura" placeholder="Selecione" name="Situação" [options]="situacoesAlienacaoDisponiveis"
+        [(ngModel)]="filtro.situacaoAlienacaoEnum" (onChange)="onSelectSituacaoAlienacao($event.value)"></p-dropdown>
+    </div>
+
+
+    <div class="ui-g-12 ui-md-4 ui-lg-2">
+      <label for="Grupo">Grupo:</label><br />
+      <p-dropdown filter="true" disabled="{{!filtro.situacaoAlienacaoEnum}}" class="dropdownLargura" (onChange)="onSelectCodigoGrupo($event.value)" placeholder="Selecione" name="Grupo" [options]="codigosDosGruposDisponiveis"
+        [(ngModel)]="filtro.codigoGrupo"></p-dropdown>
+    </div>
+
+    <div class="ui-g-12 ui-md-4 ui-lg-2">
+      <label for="Cota">Cota:</label><br />
+      <p-dropdown filter="true" disabled="{{!filtro.codigoGrupo}}"  class="dropdownLargura" (onChange)="onSelectCodigoCota($event.value)" placeholder="Selecione" name="Cota" [options]="codigosDasCotasDisponiveis"
+        [(ngModel)]="filtro.codigoCota"></p-dropdown>
+    </div>
+
+    <div class="ui-g-12 ui-md-4 ui-lg-2">
+      <label for="Chassi">Chassi:</label><br />
+      <p-dropdown filter="true" disabled="{{!filtro.codigoCota}}" (onChange)="onSelectChassi($event.value)" class="dropdownLargura" placeholder="Selecione" name="Chassi" [options]="chassisDisponiveis"
+        [(ngModel)]="filtro.chassi"></p-dropdown>
+    </div>
+    <button pButton type="button" (click)="pesquisar()"
+            class="ui-button-success" label="Pesquisar"></button>
+  </div>
+  <div class="ui-g-12 ui-md-12 ui-lg-12">
+    <app-simple-table-generic #tabelaDeBensAlienados [disableAutomaticSearch]="true" [colunas]="configuracoesColunaTabela" (whenObjetoSelecionado)="abrirModal($event)"
+      [serviceComPaginacao]="accalService"></app-simple-table-generic>
+  </div>
+  <p style="visibility: hidden">
+      dados-pessoais-pessoa-juridica works!
+    </p>
+</p-panel>
+
+

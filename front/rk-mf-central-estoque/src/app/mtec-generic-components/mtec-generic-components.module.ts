@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MagicCrudComponent } from './magic-crud/magic-crud.component';
 import { MagicFormComponent } from './magic-form/magic-form.component';
-import {SimpleTableGenericModule} from '@mtec/mtec-simple-table-generic';
+import {SimpleTableGenericModule} from '@magmatec/mtec-simple-table-generic';
 import {AutoMessageGenericModule} from 'mtec-auto-message-generic';
 import {ConfirmDialogModule} from 'primeng/confirmdialog';
 import {DynamicDialogModule} from 'primeng/dynamicdialog';
@@ -11,9 +11,11 @@ import {InputTextModule} from 'primeng/inputtext';
 import {ButtonModule} from 'primeng/button';
 import { DropdownModule } from 'primeng/primeng';
 import {InputTextareaModule} from 'primeng/inputtextarea';
+import { MagicCrudInMemoryComponent } from './magic-crud-in-memory/magic-crud-in-memory.component';
+import { MagicFormPrimitiveTypeComponent } from './magic-form-primitive-type/magic-form-primitive-type.component';
 
 @NgModule({
-  declarations: [MagicCrudComponent, MagicFormComponent],
+  declarations: [MagicCrudComponent, MagicFormComponent, MagicCrudInMemoryComponent, MagicFormPrimitiveTypeComponent],
   imports: [
     CommonModule,
     SimpleTableGenericModule,

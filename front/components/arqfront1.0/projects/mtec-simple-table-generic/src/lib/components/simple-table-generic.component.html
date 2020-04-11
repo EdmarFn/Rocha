@@ -1,0 +1,36 @@
+<p-table #dt [columns]="getColunas()" sortField="{{nomeCampoOrderDefault}}" sortOrder="-1" [rowsPerPageOptions]="[20, 50, 100]" selectionMode="single" [(selection)]="linhaSelecionada" sortMode="{{sortMode}}" [value]="getObjetos()" [lazy]="isLazy" (onLazyLoad)="onLoadOutraPaginaDeObjetosInSomeMillisIfNotHasOtherCall($event)" [paginator]="true" [rows]="20" [totalRecords]="getTotalDeObjetos()">
+  <ng-template pTemplate="header" let-columns>
+      <tr>
+
+          <th *ngFor="let coluna of colunas" [pSortableColumn]="coluna.ordenavel ? coluna.nameField : null">
+              {{coluna.nameHeader}}
+              <p-sortIcon [field]="coluna.nameField"  [hidden]="!coluna.ordenavel" ></p-sortIcon>
+          </th>
+          <!-- <th *ngFor="let coluna of colunas" [hidden]="coluna.ordenavel">
+                {{coluna.nameHeader}}
+            </th> -->
+      </tr>
+      <tr *ngIf="seAlgumaColunaTemPesquisa(colunas)">
+          <th *ngFor="let coluna of colunas" [ngSwitch]="coluna.typeSearch" >
+              <input *ngSwitchCase="'string'" style="width: 100%;" pInputText type="text" (input)="dt.filter($event.target.value, coluna.nameField, null)">
+              <input *ngSwitchCase="'number'" style="width: 100%;" pInputText type="text" pKeyFilter="int" [pattern]="'[0-9]*'" (input)="dt.filter($event.target.value, coluna.nameField, null)">
+              <input *ngSwitchCase="'decimal'" style="width: 100%;" pInputText type="text" pKeyFilter="int"(input)="dt.filter($event.target.value, coluna.nameField, null)">
+          </th>
+      </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-rowData let-columns="colunas">
+      <tr [ngStyle]="{'background': functionToGetColorOfLine ? functionToGetColorOfLine(rowData) : ''}" [pSelectableRow]="rowData">
+          <td *ngFor="let coluna of colunas">
+               {{coluna.nameFieldInView && isPromise(getConteudoColuna(coluna.nameFieldInView, rowData, coluna.nameField)) ? (getConteudoColuna(coluna.nameFieldInView, rowData, coluna.nameField)|async) : getConteudoColuna(coluna.nameFieldInView, rowData, coluna.nameField)}}
+               <button *ngFor="let botao of coluna.botoes" pTooltip="{{botao.tooltipText}}" [tooltipDisabled]="!botao.tooltipText" [disabled]="botao.condicaoRestricaoDeVisibilidade && !botao.condicaoRestricaoDeVisibilidade(rowData)" pButton type="button" (click)="botao.callbackWhenClicarNoBotao(rowData)" class="{{botao.classBotao}}" icon="{{botao.nomeIcone}}"></button>
+
+               <!-- <button *ngIf="coluna.isColunaComIconeDeEdicao" [disabled]="coluna.condicaoRestricaoDeVisibilidade && !coluna.condicaoRestricaoDeVisibilidade(rowData)" pButton type="button" (click)="coluna.callbackWhenClicarNoIconeDeEdicao(rowData)" class="ui-button-success" icon="fas fa-edit"></button>
+               <button *ngIf="coluna.isColunaComIconeDeEnvio" pButton type="button" (click)="coluna.callbackWhenClicarNoIconeDeEnvio(rowData)" class="ui-button-success" icon="fas fa-arrow-alt-circle-right"></button>
+               <button *ngIf="coluna.isColunaComIconeDeExclusao" pButton type="button" [disabled]="coluna.condicaoRestricaoDeVisibilidade && !coluna.condicaoRestricaoDeVisibilidade(rowData)" (click)="coluna.callbackWhenClicarNoIconeDeExclusao(rowData)" class="ui-button-success" icon="fa fa-trash"></button>
+               <button *ngIf="coluna.isColunaGeneric && !coluna.condicaoRestricaoDeVisibilidade " pButton type="button" (click)="coluna.callbackWhenClicarGeneric(rowData)" class="{{coluna.colunaGenericClass}}" icon="{{coluna.colunaGenericIcon}}"></button>
+
+               <button *ngIf="coluna.isColunaGeneric && coluna.condicaoRestricaoDeVisibilidade && seCondicaoIsFunction(coluna.condicaoRestricaoDeVisibilidade)" [disabled]="!coluna.condicaoRestricaoDeVisibilidade(rowData)" pButton type="button" (click)="coluna.callbackWhenClicarGeneric(rowData)" class="{{coluna.colunaGenericClass}}" icon="{{coluna.colunaGenericIcon}}"></button> -->
+          </td>
+      </tr>
+  </ng-template>
+</p-table>

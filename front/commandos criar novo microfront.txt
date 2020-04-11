@@ -9,7 +9,7 @@ npm install primeng primeicons @angular/cdk @angular/animations ng2-currency-mas
 
 npm install mtec-auto-message-generic --save
 npm install mtec-generic-message-loading --save
-npm install @mtec/mtec-simple-table-generic --save
+npm install magmatec/mtec-simple-table-generic --save
 git submodule add https://EdmarJr:ed020893@bitbucket.org/magmatecnologia/arqfront-utils front/master/src/commons
 
 "scripts": [

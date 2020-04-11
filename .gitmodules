@@ -7,3 +7,15 @@
 [submodule "front/rk-mf-master/src/commons"]
 	path = front/rk-mf-master/src/commons
 	url = https://EdmarJr:ed020893@bitbucket.org/magmatecnologia/arqfront-utils
+[submodule "front/components/arqfront1.0/src/app/commons"]
+	path = front/components/arqfront1.0/src/app/commons
+	url = https://magmatec:magma1234@bitbucket.org/magmatecnologia/arqfront-utils.git
+[submodule "front/components/arqfront1.0/projects/mtec-simple-table-generic/src/lib/commons"]
+	path = front/components/arqfront1.0/projects/mtec-simple-table-generic/src/lib/commons
+	url = https://magmatec:magma1234@bitbucket.org/magmatecnologia/arqfront-utils.git
+[submodule "front/components/arqfront1.0/front/components/arqfront1.0/src/commons"]
+	path = front/components/arqfront1.0/front/components/arqfront1.0/src/commons
+	url = https://magmatec:magma1234@bitbucket.org/magmatecnologia/arqfront-utils.git
+[submodule "front/components/arqfront1.0/src/commons"]
+	path = front/components/arqfront1.0/src/commons
+	url = https://magmatec:magma1234@bitbucket.org/magmatecnologia/arqfront-utils.git

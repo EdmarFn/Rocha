@@ -8,7 +8,7 @@ import { UtilsArray } from './../../../commons/classes/uteis/UtilsArray';
 import { MagicFormComponent } from './../magic-form/magic-form.component';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { Component, OnInit, Input, forwardRef, AfterViewInit } from '@angular/core';
-import { ConfiguracaoColuna, ConfiguracaoColunaBuilder } from '@mtec/mtec-simple-table-generic';
+import { ConfiguracaoColuna, ConfiguracaoColunaBuilder } from '@magmatec/mtec-simple-table-generic';
 import { MetadataClass } from 'src/commons/metadata-generator/metadata-class';
 import { BrainService } from 'src/app/services-and-entities/brain.service';
 import { ConfirmationService, DialogService } from 'primeng/api';
@@ -68,10 +68,13 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
 
 
   // form control
-
+  // tslint:disable-next-line:member-ordering
   public valorFormControl: Array<any>;
+  // tslint:disable-next-line:member-ordering
   count = 0;
+  // tslint:disable-next-line:member-ordering
   public onTouchedCallback: () => void;
+  // tslint:disable-next-line:member-ordering
   public onChangeCallback: (_: any) => void;
 
 
@@ -80,31 +83,41 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
 
 
 
+  // tslint:disable-next-line:member-ordering
   public configuracoesColunas: Array<ConfiguracaoColuna> = new Array<ConfiguracaoColuna>();
 
 
+  // tslint:disable-next-line:member-ordering
   @Input()
   private repositoryMetadata: RepositoryMetadata;
 
+  // tslint:disable-next-line:member-ordering
   @Input()
   private metadataClass: MetadataClass;
 
+  // tslint:disable-next-line:member-ordering
   @Input()
   private fieldsToExcludeToShowInList: Field[];
 
+  // tslint:disable-next-line:member-ordering
   @Input()
   private fieldsToShowInList: Field[];
 
+  // tslint:disable-next-line:member-ordering
   @Input()
   saveFunction: (item: ObjetoSpringDataRestIdentificavelENomeavel<any>) => Promise<any>;
 
+  // tslint:disable-next-line:member-ordering
   @Input()
   deleteFunction: (item: ObjetoSpringDataRestIdentificavelENomeavel<any>) => Promise<any>;
 
 
+  // tslint:disable-next-line:member-ordering
   private fieldsToShow: Field[];
 
+  // tslint:disable-next-line:member-ordering
   public service: SpringBootService<ObjetoSpringDataRestIdentificavelENomeavel<any>>;
+
   writeValue(obj: any): void {
     this.valorFormControl = obj;
   }
@@ -119,7 +132,7 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
   }
 
   ngOnInit() {
-    if(!this.repositoryMetadata) {
+    if (!this.repositoryMetadata) {
       throw new Error('Favor informar o repositoryMetadata');
     }
 
@@ -157,31 +170,33 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
   }
 
 
-  private criarCacheadorToGetPropertyViaHateoas(service: SpringBootService<ObjetoSpringDataRestIdentificavelENomeavel<any>>): Cacheador<ParametroEntradaCacheadorPropertyViaHateoas, TypeCache> {
+  // private criarCacheadorToGetPropertyViaHateoas(
+  //  service: SpringBootService<ObjetoSpringDataRestIdentificavelENomeavel<any>>):
+  //  Cacheador<ParametroEntradaCacheadorPropertyViaHateoas, TypeCache> {
 
-    const cacheador =
-    new Cacheador<ParametroEntradaCacheadorPropertyViaHateoas,
-            TypeCache>((parametrosEntrada: ParametroEntradaCacheadorPropertyViaHateoas) => {
+  //   const cacheador =
+  //   new Cacheador<ParametroEntradaCacheadorPropertyViaHateoas,
+  //           TypeCache>((parametrosEntrada: ParametroEntradaCacheadorPropertyViaHateoas) => {
 
-      const promise = service.obterPropriedadeDoObjetoViaHateoas(parametrosEntrada.objeto, parametrosEntrada.field)
-          .then((objetoViaHateoas: ObjetoSpringDataRestIdentificavelENomeavel<any>) => {
-              parametrosEntrada.objeto[parametrosEntrada.field.name] = objetoViaHateoas;
-              return objetoViaHateoas.getNome();
-            }, error => {
-              if (error.status !== 404) {
-                throw error;
-              }
-              return null;
-            });
+  //     const promise = service.obterPropriedadeDoObjetoViaHateoas(parametrosEntrada.objeto, parametrosEntrada.field)
+  //         .then((objetoViaHateoas: ObjetoSpringDataRestIdentificavelENomeavel<any>) => {
+  //             parametrosEntrada.objeto[parametrosEntrada.field.name] = objetoViaHateoas;
+  //             return objetoViaHateoas.getNome();
+  //           }, error => {
+  //             if (error.status !== 404) {
+  //               throw error;
+  //             }
+  //             return null;
+  //           });
 
-      return {objeto: parametrosEntrada.objeto, promiseGetPropertyViaHateoas: promise};
+  //     return {objeto: parametrosEntrada.objeto, promiseGetPropertyViaHateoas: promise};
 
-    }, (cache: TypeCache, parametrosEntrada: ParametroEntradaCacheadorPropertyViaHateoas) => {
-      return cache.objeto.getId() === parametrosEntrada.objeto.getId();
-    });
+  //   }, (cache: TypeCache, parametrosEntrada: ParametroEntradaCacheadorPropertyViaHateoas) => {
+  //     return cache.objeto.getId() === parametrosEntrada.objeto.getId();
+  //   });
 
-    return cacheador;
-  }
+  //   return cacheador;
+  // }
 
   carregarFieldsToShow(metadataClass: MetadataClass): Field[] {
     const fieldsToShow = MetadataUtils.get(this.repositoryMetadata).getFieldsAsArray(metadataClass);
@@ -252,9 +267,13 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
     }, 'teste').build());
   }
 
-  public abrirFormulario(repositoryMetadata : RepositoryMetadata, metadataClass: MetadataClass, item: any) {
+  public abrirFormulario(repositoryMetadata: RepositoryMetadata, metadataClass: MetadataClass, item: any) {
     this.dialogService.open(MagicFormComponent, {
-      data: {repositoryMetadata, metadataClass, objectForm: item, saveFunction: this.saveFunction, afterSave: (object) => this.afterSave(object) },
+      data: {repositoryMetadata,
+            metadataClass,
+            objectForm: item,
+            saveFunction: this.saveFunction,
+            afterSave: (object) => this.afterSave(object) },
       header: 'Formulário ' + UtilsString.toTitleCaseWithSpace(this.metadataClass.name),
       width: '70%'
     });

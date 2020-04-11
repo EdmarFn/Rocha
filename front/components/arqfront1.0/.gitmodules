@@ -1,0 +1,6 @@
+[submodule "src/app/commons"]
+	path = src/app/commons
+	url = https://magmatec:magma1234@bitbucket.org/magmatecnologia/arqfront-utils.git
+[submodule "projects/mtec-simple-table-generic/src/lib/commons"]
+	path = projects/mtec-simple-table-generic/src/lib/commons
+	url = https://magmatec:magma1234@bitbucket.org/magmatecnologia/arqfront-utils.git

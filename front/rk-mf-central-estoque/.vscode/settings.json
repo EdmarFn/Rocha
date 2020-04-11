@@ -1,5 +1,7 @@
 {
     "sync.autoDownload": true,
     "sync.forceDownload": true,
-    "sync.gist": "ab54643e7dff76b13e9f60a1c388d20eabd3b977"
+    "sync.gist": "ab54643e7dff76b13e9f60a1c388d20eabd3b977",
+    "typescript.preferences.importModuleSpecifier": "relative",
+
 }

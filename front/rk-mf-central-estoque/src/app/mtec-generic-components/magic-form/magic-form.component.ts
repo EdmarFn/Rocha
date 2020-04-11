@@ -22,6 +22,7 @@ interface RepositorioOpcoesTiposMedatadata {
 }
 
 @Component({
+  // tslint:disable-next-line:component-selector
   selector: 'mtec-magic-form',
   templateUrl: './magic-form.component.html',
   styleUrls: ['./magic-form.component.scss'],
@@ -97,12 +98,17 @@ export class MagicFormComponent implements OnInit {
             const objeto = {};
             objeto[field.name] = resp;
             this.edicaoForm.patchValue(objeto);
-            // objetoToParameterGroup[field.name] = [objectForm ? objectForm[field.name] : '', this.ifFieldIsId(field) ? null : this.ifFieldIsArray(field) ? []: Validators.required];
+            objetoToParameterGroup[field.name] =
+            [objectForm ? objectForm[field.name] : '',
+             this.ifFieldIsId(field) ? null : this.ifFieldIsArray(field) ? [] : Validators.required];
           });
         }
       }
 
-      objetoToParameterGroup[field.name] = [objectForm ? objectForm[field.name] : '', this.ifFieldIsId(field) ? null : this.ifFieldIsArray(field) ? []: Validators.required];
+      objetoToParameterGroup[field.name] =
+      [objectForm ? objectForm[field.name] : '',
+      this.ifFieldIsId(field) ? null :
+      this.ifFieldIsArray(field) ? [] : Validators.required];
     });
 
     if (this.promisesThatLoadRepositories.length !== 0) {
@@ -154,7 +160,7 @@ export class MagicFormComponent implements OnInit {
   }
 
   getMetadataClassOfGenericTypeInField(field: Field) {
-    const nameType = MetadataUtils.get(this.repositoryMetadata).getGenericTypeOfArrayField(field);
+    const nameType = this.toGenericTypeOfArrayField(field);
     if (!nameType || nameType.length < 1) {
       throw new Error('Houve um erro ao obter o nome do tipo genérico do field informado');
     }
@@ -173,6 +179,15 @@ export class MagicFormComponent implements OnInit {
       + 'Type of Field: ' + field.type + '.');
     }
     return metadataClassEncontrada;
+  }
+
+  toGenericTypeOfArrayField(field: Field) {
+    return MetadataUtils.get(this.repositoryMetadata).getGenericTypeOfArrayField(field);
+  }
+
+  ifGenericTypeOfArrayFieldIsNumberOrString(field: Field) {
+    const genericType = MetadataUtils.get(this.repositoryMetadata).getGenericTypeOfArrayField(field);
+    return genericType === 'string' || genericType === 'number';
   }
 
   obterMetadataDoTipoDoCampo(field: Field): MetadataClass {
