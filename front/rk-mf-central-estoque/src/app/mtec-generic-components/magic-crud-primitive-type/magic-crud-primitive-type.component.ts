@@ -156,16 +156,7 @@ export class MagicCrudPrimitiveTypeComponent implements OnInit, AfterViewInit, C
   }
 
   private salvarNaLista(lista: Array<any>, item: any) {
-    // const indiceDoObjetoNaLista = UtilsArray
-    // .obterIndiceDoObjetoNaListaPorFuncaoDeComparacao(this.valorFormControl,
-    //    (itemInner: any) => {
-    //   return itemInner.getId && item && item.getId && item.getId() && itemInner.getId() && itemInner.getId() === item.getId();
-    // });
-    // if (indiceDoObjetoNaLista === -1) {
       lista.push(item);
-    // } else {
-      // lista[indiceDoObjetoNaLista] = item;
-    // }
   }
 
   refreshTable() {

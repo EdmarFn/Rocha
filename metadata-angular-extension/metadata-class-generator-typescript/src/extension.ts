@@ -31,15 +31,6 @@ interface FunctionExportedEncontrada {
 // this method is called when your extension is activated
 // your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
-	
-
-	
-		
-
-
-	
-	const enderecoToInspect = 'C:\\Desenvolvimento\\Projetos\\Java\\rocha\\front\\rk-mf-central-estoque\\src\\app\\specific-commons\\entities';
-	
 	// console.log(teste);
 	// Use the console to output diagnostic information (console.log) and errors (console.error)
 	// This line of code will only be executed once when your extension is activated
@@ -303,7 +294,7 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declaracaoPropriedade: string, conteudoDaClasse: string): string {
 	let retorno = '[';
 	let match = null;
-	let regexp = /(@?)([A-z0-9]+)\([A-z, :=>\(\)?\'0-9]*\)/g;
+	let regexp = /(@?)([A-z0-9]+)\([{}A-z, :=>\(\)?\'0-9]*\)/g;
 	let isFirsIterate = true;
 	while ((match = regexp.exec(conteudoDaClasse)) != null) {
 		

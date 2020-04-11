@@ -42,8 +42,8 @@ name: 'currency_id',
 type: 'string', 
 decorators: []
 }, 
-ailable_quantity: {
-name: 'ailable_quantity', 
+available_quantity: {
+name: 'available_quantity', 
 type: 'number', 
 decorators: []
 }, 
@@ -150,6 +150,7 @@ decorators: []
 };
 static Decorators = {
 BigText: {name: 'BigText', relativePath: '\\src\\commons\\metadata-generator\\annotations\\big-text.ts'}
+,DropDown: {name: 'DropDown', relativePath: '\\src\\commons\\metadata-generator\\annotations\\dropdown.ts'}
 ,GenerateMetadata: {name: 'GenerateMetadata', relativePath: '\\src\\commons\\metadata-generator\\annotations\\generate-metadata.ts'}
 ,Id: {name: 'Id', relativePath: '\\src\\commons\\metadata-generator\\annotations\\id.ts'}
 
