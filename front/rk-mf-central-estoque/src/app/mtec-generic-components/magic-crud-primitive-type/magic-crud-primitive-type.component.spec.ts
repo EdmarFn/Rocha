@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MagicCrudInMemoryComponent } from './magic-crud-in-memory.component';
+import { MagicCrudPrimitiveTypeComponent } from './magic-crud-primitive-type.component';
 
 describe('MagicCrudInMemoryComponent', () => {
-  let component: MagicCrudInMemoryComponent;
-  let fixture: ComponentFixture<MagicCrudInMemoryComponent>;
+  let component: MagicCrudPrimitiveTypeComponent;
+  let fixture: ComponentFixture<MagicCrudPrimitiveTypeComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ MagicCrudInMemoryComponent ]
+      declarations: [ MagicCrudPrimitiveTypeComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(MagicCrudInMemoryComponent);
+    fixture = TestBed.createComponent(MagicCrudPrimitiveTypeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

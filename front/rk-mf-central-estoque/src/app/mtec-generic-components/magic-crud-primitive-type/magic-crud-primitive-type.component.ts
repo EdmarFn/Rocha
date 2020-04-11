@@ -1,6 +1,6 @@
-import { UtilsString } from './../../../commons/classes/uteis/UtilsString';
-import { UtilsArray } from './../../../commons/classes/uteis/UtilsArray';
-import { MagicFormComponent } from './../magic-form/magic-form.component';
+import { UtilsString } from '../../../commons/classes/uteis/UtilsString';
+import { UtilsArray } from '../../../commons/classes/uteis/UtilsArray';
+import { MagicFormComponent } from '../magic-form/magic-form.component';
 import { Component, OnInit, Input, forwardRef, AfterViewInit } from '@angular/core';
 import { ConfiguracaoColuna, ConfiguracaoColunaBuilder } from '@magmatec/mtec-simple-table-generic';
 import { BrainService } from 'src/app/services-and-entities/brain.service';
@@ -18,11 +18,11 @@ import { MagicFormPrimitiveTypeComponent } from '../magic-form-primitive-type/ma
   providers: [ConfirmationService, DialogService, {
     provide: NG_VALUE_ACCESSOR,
     multi: true,
-    useExisting: forwardRef(() => MagicCrudInMemoryComponent),
+    useExisting: forwardRef(() => MagicCrudPrimitiveTypeComponent),
   }],
   entryComponents: [MagicFormComponent, MagicFormPrimitiveTypeComponent],
 })
-export class MagicCrudInMemoryComponent implements OnInit, AfterViewInit, ControlValueAccessor {
+export class MagicCrudPrimitiveTypeComponent implements OnInit, AfterViewInit, ControlValueAccessor {
   ngAfterViewInit(): void {
     this.saveFunction = this.loadSaveFunction();
     this.deleteFunction = this.loadDeleteFunction();

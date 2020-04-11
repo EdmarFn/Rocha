@@ -11,11 +11,11 @@ import {InputTextModule} from 'primeng/inputtext';
 import {ButtonModule} from 'primeng/button';
 import { DropdownModule } from 'primeng/primeng';
 import {InputTextareaModule} from 'primeng/inputtextarea';
-import { MagicCrudInMemoryComponent } from './magic-crud-in-memory/magic-crud-in-memory.component';
+import { MagicCrudPrimitiveTypeComponent } from './magic-crud-primitive-type/magic-crud-primitive-type.component';
 import { MagicFormPrimitiveTypeComponent } from './magic-form-primitive-type/magic-form-primitive-type.component';
 
 @NgModule({
-  declarations: [MagicCrudComponent, MagicFormComponent, MagicCrudInMemoryComponent, MagicFormPrimitiveTypeComponent],
+  declarations: [MagicCrudComponent, MagicFormComponent, MagicCrudPrimitiveTypeComponent, MagicFormPrimitiveTypeComponent],
   imports: [
     CommonModule,
     SimpleTableGenericModule,
