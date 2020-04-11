@@ -13,7 +13,7 @@ import { MagicFormPrimitiveTypeComponent } from '../magic-form-primitive-type/ma
 @Component({
   // tslint:disable-next-line:component-selector
   selector: 'mtec-magic-crud-primitive-type',
-  templateUrl: './magic-crud-primitive-type.html',
+  templateUrl: './magic-crud-primitive-type.component.html',
   styleUrls: ['./magic-crud-primitive-type.component.scss'],
   providers: [ConfirmationService, DialogService, {
     provide: NG_VALUE_ACCESSOR,
