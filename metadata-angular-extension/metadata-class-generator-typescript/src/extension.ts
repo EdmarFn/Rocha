@@ -26,6 +26,9 @@ interface ClasseEncontrada {
 interface FunctionExportedEncontrada {
 	nome: string;
 	relativePath: string;
+	declarationParameters: string;
+	parameters: Array<ParametroAnnotation>;
+
 
 }
 // this method is called when your extension is activated
@@ -54,6 +57,21 @@ export function activate(context: vscode.ExtensionContext) {
 	});
 
 	context.subscriptions.push(disposable);
+}
+
+
+function objectToString(objeto: any) {
+	let retorno = '{';
+	Object.keys(objeto).forEach((key:string) => {
+		const valorPropriedade = objeto[key];
+		if (valorPropriedade !== undefined && valorPropriedade !== null) {
+			retorno = retorno + key + ':' + '\'' + valorPropriedade + '\',';	
+		}
+	});
+	retorno = retorno.substring(0,retorno.lastIndexOf(','));
+
+	retorno = retorno + '}';
+	return retorno;
 }
 
 function gravarMetadados() {
@@ -228,7 +246,14 @@ function getDescriptionOfAnnotations(enderecoToInspect: string, markToFind: stri
 						const functionsExportedEncontradas = getFunctionsExported(conteudoFile, markToFind, relativePath);
 						const functionsExportedDescricao = new Array<string>();
 						functionsExportedEncontradas.forEach((functionExported: FunctionExportedEncontrada) => {
-							let descriptionFunctionExported = functionExported.nome + ': {name: \'' + functionExported.nome + '\', relativePath: \'' + functionExported.relativePath + '\'}';
+							const parametersOfFunction = functionExported.parameters;
+							const parametersOfFunctionToText = new Array<string>();
+							// tslint:disable-next-line:no-unused-expression
+							parametersOfFunction && parametersOfFunction.forEach(parameter => {
+								parametersOfFunctionToText.push(objectToString(parameter));
+							});
+							// const textoFunctionsExported = parametersOfFunction ? '['+ (parametersOfFunction.length > 0 ? '\'': '')+ functionExported.parameters.join('\'').toString() + (parametersOfFunction.length > 0 ? '\'': '') + ']' : '[]';
+							let descriptionFunctionExported = functionExported.nome + ': {name: \'' + functionExported.nome + '\', relativePath: \'' + functionExported.relativePath + '\', declarationParameters: \'' + functionExported.declarationParameters + '\' , parameters: ['+(parametersOfFunctionToText.toString())+']}';
 							descriptionFunctionExported += os.EOL;
 							functionsExportedDescricao.push(descriptionFunctionExported);
 						});
@@ -246,7 +271,7 @@ function getDescriptionOfAnnotations(enderecoToInspect: string, markToFind: stri
 				}
 			});
 			return descricoesDeAnnotationsEncontradasNosArquivos;
-		})
+		});
 	});
 }
 
@@ -296,7 +321,7 @@ function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declar
 	let match = null;
 	let regexp = /(@?)([A-z0-9]+)\([{}A-z, :=>\(\)?\'0-9]*\)/g;
 	let isFirsIterate = true;
-	while ((match = regexp.exec(conteudoDaClasse)) != null) {
+	while ((match = regexp.exec(conteudoDaClasse)) !== null) {
 		
 
 
@@ -307,7 +332,7 @@ function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declar
 		const conteudoDaClasseAposAnnotation = conteudoDaClasse.substr(posicaoAposMatch, conteudoDaClasse.length);
 		
 		let match2 = null;
-		while((match2 = regexFuncoes.exec(conteudoDaClasseAposAnnotation)) != null) {
+		while((match2 = regexFuncoes.exec(conteudoDaClasseAposAnnotation)) !== null) {
 			if(match2[1] !== '@') {
 				break;
 			}
@@ -320,7 +345,22 @@ function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declar
 			} else {
 				isFirsIterate = false;
 			}
-			retorno += '{name: \''+ match[2] + '\', declaration: \''+match[0]+'\'}';
+			const declaration = match[0];
+			const posicaoAbreParentesis = declaration.indexOf('(');
+			const posicaoFechaParentesis = declaration.indexOf(')');
+			
+			const argumentosDaAnnotation = new Array<string>();
+			if (posicaoAbreParentesis !== -1 && posicaoFechaParentesis !== -1 && (posicaoAbreParentesis + 1) !== posicaoFechaParentesis) {
+				const regexArgumentosAnnotation = /[ ]?['"]?(({.*}|['"]{1}[a-zA-Z0-9$]+['"]{1}|[0-9]+))['"]?[,]?/g;
+				const trechoArgumentos = declaration.substring(posicaoAbreParentesis + 1, posicaoFechaParentesis);
+				let matchRegexArgumentosAnnotation = null;
+				
+				while((matchRegexArgumentosAnnotation = regexArgumentosAnnotation.exec(trechoArgumentos)) !== null) {
+					argumentosDaAnnotation.push(matchRegexArgumentosAnnotation[1]);
+				}
+					
+			}
+			retorno += '{name: \''+ match[2] + '\', declaration: \''+declaration+'\', arguments: [' + argumentosDaAnnotation.toString() +']}';
 		}
 	}
 
@@ -356,12 +396,31 @@ function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declar
 		});
 		return filelist;
   }
+
+  interface ParametroAnnotation {
+	name: string;
+	type: string;
+	optional: boolean;
+  }
 function getFunctionsExported(conteudoFile: string, markToFind: string, relativePath: string): Array<FunctionExportedEncontrada> {
-	let regexp = new RegExp('export function ([A-z_$][A-z0-9]*)\([A-z, :=>\(\)?\'0-9]*\)', 'g');
+	let regexp = new RegExp('export function ([A-z_$][A-z0-9]*)[(]([A-z, :=>\(\)?\'0-9]*)[)]', 'g');
 	let match = null;
 	const functionsExportedEncontradas = new Array<FunctionExportedEncontrada>();
-	while((match =regexp.exec(conteudoFile)) != null) {
-		functionsExportedEncontradas.push({nome: match[1], relativePath: relativePath})
+	while((match =regexp.exec(conteudoFile)) !== null) {
+		const parameters = new Array<ParametroAnnotation>();
+		const declarationParameters = match[2];
+		if(declarationParameters && declarationParameters !== '') {
+			const declarationParametersSeparatedByComma = declarationParameters.split(',');
+			declarationParametersSeparatedByComma.forEach((declarationParameter: string) => {
+				const nomeETipo = declarationParameter.split(':');
+				const nomeWithOptional = nomeETipo[0].trim();
+				const type = nomeETipo.length > 1 && nomeETipo[1] !== null ? nomeETipo[1].trim() : '';
+				const optional = nomeWithOptional.indexOf('?') !== -1 && nomeWithOptional.indexOf('?') === (nomeWithOptional.length - 1);
+				const name = nomeWithOptional.replace('?', '');
+				parameters.push({name, type, optional});
+			});
+		}
+		functionsExportedEncontradas.push({nome: match[1], relativePath: relativePath, declarationParameters: match[2], parameters});
 	}
 
 	return functionsExportedEncontradas;
@@ -373,7 +432,7 @@ function getClassesBuscadas(conteudoFile: string, markToFind: string, relativePa
 	let regexp = new RegExp(markToFind.replace('(','[(]').replace(')','[)]') + '((?!{|:).|[\r\t\n])*class ([A-Za-z_$][A-Za-z_$0-9]*)((?!{).|[\r\t\n])*([{])', 'g');
 	let match = null;
 	const classesEncontradas = new Array<ClasseEncontrada>();
-	while((match =regexp.exec(conteudoFile)) != null) {
+	while((match =regexp.exec(conteudoFile)) !== null) {
 		const posicaoInicialDoConteudoDeUmaClasseMatched = match.index + match[0].length;
 		let posicaoFinalDoConteudoDeUmaClasseMatched = null;
 		let conteudoTemp = conteudoFile.substring(posicaoInicialDoConteudoDeUmaClasseMatched, conteudoFile.length);
@@ -383,7 +442,7 @@ function getClassesBuscadas(conteudoFile: string, markToFind: string, relativePa
 		
 
 		let chavesFechamentoQueDevemSerEncontradasAntesDeSerADaClasse = 0;
-		while((matchChaves =regexpToFindLastChave.exec(conteudoTemp)) != null) {
+		while((matchChaves =regexpToFindLastChave.exec(conteudoTemp)) !== null) {
 			// console.log(matchChaves);
 			if(matchChaves[2] === '}') {
 				if(chavesFechamentoQueDevemSerEncontradasAntesDeSerADaClasse === 0) {
@@ -399,7 +458,7 @@ function getClassesBuscadas(conteudoFile: string, markToFind: string, relativePa
 			}
 
 		}
-		if(posicaoFinalDoConteudoDeUmaClasseMatched != null) {
+		if(posicaoFinalDoConteudoDeUmaClasseMatched !== null) {
 			classesEncontradas.push({nome: match[2], posicaoInicialConteudo: posicaoInicialDoConteudoDeUmaClasseMatched, posicaoFinalConteudo: posicaoFinalDoConteudoDeUmaClasseMatched, relativePath: relativePath, conteudoFileOriginal: ''});
 		}
 	}

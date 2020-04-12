@@ -15,7 +15,7 @@ fields: {
 idRK: {
 name: 'idRK', 
 type: 'number', 
-decorators: [{name: 'Id', declaration: '@Id()'}]
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
 }, 
 id: {
 name: 'id', 
@@ -30,7 +30,7 @@ decorators: []
 category_id: {
 name: 'category_id', 
 type: 'string', 
-decorators: []
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: '', nameOfPropertyValue: '', nameOfPropertyLabel: ''})', arguments: [{uriToGetList: '', nameOfPropertyValue: '', nameOfPropertyLabel: ''}]}]
 }, 
 price: {
 name: 'price', 
@@ -91,7 +91,7 @@ fields: {
 id: {
 name: 'id', 
 type: 'number', 
-decorators: [{name: 'Id', declaration: '@Id()'}]
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
 }, 
 nome: {
 name: 'nome', 
@@ -112,7 +112,7 @@ fields: {
 id: {
 name: 'id', 
 type: 'number', 
-decorators: [{name: 'Id', declaration: '@Id()'}]
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
 }, 
 gruposDeItens: {
 name: 'gruposDeItens', 
@@ -122,7 +122,7 @@ decorators: []
 informacoes: {
 name: 'informacoes', 
 type: 'string', 
-decorators: [{name: 'BigText', declaration: '@BigText()'}]
+decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
 }
 }
 },GrupoItens: {
@@ -133,7 +133,7 @@ fields: {
 id: {
 name: 'id', 
 type: 'number', 
-decorators: [{name: 'Id', declaration: '@Id()'}]
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
 }, 
 classeProduto: {
 name: 'classeProduto', 
@@ -149,10 +149,10 @@ decorators: []
 }
 };
 static Decorators = {
-BigText: {name: 'BigText', relativePath: '\\src\\commons\\metadata-generator\\annotations\\big-text.ts'}
-,DropDown: {name: 'DropDown', relativePath: '\\src\\commons\\metadata-generator\\annotations\\dropdown.ts'}
-,GenerateMetadata: {name: 'GenerateMetadata', relativePath: '\\src\\commons\\metadata-generator\\annotations\\generate-metadata.ts'}
-,Id: {name: 'Id', relativePath: '\\src\\commons\\metadata-generator\\annotations\\id.ts'}
+BigText: {name: 'BigText', relativePath: '\\src\\commons\\metadata-generator\\annotations\\big-text.ts', declarationParameters: 'teste?: any' , parameters: [{name:'teste',type:'any',optional:'true'}]}
+,DropDown: {name: 'DropDown', relativePath: '\\src\\commons\\metadata-generator\\annotations\\dropdown.ts', declarationParameters: 'config: ConfigDropDown' , parameters: [{name:'config',type:'ConfigDropDown',optional:'false'}]}
+,GenerateMetadata: {name: 'GenerateMetadata', relativePath: '\\src\\commons\\metadata-generator\\annotations\\generate-metadata.ts', declarationParameters: '' , parameters: []}
+,Id: {name: 'Id', relativePath: '\\src\\commons\\metadata-generator\\annotations\\id.ts', declarationParameters: 'teste?: any' , parameters: [{name:'teste',type:'any',optional:'true'}]}
 
 }
 }
