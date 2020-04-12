@@ -1,7 +1,7 @@
 <div class="p-grid" [formGroup]="edicaoForm">
   <ng-container  *ngFor="let field of obterFieldsDaMetadataClass(obterRepositoryMetadata(),obterMetadataClass()); let i = index">
     <div [hidden]="ifFieldIsId(field)" class="p-col-4">
-      <input  *ngIf="!seCampoIsDeTipoMapeadoNoMetadata(field) && !ifFieldIsArray(field) && !ifFieldIsBigText(field)" pInputText type="text" name="{{field.name}}"
+      <input  *ngIf="ifSimpleField(field, obterRepositoryMetadata())" pInputText type="text" name="{{field.name}}"
           formControlName="{{field.name}}"
           placeholder="Preencha o {{field.name}}"
           autofocus/>
@@ -12,8 +12,9 @@
           autofocus></textarea>
 
       <p-dropdown *ngIf="seCampoIsDeTipoMapeadoNoMetadata(field)" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecao(obterMetadataDoTipoDoCampo(field))"></p-dropdown>
+      <p-dropdown *ngIf="ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata())" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecaoByNameField(field.name)"></p-dropdown>
       <mtec-magic-crud *ngIf="ifFieldIsArray(field) && !ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [metadataClass]="getMetadataClassOfGenericTypeInField(field)"></mtec-magic-crud>
-      <mtec-magic-crud-in-memory *ngIf="ifFieldIsArray(field) && ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [primitiveType]="toGenericTypeOfArrayField(field)"></mtec-magic-crud-in-memory>
+      <mtec-magic-crud-primitive-type *ngIf="ifFieldIsArray(field) && ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [primitiveType]="toGenericTypeOfArrayField(field)"></mtec-magic-crud-primitive-type>
       <div class="p-col">
         <small
                 *ngIf="edicaoForm.get(field.name)?.errors?.required">

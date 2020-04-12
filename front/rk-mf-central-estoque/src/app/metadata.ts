@@ -30,7 +30,7 @@ decorators: []
 category_id: {
 name: 'category_id', 
 type: 'string', 
-decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: '', nameOfPropertyValue: '', nameOfPropertyLabel: ''})', arguments: [{uriToGetList: '', nameOfPropertyValue: '', nameOfPropertyLabel: ''}]}]
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}/ml/categoriasRaiz\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}/ml/categoriasRaiz', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
 }, 
 price: {
 name: 'price', 
@@ -149,10 +149,10 @@ decorators: []
 }
 };
 static Decorators = {
-BigText: {name: 'BigText', relativePath: '\\src\\commons\\metadata-generator\\annotations\\big-text.ts', declarationParameters: 'teste?: any' , parameters: [{name:'teste',type:'any',optional:'true'}]}
-,DropDown: {name: 'DropDown', relativePath: '\\src\\commons\\metadata-generator\\annotations\\dropdown.ts', declarationParameters: 'config: ConfigDropDown' , parameters: [{name:'config',type:'ConfigDropDown',optional:'false'}]}
-,GenerateMetadata: {name: 'GenerateMetadata', relativePath: '\\src\\commons\\metadata-generator\\annotations\\generate-metadata.ts', declarationParameters: '' , parameters: []}
-,Id: {name: 'Id', relativePath: '\\src\\commons\\metadata-generator\\annotations\\id.ts', declarationParameters: 'teste?: any' , parameters: [{name:'teste',type:'any',optional:'true'}]}
+BigText: {name: 'BigText', relativePath: '\\src\\commons\\metadata-generator\\annotations\\big-text.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
+,DropDown: {name: 'DropDown', relativePath: '\\src\\commons\\metadata-generator\\annotations\\dropdown.ts', declarationParameters: 'config: ConfigDropDown' , parameters: {config: {name:'config',type:'ConfigDropDown',optional:false,index:0}}}
+,GenerateMetadata: {name: 'GenerateMetadata', relativePath: '\\src\\commons\\metadata-generator\\annotations\\generate-metadata.ts', declarationParameters: '' , parameters: {}}
+,Id: {name: 'Id', relativePath: '\\src\\commons\\metadata-generator\\annotations\\id.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 
 }
 }

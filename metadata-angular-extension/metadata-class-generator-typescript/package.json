@@ -3,7 +3,7 @@
 	"displayName": "metadata-class-generator",
 	"publisher": "edmarfagundes",
 	"description": "this extension generaters metadata automatically for projects that use typescript",
-	"version": "0.0.14",
+	"version": "0.0.20",
 	"engines": {
 		"vscode": "^1.39.0"
 	},
@@ -39,5 +39,8 @@
 		"typescript": "^3.3.1",
 		"tslint": "^5.12.1",
 		"vscode-test": "^1.2.0"
+	},
+	"dependencies": {
+		"core-util-is": "^1.0.2"
 	}
 }

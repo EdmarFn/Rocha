@@ -12,7 +12,8 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   idRK: number;
   id: number;
   title: string;
-  @DropDown({uriToGetList: '', nameOfPropertyValue: '', nameOfPropertyLabel: ''})
+  // tslint:disable-next-line:max-line-length
+  @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categoriasRaiz', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   // tslint:disable-next-line:variable-name
   category_id: string;
   price: number;

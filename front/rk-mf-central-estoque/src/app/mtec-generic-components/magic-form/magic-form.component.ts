@@ -1,3 +1,5 @@
+import { HttpClient } from '@angular/common/http';
+import { ConfigDropDown } from './../../../commons/metadata-generator/annotations/dropdown';
 import { RepositoryMetadata } from './../../../commons/metadata-generator/repository-metadata';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { UtilsArray } from './../../../commons/classes/uteis/UtilsArray';
@@ -21,6 +23,11 @@ interface RepositorioOpcoesTiposMedatadata {
   itemsDisponiveisEscolha: ItemDropDown[];
 }
 
+interface RepositorioOpcoesByField {
+  nameField: string;
+  itemsDisponiveisEscolha: ItemDropDown[];
+}
+
 @Component({
   // tslint:disable-next-line:component-selector
   selector: 'mtec-magic-form',
@@ -39,6 +46,7 @@ export class MagicFormComponent implements OnInit {
   saveFunction: (item: any) => Promise<any>;
   afterSaveFunction: (item: any) => void;
   repositoriosOpcoesTiposMedatadata: RepositorioOpcoesTiposMedatadata[] = new Array<RepositorioOpcoesTiposMedatadata>();
+  repositoriosOpcoesByField: RepositorioOpcoesByField[] = new Array<RepositorioOpcoesByField>();
   private flagRepositoriosJaCarregados = false;
   private promisesThatLoadRepositories: Promise<any>[] = new Array<Promise<any>>();
 
@@ -47,7 +55,8 @@ export class MagicFormComponent implements OnInit {
   constructor(private formBuilder: FormBuilder,
               public config: DynamicDialogConfig,
               public ref: DynamicDialogRef,
-              public brainService: BrainService) { }
+              public brainService: BrainService,
+              private httpClient: HttpClient) { }
 
   ngOnInit() {
 
@@ -90,6 +99,9 @@ export class MagicFormComponent implements OnInit {
           this.adicionarRepositorioDeOpcoesParaSelecao(field,
             MetadataUtils.get(this.repositoryMetadata).getClassInMetadataThatRepresentsTypeOfField(field)));
       }
+      if (this.ifFieldHasAnnotationDropDown(field, this.repositoryMetadata)) {
+        this.adicionarRepositorioByFieldParaSelecao(field);
+      }
       if (this.ifFieldIsArray(field)) {
         if (!objectForm[field.name]) {
           objectForm[field.name] = new Array<any>();
@@ -121,6 +133,42 @@ export class MagicFormComponent implements OnInit {
     textoParametroGroupToEval += '}';
 
     return this.formBuilder.group(objetoToParameterGroup);
+  }
+  adicionarRepositorioByFieldParaSelecao(field: Field) {
+    const repositorioMetadata = this.repositoryMetadata;
+    if (this.ifFieldHasAnnotationDropDown(field, repositorioMetadata)) {
+      const configDropDown: ConfigDropDown = MetadataUtils.get(repositorioMetadata)
+      .getArgumentOfAnnotation(field,
+                              Metadata.Decorators.DropDown,
+                              Metadata.Decorators.DropDown.parameters.config) as ConfigDropDown;
+      if (!configDropDown) {
+        throw new Error(`O parâmetro ${Metadata.Decorators.DropDown.parameters.config.name} 
+                        deve ser definido. Field: ${field.name}; 
+                        Annotation: ${Metadata.Decorators.DropDown.name};
+                        Casse: ${this.metadataClass.name}`);
+      }
+      this.brainService.interpretarTextoComElExpression(configDropDown.uriToGetList).then((uriToGetList: string) => {
+        this.httpClient.get(uriToGetList).toPromise().then((listaRetorno: Array<any>) => {
+          const listItemDropDown = UtilsComponentsPrime
+          .toListItemDropDown(listaRetorno, (itemLista) => {
+            const namePropertyToValue = configDropDown.nameOfPropertyValue;
+            if (namePropertyToValue) {
+              return itemLista[namePropertyToValue];
+            } else {
+              return itemLista;
+            }
+          }, (itemLista) => {
+            const namePropertyToLabel = configDropDown.nameOfPropertyLabel;
+            if (namePropertyToLabel) {
+              return itemLista[namePropertyToLabel];
+            } else {
+              return itemLista && itemLista.toString ? itemLista.toString() : itemLista;
+            }
+          });
+          this.repositoriosOpcoesByField.push({nameField: field.name, itemsDisponiveisEscolha: listItemDropDown});
+        });
+      });
+    }
   }
 
 
@@ -211,6 +259,23 @@ export class MagicFormComponent implements OnInit {
     return repositoriosEncontrados[0].itemsDisponiveisEscolha;
   }
 
+  obterOpcoesDisponiveisSelecaoByNameField(nameField: string): Array<ItemDropDown> {
+    const repositoriosEncontrados = this.repositoriosOpcoesByField.filter((repositorio: RepositorioOpcoesByField) => {
+      return repositorio.nameField === nameField;
+    });
+    if (!this.flagRepositoriosJaCarregados
+    && (repositoriosEncontrados.length === 0
+    || repositoriosEncontrados.length > 1)) {
+      return [];
+    } else if (repositoriosEncontrados.length === 0) {
+      throw new Error('Houve falha na busca por um repositório!');
+    } else if (repositoriosEncontrados.length > 1) {
+      throw new Error('Mais de um repositório foi encontrado na busca por repositórios!');
+    }
+
+    return repositoriosEncontrados[0].itemsDisponiveisEscolha;
+  }
+
   salvar(formGroup: FormGroup) {
     if (this.objectForm) {
       UtilsObjeto.copiarPropriedadesDoObjetos(this.objectForm, formGroup.value);
@@ -229,6 +294,17 @@ export class MagicFormComponent implements OnInit {
       this.fecharModal();
       this.afterSaveFunction(this.objectForm);
     });
+  }
+
+  ifFieldHasAnnotationDropDown(field: Field, repositoryMetadata: RepositoryMetadata): boolean {
+    return MetadataUtils.get(repositoryMetadata).ifFieldHasDecorator(field, Metadata.Decorators.DropDown);
+  }
+
+  ifSimpleField(field: Field, repositoryMetadata: RepositoryMetadata): boolean {
+    return !this.seCampoIsDeTipoMapeadoNoMetadata(field)
+    && !this.ifFieldIsArray(field)
+    && !this.ifFieldIsBigText(field)
+    && !this.ifFieldHasAnnotationDropDown(field, this.repositoryMetadata);
   }
 
   private fecharModal() {

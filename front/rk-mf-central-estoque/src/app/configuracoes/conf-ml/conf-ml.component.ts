@@ -35,8 +35,6 @@ export class ConfMlComponent implements OnInit {
           .then(response => {
             this.carregarFlagTokenValido();
           });
-        // tslint:disable-next-line:no-debugger
-        debugger;
       });
     }
   }
