@@ -1,21 +1,28 @@
 <div class="p-grid" [formGroup]="edicaoForm">
   <ng-container  *ngFor="let field of obterFieldsDaMetadataClass(obterRepositoryMetadata(),obterMetadataClass()); let i = index">
-    <div [hidden]="ifFieldIsId(field)" class="p-col-4">
-      <input  *ngIf="ifSimpleField(field, obterRepositoryMetadata())" pInputText type="text" name="{{field.name}}"
+    <div [hidden]="ifFieldIsId(field) || seFieldDependeDeOutroAindaNulo(field)" class="p-col-4">
+      <input  *ngIf="ifSimpleField(field, obterRepositoryMetadata())" pInputText type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
           formControlName="{{field.name}}"
-          placeholder="Preencha o {{field.name}}"
+          placeholder="{{field.name}}"
+          autofocus/>
+
+      <input *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.Money, obterRepositoryMetadata())" pInputText currencyMask name="{{field.name}}" formControlName="{{field.name}}" placeholder="{{field.name}}" [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',' }"
+      />
+      <input  *ngIf="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.OnlyInt, obterRepositoryMetadata())" pInputText type="text" name="{{field.name}}"
+          formControlName="{{field.name}}" pKeyFilter="int"
+          placeholder="{{field.name}}"
           autofocus/>
 
           <textarea [rows]="5" style="width: 100%;" autoResize="true" *ngIf="ifFieldIsBigText(field)" pInputTextarea type="text" name="{{field.name}}"
           formControlName="{{field.name}}"
-          placeholder="Preencha o {{field.name}}"
+          placeholder="{{field.name}}"
           autofocus></textarea>
 
       <p-dropdown *ngIf="seCampoIsDeTipoMapeadoNoMetadata(field)" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecao(obterMetadataDoTipoDoCampo(field))"></p-dropdown>
-      <p-dropdown *ngIf="ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata()) && !seFieldDependeDeOutroAindaNulo(field)" (onChange)="onChangePropertyNecessairilyToOther(obterRepositoryMetadata(),obterMetadataClass(), $event)" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecaoByNameField(field.name)"></p-dropdown>
+      <p-dropdown *ngIf="ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata()) && !seFieldDependeDeOutroAindaNulo(field)" (onChange)="onChangePropertyNecessairilyToOther(obterRepositoryMetadata(),obterMetadataClass(), $event)" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecao(field.name)"></p-dropdown>
       <mtec-magic-crud *ngIf="ifFieldIsArray(field) && !ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [metadataClass]="getMetadataClassOfGenericTypeInField(field)"></mtec-magic-crud>
       <mtec-magic-crud-primitive-type *ngIf="ifFieldIsArray(field) && ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [primitiveType]="toGenericTypeOfArrayField(field)"></mtec-magic-crud-primitive-type>
-      <div class="p-col">
+      <div *ngIf="!seFieldDependeDeOutroAindaNulo(field)" class="p-col">
         <small
                 *ngIf="edicaoForm.get(field.name)?.errors?.required">
                 {{field.name}} is required!

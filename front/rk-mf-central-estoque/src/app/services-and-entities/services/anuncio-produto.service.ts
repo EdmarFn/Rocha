@@ -22,7 +22,7 @@ export class AnuncioProdutoService extends SpringBootService<AnuncioProduto> {
   }
 
   public obterNomeRecurso(): string {
-    return 'anuncio-produto';
+    return 'anunciosProdutos';
 
     // throw new Error("Method not implemented.");
   }

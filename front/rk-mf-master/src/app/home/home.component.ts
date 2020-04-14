@@ -102,6 +102,12 @@ this.getDnsWhenLoaded().then((dns: Dns) => {
   this.items3 = [{
     label:'Serviços',
     items: [{
+      label: 'Anunciar ML',
+      icon: 'fas fa-boxes',
+      command: (event: Event) => {
+        this.urlIframePrincipal = dns.rkMfCentralEstoque + '/home-ml/anuncio-produto';
+      }},
+	  {
       label: 'Configurações',
       icon: 'fas fa-boxes',
       command: (event: Event) => {

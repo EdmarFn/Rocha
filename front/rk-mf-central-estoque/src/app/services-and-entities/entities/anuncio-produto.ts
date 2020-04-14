@@ -3,6 +3,11 @@ import { GenerateMetadata } from '../../../commons/metadata-generator/annotation
 import { IdentificavelENomeavel } from 'src/commons/interfaces/utils/IdentificavelENomeavel';
 import { Id } from '../../../commons/metadata-generator/annotations/id';
 import { DropDown } from '../../../commons/metadata-generator/annotations/dropdown';
+import { Money } from '../../../commons/metadata-generator/annotations/money';
+import { BigText } from '../../../commons/metadata-generator/annotations/big-text';
+import { OnlyInt } from '../../../commons/metadata-generator/annotations/only-int';
+import { HiddenIfNull } from '../../../commons/metadata-generator/annotations/hidden-if-null';
+import { DisabledToEdit } from '../../../commons/metadata-generator/annotations/disabled-to-edit';
 
 @GenerateMetadata()
 export class AnuncioProduto extends ObjetoSpringDataRest implements IdentificavelENomeavel<number> {
@@ -10,28 +15,29 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
 
   @Id()
   idRK: number;
+  @DisabledToEdit()
   id: number;
   title: string;
   // tslint:disable-next-line:max-line-length
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categoriasRaiz', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   // tslint:disable-next-line:variable-name
   category_id: string;
+  
+  @Money()
   price: number;
   // tslint:disable-next-line:variable-name
-  currency_id: string;
+  @OnlyInt()
   // tslint:disable-next-line:variable-name
   available_quantity: number;
-  // tslint:disable-next-line:variable-name
-  buying_mode: string;
-  condition: string;
   // tslint:disable-next-line:max-line-length
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   // tslint:disable-next-line:variable-name
   listing_type_id: string;
+
+  @BigText()
   descricao: string;
 // tslint:disable-next-line:variable-name
-  video_id: string;
-  warranty: string;
+
   imagensUrls: Array<string>;
 
   getNome(): string {

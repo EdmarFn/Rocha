@@ -1,3 +1,4 @@
+import { Decorator } from './../../../commons/metadata-generator/decorator';
 import { HttpClient } from '@angular/common/http';
 import { ConfigDropDown } from './../../../commons/metadata-generator/annotations/dropdown';
 import { RepositoryMetadata } from './../../../commons/metadata-generator/repository-metadata';
@@ -18,15 +19,15 @@ import { Metadata } from 'src/app/metadata';
 import { ItemDropDown } from 'src/commons/interfaces/utils/ItemDropDown';
 import { UtilsObjeto } from 'src/commons/classes/uteis/UtilsObjeto';
 
-interface RepositorioOpcoesTiposMedatadata {
-  metadataClass: MetadataClass;
+interface RepositorioOpcoes {
+  chave: MetadataClass | string;
   itemsDisponiveisEscolha: ItemDropDown[];
 }
 
-interface RepositorioOpcoesByField {
-  nameField: string;
-  itemsDisponiveisEscolha: ItemDropDown[];
-}
+// interface RepositorioOpcoesByField {
+//   nameField: string;
+//   itemsDisponiveisEscolha: ItemDropDown[];
+// }
 
 @Component({
   // tslint:disable-next-line:component-selector
@@ -45,8 +46,8 @@ export class MagicFormComponent implements OnInit {
   metadataClass: MetadataClass;
   saveFunction: (item: any) => Promise<any>;
   afterSaveFunction: (item: any) => void;
-  repositoriosOpcoesTiposMedatadata: RepositorioOpcoesTiposMedatadata[] = new Array<RepositorioOpcoesTiposMedatadata>();
-  repositoriosOpcoesByField: RepositorioOpcoesByField[] = new Array<RepositorioOpcoesByField>();
+  repositoriosOpcoes: RepositorioOpcoes[] = new Array<RepositorioOpcoes>();
+  // repositoriosOpcoesByField: RepositorioOpcoesByField[] = new Array<RepositorioOpcoesByField>();
   private flagRepositoriosJaCarregados = false;
   private promisesThatLoadRepositories: Promise<any>[] = new Array<Promise<any>>();
 
@@ -119,7 +120,8 @@ export class MagicFormComponent implements OnInit {
       if (this.ifFieldHasAnnotationDropDown(field, this.repositoryMetadata)) {
         this.adicionarRepositorioByFieldParaSelecao(field);
       }
-      if (this.ifFieldIsArray(field)) {
+
+      if (this.ifFieldIsArray(field) && MetadataUtils.get(repositoryMetadata).getGenericTypeOfArrayField(field) !== 'string') {
         if (!objectForm[field.name]) {
           objectForm[field.name] = new Array<any>();
         } else {
@@ -167,12 +169,13 @@ export class MagicFormComponent implements OnInit {
                               Metadata.Decorators.DropDown,
                               Metadata.Decorators.DropDown.parameters.config) as ConfigDropDown;
       if (!configDropDown) {
-        throw new Error(`O parâmetro ${Metadata.Decorators.DropDown.parameters.config.name} 
-                        deve ser definido. Field: ${field.name}; 
+        throw new Error(`O parâmetro ${Metadata.Decorators.DropDown.parameters.config.name}
+                        deve ser definido. Field: ${field.name};
                         Annotation: ${Metadata.Decorators.DropDown.name};
                         Casse: ${this.metadataClass.name}`);
       }
-      this.brainService.interpretarTextoComElExpression(configDropDown.uriToGetList, this.objectForm).then((uriToGetList: string) => {
+      const objetoInForm = this.obterObjetoPreenchidoPeloFormulario();
+      this.brainService.interpretarTextoComElExpression(configDropDown.uriToGetList, objetoInForm).then((uriToGetList: string) => {
         this.httpClient.get(uriToGetList).toPromise().then((listaRetorno: Array<any>) => {
           const listItemDropDown = UtilsComponentsPrime
           .toListItemDropDown(listaRetorno, (itemLista) => {
@@ -190,7 +193,8 @@ export class MagicFormComponent implements OnInit {
               return itemLista && itemLista.toString ? itemLista.toString() : itemLista;
             }
           });
-          this.repositoriosOpcoesByField.push({nameField: field.name, itemsDisponiveisEscolha: listItemDropDown});
+          this.removerRepositorioParaMesmaChave(field.name);
+          this.repositoriosOpcoes.push({chave: field.name, itemsDisponiveisEscolha: listItemDropDown});
         });
       });
     }
@@ -211,8 +215,20 @@ export class MagicFormComponent implements OnInit {
       .then((items: Array<IdentificavelENomeavel<any>>) => {
         const listItemDropDown = UtilsComponentsPrime
           .toListItemDropDown(items, (item) => item, (item: IdentificavelENomeavel<any>) => item.getNome());
-        this.repositoriosOpcoesTiposMedatadata.push({ metadataClass, itemsDisponiveisEscolha: listItemDropDown });
+
+        this.removerRepositorioParaMesmaChave(metadataClass);
+        this.repositoriosOpcoes.push({ chave: metadataClass, itemsDisponiveisEscolha: listItemDropDown });
       });
+  }
+
+  private removerRepositorioParaMesmaChave(chave: any) {
+    const indiceDeRepositorioIgualNaLista = UtilsArray
+      .obterIndiceDoObjetoNaListaPorFuncaoDeComparacao(this.repositoriosOpcoes, (item: RepositorioOpcoes) => {
+        return item.chave === chave;
+      });
+    if (indiceDeRepositorioIgualNaLista !== -1) {
+      this.repositoriosOpcoes.splice(indiceDeRepositorioIgualNaLista, 1);
+    }
   }
 
   seCampoIsDeTipoMapeadoNoMetadata(field: Field): boolean {
@@ -266,16 +282,17 @@ export class MagicFormComponent implements OnInit {
     return MetadataUtils.get(this.repositoryMetadata).getClassInMetadataThatRepresentsTypeOfField(field);
   }
 
-  obterOpcoesDisponiveisSelecao(metadataClass: MetadataClass): Array<ItemDropDown> {
-    const repositoriosEncontrados = this.repositoriosOpcoesTiposMedatadata.filter((repositorio: RepositorioOpcoesTiposMedatadata) => {
-      return repositorio.metadataClass === metadataClass;
+  obterOpcoesDisponiveisSelecao(chave: MetadataClass | string): Array<ItemDropDown> {
+    const repositoriosEncontrados = this.repositoriosOpcoes.filter((repositorio: RepositorioOpcoes) => {
+      return repositorio.chave === chave;
     });
     if (!this.flagRepositoriosJaCarregados
     && (repositoriosEncontrados.length === 0
     || repositoriosEncontrados.length > 1)) {
       return [];
     } else if (repositoriosEncontrados.length === 0) {
-      throw new Error('Houve falha na busca por um repositório!');
+      return null;
+      // throw new Error('Houve falha na busca por um repositório!');
     } else if (repositoriosEncontrados.length > 1) {
       throw new Error('Mais de um repositório foi encontrado na busca por repositórios!');
     }
@@ -283,22 +300,22 @@ export class MagicFormComponent implements OnInit {
     return repositoriosEncontrados[0].itemsDisponiveisEscolha;
   }
 
-  obterOpcoesDisponiveisSelecaoByNameField(nameField: string): Array<ItemDropDown> {
-    const repositoriosEncontrados = this.repositoriosOpcoesByField.filter((repositorio: RepositorioOpcoesByField) => {
-      return repositorio.nameField === nameField;
-    });
-    if (!this.flagRepositoriosJaCarregados
-    && (repositoriosEncontrados.length === 0
-    || repositoriosEncontrados.length > 1)) {
-      return [];
-    } else if (repositoriosEncontrados.length === 0) {
-      throw new Error('Houve falha na busca por um repositório!');
-    } else if (repositoriosEncontrados.length > 1) {
-      throw new Error('Mais de um repositório foi encontrado na busca por repositórios!');
-    }
+  // obterOpcoesDisponiveisSelecaoByNameField(nameField: string): Array<ItemDropDown> {
+  //   const repositoriosEncontrados = this.repositoriosOpcoes.filter((repositorio: RepositorioOpcoes) => {
+  //     return repositorio.chave === nameField;
+  //   });
+  //   if (!this.flagRepositoriosJaCarregados
+  //   && (repositoriosEncontrados.length === 0
+  //   || repositoriosEncontrados.length > 1)) {
+  //     return [];
+  //   } else if (repositoriosEncontrados.length === 0) {
+  //     throw new Error('Houve falha na busca por um repositório!');
+  //   } else if (repositoriosEncontrados.length > 1) {
+  //     throw new Error('Mais de um repositório foi encontrado na busca por repositórios!');
+  //   }
 
-    return repositoriosEncontrados[0].itemsDisponiveisEscolha;
-  }
+  //   return repositoriosEncontrados[0].itemsDisponiveisEscolha;
+  // }
 
   salvar(formGroup: FormGroup) {
     if (this.objectForm) {
@@ -324,11 +341,18 @@ export class MagicFormComponent implements OnInit {
     return MetadataUtils.get(repositoryMetadata).ifFieldHasDecorator(field, Metadata.Decorators.DropDown);
   }
 
+  ifFieldHasAnnotation(field: Field, decorator: Decorator, repositoryMetadata: RepositoryMetadata): boolean {
+    const decoratorOccur = MetadataUtils.get(repositoryMetadata).getDecoratorOccurOfField(field, decorator);
+    return decoratorOccur !== null;
+  }
+
   ifSimpleField(field: Field, repositoryMetadata: RepositoryMetadata): boolean {
     return !this.seCampoIsDeTipoMapeadoNoMetadata(field)
     && !this.ifFieldIsArray(field)
     && !this.ifFieldIsBigText(field)
-    && !this.ifFieldHasAnnotationDropDown(field, this.repositoryMetadata);
+    && !this.ifFieldHasAnnotationDropDown(field, this.repositoryMetadata)
+    && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.Money, repositoryMetadata)
+    && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.OnlyInt, repositoryMetadata);
   }
 
   private fecharModal() {
@@ -341,14 +365,22 @@ export class MagicFormComponent implements OnInit {
     const metadataUtils = MetadataUtils.get(this.repositoryMetadata);
     let retorno = false;
     const arrayOfFieldsQueAsAnotacoesDesteDependem = metadataUtils.getArrayOfFieldsQueAsAnotacoesDesteDependem(field);
-    if (arrayOfFieldsQueAsAnotacoesDesteDependem) {
+    const objetoFormulario = this.obterObjetoPreenchidoPeloFormulario();
+    if (arrayOfFieldsQueAsAnotacoesDesteDependem && objetoFormulario) {
       arrayOfFieldsQueAsAnotacoesDesteDependem.forEach((nomePropriedade: string) => {
-        if (UtilsObjeto.obterValorDeUmaPropriedadeNoObjeto(this.objectForm, nomePropriedade) === null) {
+        const valorPropriedade = UtilsObjeto
+        .obterValorDeUmaPropriedadeNoObjeto(
+          objetoFormulario,
+          nomePropriedade);
+        if (valorPropriedade === null || valorPropriedade === undefined) {
           retorno = true;
         }
       });
     }
-    return retorno;
+    return objetoFormulario ? retorno : true;
   }
 
+  private obterObjetoPreenchidoPeloFormulario(): any {
+    return this.edicaoForm ? this.edicaoForm.value : null;
+  }
 }

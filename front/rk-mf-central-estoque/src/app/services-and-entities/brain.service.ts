@@ -88,7 +88,7 @@ export class BrainService {
   }
 
   private obterMapaComValoresElExpressionDoTextoESemPromises(elExpression: string, objeto?: any): Promise<Array<MapeamentoElExpression>> {
-    const regexpElExpression = /[$][{](.+)[}]/g;
+    const regexpElExpression = /[$][{](((?![}]).)+)[}]/g;
     let match = null;
     const promises = new Array<Promise<any>>();
     const mapeamentosElInner = new Array<MapeamentoElExpression>();
@@ -141,10 +141,7 @@ export class BrainService {
 
   private obterValorThis(elExpression: string, objeto: any) {
     let retornoThis = null;
-    if (this.ifElWithThis(elExpression)) {
-      if (objeto === null) {
-        throw new Error('El expression com this, mas objeto não foi informado');
-      }
+    if (this.ifElWithThis(elExpression) && objeto !== null && objeto !== undefined) {
       const elExpressionSplitted = elExpression.split('.');
       // tslint:disable-next-line:prefer-for-of
       for (let index = 0; index < elExpressionSplitted.length; index++) {

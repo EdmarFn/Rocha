@@ -20,7 +20,7 @@ decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
 id: {
 name: 'id', 
 type: 'number', 
-decorators: []
+decorators: [{name: 'DisabledToEdit', declaration: '@DisabledToEdit()', arguments: []}]
 }, 
 title: {
 name: 'title', 
@@ -35,27 +35,12 @@ decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUr
 price: {
 name: 'price', 
 type: 'number', 
-decorators: []
-}, 
-currency_id: {
-name: 'currency_id', 
-type: 'string', 
-decorators: []
+decorators: [{name: 'Money', declaration: '@Money()', arguments: []}]
 }, 
 available_quantity: {
 name: 'available_quantity', 
 type: 'number', 
-decorators: []
-}, 
-buying_mode: {
-name: 'buying_mode', 
-type: 'string', 
-decorators: []
-}, 
-condition: {
-name: 'condition', 
-type: 'string', 
-decorators: []
+decorators: [{name: 'OnlyInt', declaration: '@OnlyInt()', arguments: []}]
 }, 
 listing_type_id: {
 name: 'listing_type_id', 
@@ -65,17 +50,7 @@ decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUr
 descricao: {
 name: 'descricao', 
 type: 'string', 
-decorators: []
-}, 
-video_id: {
-name: 'video_id', 
-type: 'string', 
-decorators: []
-}, 
-warranty: {
-name: 'warranty', 
-type: 'string', 
-decorators: []
+decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
 }, 
 imagensUrls: {
 name: 'imagensUrls', 
@@ -150,9 +125,13 @@ decorators: []
 };
 static Decorators = {
 BigText: {name: 'BigText', relativePath: '\\src\\commons\\metadata-generator\\annotations\\big-text.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
+,DisabledToEdit: {name: 'DisabledToEdit', relativePath: '\\src\\commons\\metadata-generator\\annotations\\disabled-to-edit.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,DropDown: {name: 'DropDown', relativePath: '\\src\\commons\\metadata-generator\\annotations\\dropdown.ts', declarationParameters: 'config: ConfigDropDown' , parameters: {config: {name:'config',type:'ConfigDropDown',optional:false,index:0}}}
 ,GenerateMetadata: {name: 'GenerateMetadata', relativePath: '\\src\\commons\\metadata-generator\\annotations\\generate-metadata.ts', declarationParameters: '' , parameters: {}}
+,HiddenIfNull: {name: 'HiddenIfNull', relativePath: '\\src\\commons\\metadata-generator\\annotations\\hidden-if-null.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,Id: {name: 'Id', relativePath: '\\src\\commons\\metadata-generator\\annotations\\id.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
+,Money: {name: 'Money', relativePath: '\\src\\commons\\metadata-generator\\annotations\\money.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
+,OnlyInt: {name: 'OnlyInt', relativePath: '\\src\\commons\\metadata-generator\\annotations\\only-int.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 
 }
 }

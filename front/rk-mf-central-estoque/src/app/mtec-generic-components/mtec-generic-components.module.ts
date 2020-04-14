@@ -13,9 +13,17 @@ import { DropdownModule } from 'primeng/primeng';
 import {InputTextareaModule} from 'primeng/inputtextarea';
 import { MagicCrudPrimitiveTypeComponent } from './magic-crud-primitive-type/magic-crud-primitive-type.component';
 import { MagicFormPrimitiveTypeComponent } from './magic-form-primitive-type/magic-form-primitive-type.component';
+import { CurrencyMaskModule } from 'ng2-currency-mask';
+import {KeyFilterModule} from 'primeng/keyfilter';
+import { DisableControlDirective } from './directives/disable-control.directive';
 
 @NgModule({
-  declarations: [MagicCrudComponent, MagicFormComponent, MagicCrudPrimitiveTypeComponent, MagicFormPrimitiveTypeComponent],
+  declarations: [
+    MagicCrudComponent,
+    MagicFormComponent,
+    MagicCrudPrimitiveTypeComponent,
+    MagicFormPrimitiveTypeComponent,
+    DisableControlDirective],
   imports: [
     CommonModule,
     SimpleTableGenericModule,
@@ -28,6 +36,8 @@ import { MagicFormPrimitiveTypeComponent } from './magic-form-primitive-type/mag
     InputTextModule,
     DropdownModule,
     InputTextareaModule,
+    KeyFilterModule,
+    CurrencyMaskModule
   ],
   exports: [MagicCrudComponent, MagicFormComponent]
 })

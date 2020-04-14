@@ -12,12 +12,14 @@ import javax.persistence.Id;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 
+import br.com.magmatecnologia.entities.interfaces.EntidadeVinculavelAEstabelecimento;
+import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import lombok.Data;
 
 @Data
 @Entity
 @Table
-public class AnuncioProduto {
+public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente implements EntidadeVinculavelAEstabelecimento{
 
 	@Column(name = "idMl")
 	private String id;
@@ -30,8 +32,8 @@ public class AnuncioProduto {
 	private Double price;
 	private String currency_id = "BRL";
 	private Long available_quantity;
-	private String buying_mode;
-	private String condition;
+	private String buying_mode = "buy_it_now";
+	private String condition = "new";
 
 	// TipoPublicacaoMLVO
 	private String listing_type_id;
@@ -45,24 +47,11 @@ public class AnuncioProduto {
 	private String descricao;
 	private String video_id;
 	private String warranty;
-//	private ArrayList<Object> tags = new ArrayList<Object>();
-//	private ArrayList<Object> attributes = new ArrayList<Object>();
-//	private ArrayList<Object> sale_terms = new ArrayList<Object>();
 	@Transient
 	private ArrayList<PictureItemMLVO> pictures = new ArrayList<PictureItemMLVO>();
-//	    @CollectionTable(name = "my_list", joinColumns = @JoinColumn(name = "id"))
 	@ElementCollection // 1
 	private List<String> imagensUrls = new ArrayList<String>();
 
-//	public void setDescricao(String descricao) {
-//		this.description = new DescriptionItemMLVO(descricao);
-//		this.descricao = descricao;
-//	}
-//	
-//	public void setTipoPublicacaoMLVO(TipoPublicacaoMLVO tipoPublicacaoMLVO) {
-//		this.setListing_type_id(tipoPublicacaoMLVO.getId());
-//		this.tipoPublicacaoMLVO = tipoPublicacaoMLVO;
-//	}
 
 	public String getListing_type_id() {
 		if (this.getTipoPublicacaoMLVO() == null) {
