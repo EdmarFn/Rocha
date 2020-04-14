@@ -14,7 +14,7 @@ Start-Process ng 'serve --port 4201 --base-href /RK-MF-CENTRAL-ESTOQUE/ & pause'
 curl.exe -X POST 'rocksoft.hopto.org:8091/job/DEPLOY%20-%20all/buildWithParameters?PROJECT_NAME=RkMfMaster' --user root:ed020893
 
 #registrar rk-mf-central-estoque fake no eureka
-curl.exe -X POST 'rocksoft.hopto.org:8091/job/EUREKA%20-%20register%20fake/buildWithParameters?PROJECT_NAME=RK-MF-CENTRAL-ESTOQUE&HOST_NAME=127.0.0.1&HOST_PORT=4201' --user root:ed020893
+curl.exe -X POST 'rocksoft.hopto.org:8091/job/EUREKA%20-%20register%20fake/buildWithParameters?PROJECT_NAME=RK-MF-CENTRAL-ESTOQUE&HOST_NAME=localhost&HOST_PORT=4201' --user root:ed020893
 
 code -n C:/Desenvolvimento/Projetos/Java/rocha/front/rk-mf-central-estoque
 

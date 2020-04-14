@@ -12,7 +12,7 @@
           autofocus></textarea>
 
       <p-dropdown *ngIf="seCampoIsDeTipoMapeadoNoMetadata(field)" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecao(obterMetadataDoTipoDoCampo(field))"></p-dropdown>
-      <p-dropdown *ngIf="ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata())" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecaoByNameField(field.name)"></p-dropdown>
+      <p-dropdown *ngIf="ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata()) && !seFieldDependeDeOutroAindaNulo(field)" (onChange)="onChangePropertyNecessairilyToOther(obterRepositoryMetadata(),obterMetadataClass(), $event)" formControlName="{{field.name}}" filter="true" placeholder="Selecione" name="{{field.name}}" [options]="obterOpcoesDisponiveisSelecaoByNameField(field.name)"></p-dropdown>
       <mtec-magic-crud *ngIf="ifFieldIsArray(field) && !ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [metadataClass]="getMetadataClassOfGenericTypeInField(field)"></mtec-magic-crud>
       <mtec-magic-crud-primitive-type *ngIf="ifFieldIsArray(field) && ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [primitiveType]="toGenericTypeOfArrayField(field)"></mtec-magic-crud-primitive-type>
       <div class="p-col">

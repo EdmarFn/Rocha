@@ -24,6 +24,8 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   // tslint:disable-next-line:variable-name
   buying_mode: string;
   condition: string;
+  // tslint:disable-next-line:max-line-length
+  @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   // tslint:disable-next-line:variable-name
   listing_type_id: string;
   descricao: string;

@@ -79,15 +79,15 @@ export class BrainService {
     return this.injector.get(classe);
   }
 
-  interpretarTextoComElExpression(elExpression: string): Promise<string> {
-    let retorno = elExpression;  
-    return this.obterMapaComValoresElExpressionDoTextoESemPromises(elExpression).then(mapeamentos => {
+  interpretarTextoComElExpression(elExpression: string, objeto?: any): Promise<string> {
+    let retorno = elExpression;
+    return this.obterMapaComValoresElExpressionDoTextoESemPromises(elExpression, objeto).then(mapeamentos => {
       retorno = this.interpretarTextoComElExpressionComMapaSemPromises(mapeamentos, retorno);
       return retorno;
     });
   }
 
-  private obterMapaComValoresElExpressionDoTextoESemPromises(elExpression: string): Promise<Array<MapeamentoElExpression>> {
+  private obterMapaComValoresElExpressionDoTextoESemPromises(elExpression: string, objeto?: any): Promise<Array<MapeamentoElExpression>> {
     const regexpElExpression = /[$][{](.+)[}]/g;
     let match = null;
     const promises = new Array<Promise<any>>();
@@ -97,7 +97,7 @@ export class BrainService {
     while ((match = regexpElExpression.exec(elExpression)) !== null) {
       // retorno = retorno + elExpression.substring(inicioString, match.index);
       const conteudoElExpression = match[1];
-      const valorElExpression = this.obterValorElExpression(conteudoElExpression);
+      const valorElExpression = this.obterValorElExpression(conteudoElExpression, objeto);
       if (valorElExpression
         && valorElExpression.constructor
         && (valorElExpression.constructor.name === 'Promise' || valorElExpression.constructor.name === 'ZoneAwarePromise')) {
@@ -124,14 +124,43 @@ export class BrainService {
     return promiseRetorno;
   }
 
-  private obterValorElExpression(elExpression: string): any {
+  private obterValorElExpression(elExpression: string, objeto?: any): any {
     let retorno = null;
-    this.mapeamentosElExpression.forEach((mapeamento: MapeamentoElExpression) => {
-      if (mapeamento.name === elExpression) {
-        retorno = mapeamento.value;
-      }
-    });
+    if (this.ifElWithThis(elExpression)) {
+      const retornoThis = this.obterValorThis(elExpression, objeto);
+      retorno = retornoThis;
+    } else {
+      this.mapeamentosElExpression.forEach((mapeamento: MapeamentoElExpression) => {
+        if (mapeamento.name === elExpression) {
+          retorno = mapeamento.value;
+        }
+      });
+    }
     return retorno;
+  }
+
+  private obterValorThis(elExpression: string, objeto: any) {
+    let retornoThis = null;
+    if (this.ifElWithThis(elExpression)) {
+      if (objeto === null) {
+        throw new Error('El expression com this, mas objeto não foi informado');
+      }
+      const elExpressionSplitted = elExpression.split('.');
+      // tslint:disable-next-line:prefer-for-of
+      for (let index = 0; index < elExpressionSplitted.length; index++) {
+        const chunckEl: string = elExpressionSplitted[index].trim();
+        if (index === 0) {
+          retornoThis = objeto;
+        } else {
+          retornoThis = retornoThis[chunckEl];
+        }
+      }
+    }
+    return retornoThis;
+  }
+
+  private ifElWithThis(elExpression: string) {
+    return elExpression.indexOf('#this') === 0;
   }
 
   getMapeamentosElExpression() {

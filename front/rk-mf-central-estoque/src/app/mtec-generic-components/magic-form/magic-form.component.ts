@@ -89,6 +89,23 @@ export class MagicFormComponent implements OnInit {
     return MetadataUtils.get(repositoryMetadata).getFieldsAsArray(metadataClass);
   }
 
+  onChangePropertyNecessairilyToOther(repositoryMetadata: RepositoryMetadata, metadataClass: MetadataClass, event?: any) {
+    this.obterFieldsDependentes(repositoryMetadata, metadataClass).forEach((field: Field) => {
+      this.adicionarRepositorioByFieldParaSelecao(field);
+    });
+  }
+
+  obterFieldsDependentes(repositoryMetadata: RepositoryMetadata, metadataClass: MetadataClass) {
+    const allFields = this.obterFieldsDaMetadataClass(repositoryMetadata, metadataClass);
+    const retorno = new Array<Field>();
+    allFields.forEach((field: Field) => {
+      if (MetadataUtils.get(repositoryMetadata).ifFieldTemAnotacaoReferenciandoValorDeOutroField(field)) {
+        retorno.push(field);
+      }
+    });
+    return retorno;
+  }
+
   private construirForm(repositoryMetadata: RepositoryMetadata, metadataClass: MetadataClass, objectForm: any): FormGroup {
     const fields: Field[] = this.obterFieldsDaMetadataClass(repositoryMetadata, metadataClass);
     const objetoToParameterGroup = {};
@@ -134,9 +151,17 @@ export class MagicFormComponent implements OnInit {
 
     return this.formBuilder.group(objetoToParameterGroup);
   }
+
   adicionarRepositorioByFieldParaSelecao(field: Field) {
     const repositorioMetadata = this.repositoryMetadata;
-    if (this.ifFieldHasAnnotationDropDown(field, repositorioMetadata)) {
+
+    const arrayOfFieldsQueAsAnotacoesDesteDependem = MetadataUtils
+    .get(this.repositoryMetadata)
+    .getArrayOfFieldsQueAsAnotacoesDesteDependem(field);
+
+    if (this.ifFieldHasAnnotationDropDown(field, repositorioMetadata)
+    && (arrayOfFieldsQueAsAnotacoesDesteDependem.length === 0
+      || !this.seFieldDependeDeOutroAindaNulo(field))) {
       const configDropDown: ConfigDropDown = MetadataUtils.get(repositorioMetadata)
       .getArgumentOfAnnotation(field,
                               Metadata.Decorators.DropDown,
@@ -147,7 +172,7 @@ export class MagicFormComponent implements OnInit {
                         Annotation: ${Metadata.Decorators.DropDown.name};
                         Casse: ${this.metadataClass.name}`);
       }
-      this.brainService.interpretarTextoComElExpression(configDropDown.uriToGetList).then((uriToGetList: string) => {
+      this.brainService.interpretarTextoComElExpression(configDropDown.uriToGetList, this.objectForm).then((uriToGetList: string) => {
         this.httpClient.get(uriToGetList).toPromise().then((listaRetorno: Array<any>) => {
           const listItemDropDown = UtilsComponentsPrime
           .toListItemDropDown(listaRetorno, (itemLista) => {
@@ -170,7 +195,6 @@ export class MagicFormComponent implements OnInit {
       });
     }
   }
-
 
   private adicionarRepositorioDeOpcoesParaSelecao(field: Field, metadataClass: MetadataClass): Promise<any> {
     const metadataUtils = MetadataUtils.get(this.repositoryMetadata);
@@ -312,4 +336,19 @@ export class MagicFormComponent implements OnInit {
       this.ref.close(this.objectForm);
     }
   }
+
+  seFieldDependeDeOutroAindaNulo(field: Field): boolean {
+    const metadataUtils = MetadataUtils.get(this.repositoryMetadata);
+    let retorno = false;
+    const arrayOfFieldsQueAsAnotacoesDesteDependem = metadataUtils.getArrayOfFieldsQueAsAnotacoesDesteDependem(field);
+    if (arrayOfFieldsQueAsAnotacoesDesteDependem) {
+      arrayOfFieldsQueAsAnotacoesDesteDependem.forEach((nomePropriedade: string) => {
+        if (UtilsObjeto.obterValorDeUmaPropriedadeNoObjeto(this.objectForm, nomePropriedade) === null) {
+          retorno = true;
+        }
+      });
+    }
+    return retorno;
+  }
+
 }

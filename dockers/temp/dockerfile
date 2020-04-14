@@ -131,7 +131,8 @@ RUN cp ./rock/scripts/deployRkMsCentralUsuarios.sh /etc/service/RkMsCentralUsuar
 RUN mkdir /etc/service/RkZuulServer
 RUN cp ./rock/scripts/deployRkZuulServer.sh /etc/service/RkZuulServer/run
 
-
+RUN chmod 7777 test.sh /rock/scripts/eureka/sendHeartBeat.sh
+RUN chmod 7777 test.sh /rock/scripts/eureka/agendarRenewPeriodico.sh
 
 # RUN rc-service nginx start
 # ENTRYPOINT ["./updateAndRedeploy.sh"]w
