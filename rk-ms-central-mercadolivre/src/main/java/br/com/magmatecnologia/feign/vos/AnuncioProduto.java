@@ -6,6 +6,7 @@ import java.util.List;
 import javax.persistence.Column;
 import javax.persistence.ElementCollection;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -28,6 +29,9 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 	@Column(name = "id")
 	@GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private Long idRK;
+	private String category_id_root;
+	private String category_after_root;
+	private String category_next_leaf;
 	private String category_id;
 	private Double price;
 	private String currency_id = "BRL";
@@ -49,10 +53,9 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 	private String warranty;
 	@Transient
 	private ArrayList<PictureItemMLVO> pictures = new ArrayList<PictureItemMLVO>();
-	@ElementCollection // 1
+	@ElementCollection(fetch = FetchType.EAGER) // 1
 	private List<String> imagensUrls = new ArrayList<String>();
-
-
+	
 	public String getListing_type_id() {
 		if (this.getTipoPublicacaoMLVO() == null) {
 			return null;

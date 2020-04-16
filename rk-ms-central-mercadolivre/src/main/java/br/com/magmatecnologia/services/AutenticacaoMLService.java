@@ -26,7 +26,7 @@ public class AutenticacaoMLService {
 	
 	@Autowired
 	private DadosAutenticacaoMLService dadosAutenticacaoMLService;
-
+	
 	@Autowired
 	private DadosAutenticacaoSistema dadosAutenticacaoSistema;
 	
@@ -38,8 +38,10 @@ public class AutenticacaoMLService {
 		DefaultApi api = new DefaultApi(new ApiClient(), dadosAutenticacaoSistema.getClientId(),
 				dadosAutenticacaoSistema.getSecretKey());
 		AccessToken accessToken = obterUltimoAccessToken(idEstabelecimento);
-		if(accessToken == null || !accessToken.isVigente()) {
+		if(accessToken == null) {
 			accessToken = gerarNovoAccessToken(dadosAutenticacao, api);
+		} else if(!accessToken.isVigente()) {
+			accessToken = renovarAccessToken(accessToken, api);
 		}
 		
 		return accessToken;
@@ -48,10 +50,22 @@ public class AutenticacaoMLService {
 	private AccessToken gerarNovoAccessToken(DadosAutenticacaoML dadosAutenticacao, DefaultApi api)
 			throws ApiException {
 		LocalDateTime instanteGeracao = LocalDateTime.now();
-		io.swagger.client.model.AccessToken response = api.authorize(dadosAutenticacao.getToken(), dadosAutenticacaoSistema.getRedirectUri());
+		String accessToken = dadosAutenticacao.getToken();
+		io.swagger.client.model.AccessToken response = api.authorize(accessToken, dadosAutenticacaoSistema.getRedirectUri());
 		
 		AccessToken accessTokenNew = AccessToken.cast(response);
 		accessTokenNew.setInstanteGeracao(instanteGeracao);
+		accessTokenNew.setIdEstabelecimento(dadosAutenticacao.getIdEstabelecimento());
+		return accessTokenRepository.save(accessTokenNew);
+	}
+	
+	private AccessToken renovarAccessToken(AccessToken accessToken, DefaultApi api)
+			throws ApiException {
+		LocalDateTime instanteGeracao = LocalDateTime.now();
+		RefreshToken refreshAccessTokenObject = api.refreshAccessToken(accessToken.getAccess_token());
+		AccessToken accessTokenNew = AccessToken.cast(refreshAccessTokenObject);
+		accessTokenNew.setInstanteGeracao(instanteGeracao);
+		accessTokenNew.setIdEstabelecimento(accessToken.getIdEstabelecimento());
 		return accessTokenRepository.save(accessTokenNew);
 	}
 	

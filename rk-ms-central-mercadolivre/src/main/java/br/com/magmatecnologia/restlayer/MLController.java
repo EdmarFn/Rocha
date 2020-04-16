@@ -33,7 +33,13 @@ public class MLController {
 	@GetMapping(path = "/ml/categoriasRaiz")
 	public List<CategoriaMLVO> listRootCategories(HttpServletResponse httpServletResponse) throws ApiException {
 		return categoriasMLClient.listRootCategories();
-	}	
+	}
+	
+	@GetMapping(path = "/ml/categorias/{category_id_root}")
+	public List<CategoriaMLVO> listRootCategories(@PathVariable("category_id_root") String category_id) throws ApiException {
+		CategoriaMLVO categorias = categoriasMLClient.findById(category_id);
+		return categorias.getChildren_categories();
+	}
 
 	@ExceptionHandler({ ApiException.class })
 	public void handleException(HttpServletResponse response) {

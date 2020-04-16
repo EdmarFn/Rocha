@@ -34,7 +34,7 @@ public class AccessToken extends EntidadeVinculavelAEstabelecimentoELogicamenteD
 	 private String scope;
 	 private LocalDateTime instanteGeracao = LocalDateTime.now();
 	 
-	 public static AccessToken cast(io.swagger.client.model.AccessToken accessToken) {
+	 public static AccessToken cast(Object accessToken) {
 			Mapper mapper = new DozerBeanMapper();
 			AccessToken accessTokenReturn =  
 	            mapper.map(accessToken, AccessToken.class);
@@ -51,6 +51,6 @@ public class AccessToken extends EntidadeVinculavelAEstabelecimentoELogicamenteD
 	 
 	 public Boolean isVigente() {
 		 int tempoDeSobraParaExecucaoDoProcessamento = 3;
-		 return instanteGeracao.plus(expires_in, ChronoUnit.MILLIS).isAfter(LocalDateTime.now().plus(tempoDeSobraParaExecucaoDoProcessamento, ChronoUnit.MINUTES));
+		 return instanteGeracao.plus(expires_in, ChronoUnit.SECONDS).isAfter(LocalDateTime.now().plus(tempoDeSobraParaExecucaoDoProcessamento, ChronoUnit.MINUTES));
 	 }
 }

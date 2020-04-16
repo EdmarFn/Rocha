@@ -19,10 +19,19 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   id: number;
   title: string;
   // tslint:disable-next-line:max-line-length
+
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categoriasRaiz', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   // tslint:disable-next-line:variable-name
+  category_id_root: string;
+
+  @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id_root}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
+  // tslint:disable-next-line:variable-name
+  category_after_root: string;
+
+  @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_after_root}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
+  // tslint:disable-next-line:variable-name
   category_id: string;
-  
+
   @Money()
   price: number;
   // tslint:disable-next-line:variable-name
@@ -38,14 +47,14 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   descricao: string;
 // tslint:disable-next-line:variable-name
 
-  imagensUrls: Array<string>;
+  imagensUrls: Array<string> = new Array<string>();
 
   getNome(): string {
       return this.title;
   }
 
   getId(): number {
-    return this.id;
+    return this.idRK;
   }
 }
 

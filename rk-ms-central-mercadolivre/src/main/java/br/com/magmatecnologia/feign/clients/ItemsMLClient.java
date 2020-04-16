@@ -6,12 +6,14 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import br.com.magmatecnologia.feign.vos.AnuncioProduto;
-import feign.Response;
+import br.com.magmatecnologia.exceptions.IntegrationMLException;
+import br.com.magmatecnologia.feign.vos.AnuncioProdutoVO;
+import br.com.magmatecnologia.feign.vos.DadosProdutoAnunciadoVO;
 
 @FeignClient(name="itemsMLClient", url = "https://api.mercadolibre.com/items")
 public interface ItemsMLClient {
 	 	@PostMapping("")
 	 	@Produces(value = "application/json")
-	    public Response publicarAnuncio(AnuncioProduto itemMLVO, @RequestParam("access_token") String access_token);
+	    public DadosProdutoAnunciadoVO publicarAnuncio(AnuncioProdutoVO anuncioProdutoVO, @RequestParam("access_token") String access_token) throws IntegrationMLException;
+
 }

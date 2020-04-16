@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.magmatecnologia.RkMsCentralMercadolivreApplication.MyRunner;
 import br.com.magmatecnologia.configuration.DadosRequisicao;
 import br.com.magmatecnologia.entities.DadosAutenticacaoML;
 import br.com.magmatecnologia.repositories.DadosAutenticacaoMLRepository;
@@ -33,6 +34,9 @@ public class AutenticacaoController {
 	
 	@Autowired
 	private DadosRequisicao dadosRequisicao;
+	
+	@Autowired
+	private MyRunner myRunner;
 
 	@GetMapping(path = "/urlAutenticacao")
 	public UrlAutenticacao method(HttpServletResponse httpServletResponse) throws ApiException {
@@ -51,6 +55,11 @@ public class AutenticacaoController {
 				.save(dadosAutenticacao);
 	}
 	
+	@GetMapping(path = "/ml/test")
+	public void method() throws Exception {
+		myRunner.run();
+	}
+	
 	@PostMapping(path = "/dadosAutenticacao")
 	public void salvarDadosAutenticacao(@RequestBody DadosAutenticacaoML dadosAutenticacaoML) throws ApiException {
 //		if(codigo == null || codigo.equals("")) {
@@ -63,6 +72,7 @@ public class AutenticacaoController {
 		}
 		dadosAutenticacaoMLRepository
 				.save(dadosAutenticacaoML);
+		autenticacaoMLService.obterAccessToken(dadosAutenticacaoML.getIdEstabelecimento());
 	}
 	
 	@SuppressWarnings("rawtypes")
