@@ -1,6 +1,6 @@
 <div class="p-grid" [formGroup]="edicaoForm">
   <ng-container  *ngFor="let field of obterFieldsDaMetadataClass(obterRepositoryMetadata(),obterMetadataClass()); let i = index">
-    <div [hidden]="ifFieldIsId(field) || seFieldDependeDeOutroAindaNulo(field)" class="p-col-4">
+    <div [hidden]="ifFieldIsId(field) || seFieldDependeDeOutroAindaNulo(field) || (ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.HiddenIfNullOrEmpty, obterRepositoryMetadata()) && seValorDoFieldEstaNuloNoForm(field))" class="p-col-4">
       <input  *ngIf="ifSimpleField(field, obterRepositoryMetadata())" pInputText type="text" name="{{field.name}}" [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
           formControlName="{{field.name}}"
           placeholder="{{field.name}}"
@@ -15,6 +15,7 @@
 
           <textarea [rows]="5" style="width: 100%;" autoResize="true" *ngIf="ifFieldIsBigText(field)" pInputTextarea type="text" name="{{field.name}}"
           formControlName="{{field.name}}"
+          [disableControl]="ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.DisabledToEdit, obterRepositoryMetadata())"
           placeholder="{{field.name}}"
           autofocus></textarea>
 

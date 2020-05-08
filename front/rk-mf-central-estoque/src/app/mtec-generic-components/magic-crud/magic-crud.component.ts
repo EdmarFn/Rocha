@@ -17,6 +17,7 @@ import { Field } from 'src/commons/metadata-generator/field';
 import { Cacheador } from 'src/commons/classes/core/cacheador';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 import { RepositoryMetadata } from 'src/commons/metadata-generator/repository-metadata';
+import { NotShowInList } from '../../../commons/metadata-generator/annotations/not-show-in-list';
 
 
 interface TypeCache {objeto: ObjetoSpringDataRestIdentificavelENomeavel<any>; promiseGetPropertyViaHateoas: Promise<string>; }
@@ -135,6 +136,7 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
     if (!this.repositoryMetadata) {
       throw new Error('Favor informar o repositoryMetadata');
     }
+    this.carregarFieldsToNotShowByAnnotation();
 
     this.verificarInputsObrigatorios();
 
@@ -143,6 +145,29 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
     const fieldsToShow = this.carregarFieldsToShow(this.getMetadataClass());
     this.fieldsToShow = fieldsToShow;
     this.carregarConfiguracoesColunas(this.getMetadataClass(), fieldsToShow, service);
+  }
+
+  private carregarFieldsToNotShowByAnnotation() {
+    const fieldsToNotShowInListByAnnotation = this.obterFieldsComDecoratorNotShowInList();
+    if (!this.fieldsToExcludeToShowInList) {
+      this.fieldsToExcludeToShowInList = new Array<Field>();
+    }
+    this.fieldsToExcludeToShowInList = UtilsArray.pushAll(this.fieldsToExcludeToShowInList, fieldsToNotShowInListByAnnotation);
+  }
+
+  private obterFieldsComDecoratorNotShowInList() {
+    const fieldsToNotShowInList = new Array<Field>();
+    const metadataUtils = MetadataUtils.get(this.getRepositoryMetadata());
+    metadataUtils.getFields(this.metadataClass).forEach((field: Field) => {
+      if (!this.repositoryMetadata.Decorators.NotShowInList) {
+        throw new Error('Decorator "NotShowInList" não foi encontrado');
+      }
+      const decorator = this.repositoryMetadata.Decorators.NotShowInList;
+      if (metadataUtils.ifFieldHasDecorator(field, decorator)) {
+        fieldsToNotShowInList.push(field);
+      }
+    });
+    return fieldsToNotShowInList;
   }
 
   verificarInputsObrigatorios() {

@@ -1,6 +1,7 @@
 package br.com.magmatecnologia.services;
 
 import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.beanutils.BeanUtils;
@@ -20,9 +21,6 @@ import io.swagger.client.ApiException;
 @Service
 public class MLService {
 	
-//	@Autowired
-//	private AnuncioProdutoRepository anuncioProdutoRepository;
-	
 	@Autowired
 	private ItemsMLClient itemsMLClient;
 	
@@ -32,7 +30,13 @@ public class MLService {
 	@Autowired
 	private AnuncioProdutoRepository anuncioProdutoRepository;
 	
-	public DadosProdutoAnunciadoVO anunciar(AnuncioProduto anuncioProduto) throws ApiException, IntegrationMLException {
+	public AnuncioProduto anunciarAndSync(AnuncioProduto anuncioProduto) throws ApiException {
+		anuncioProduto = anunciarAndSync(anuncioProduto);
+		anuncioProdutoRepository.save(anuncioProduto);
+		return anuncioProduto;
+	}
+
+	public AnuncioProduto anunciar(AnuncioProduto anuncioProduto) throws ApiException {
 		Long idEstabelecimento = anuncioProduto.getIdEstabelecimento();
 		AccessToken accessToken = autenticacaoMLService.obterAccessToken(idEstabelecimento);
 		AnuncioProdutoVO anuncioProdutoVO = new AnuncioProdutoVO();
@@ -41,27 +45,28 @@ public class MLService {
 		} catch (IllegalAccessException | InvocationTargetException e1) {
 			e1.printStackTrace();
 		}
-		DadosProdutoAnunciadoVO dados = itemsMLClient.publicarAnuncio(anuncioProdutoVO, accessToken.getAccess_token());
-		anuncioProduto.setId(dados.getId());
-		anuncioProdutoRepository.save(anuncioProduto);
-		return dados;
+		try {
+			DadosProdutoAnunciadoVO dados;
+			dados = itemsMLClient.publicarAnuncio(anuncioProdutoVO, accessToken.getAccess_token());
+			anuncioProduto.setId(dados.getId());
+		} catch (IntegrationMLException e) {
+//			e.printStackTrace();
+			anuncioProduto.setMensagemDeErroNaPublicacao(e.getMessage());
+		}
+		return anuncioProduto;
 	}
 	
-	public void anunciar(List<AnuncioProduto> anunciosProdutos) {
+	public List<AnuncioProduto> anunciar(List<AnuncioProduto> anunciosProdutos) {
+		List<AnuncioProduto> anunciosRetorno = new ArrayList<AnuncioProduto>();
 		anunciosProdutos.forEach(ap -> {
 			try {
-				try {
-					DadosProdutoAnunciadoVO dados = anunciar(ap);
-				} catch (IntegrationMLException e) {
-					String erroRetornoJson = e.getMessage();
-					System.out.println(erroRetornoJson);
-					e.printStackTrace();
-				}
+				anunciosRetorno.add(anunciarAndSync(ap));
 			} catch (ApiException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 		});
+		return anunciosRetorno;
 	}
 	
 	

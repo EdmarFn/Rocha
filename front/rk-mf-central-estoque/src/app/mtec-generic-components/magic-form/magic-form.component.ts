@@ -383,4 +383,10 @@ export class MagicFormComponent implements OnInit {
   private obterObjetoPreenchidoPeloFormulario(): any {
     return this.edicaoForm ? this.edicaoForm.value : null;
   }
+
+  seValorDoFieldEstaNuloNoForm(field: Field): boolean {
+    const valorDoField = this.obterObjetoPreenchidoPeloFormulario()[field.name];
+    return valorDoField === undefined || valorDoField === null || (valorDoField && valorDoField === '');
+  }
+
 }
