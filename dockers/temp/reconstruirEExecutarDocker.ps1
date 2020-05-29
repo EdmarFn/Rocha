@@ -1,4 +1,3 @@
-cd C:\Desenvolvimento\Projetos\Java\rocha\dockers\temp
 docker stop rock-postgres
 docker rm rock-postgres
 docker stop rock-apps
@@ -25,6 +24,6 @@ docker run --name rock-apps -it -d -p 8080:80 -p 8761:8761 -p 8762:8762 -p 8763:
 
 docker stop rock-jenkins
 docker rm rock-jenkins
-docker run --name rock-jenkins -d -it -p 8091:8080 -p 50001:50000 --network rock-network -v C:\Desenvolvimento\Projetos\Java\rocha\dockers\temp\files_jenkins:/var/jenkins_home jenkins/jenkins
+docker run --name rock-jenkins -d -it -p 8091:8080 -p 50001:50000 --env-file ./jenkins/env_variables.txt --network rock-network -v C:\Desenvolvimento\Projetos\Java\rocha\dockers\temp\files_jenkins:/var/jenkins_home jenkins/jenkins:2.205
 
-pause
+echo "subiu dockers do rock"

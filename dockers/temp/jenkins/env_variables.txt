@@ -1,0 +1,1 @@
+JAVA_OPTS="-Dhudson.security.csrf.GlobalCrumbIssuerConfiguration=false -Djenkins.model.Jenkins.crumbIssuerProxyCompatibility=true -Dhudson.security.csrf.requestfield=null"
