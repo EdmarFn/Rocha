@@ -1,3 +1,4 @@
+import { VariavelEOperacaoService } from './services/variavel-e-operacao.service';
 import { forkJoin } from 'rxjs';
 import { AnuncioProdutoService } from './services/anuncio-produto.service';
 import { AnuncioProduto } from './entities/anuncio-produto';
@@ -22,6 +23,7 @@ class MapeamentosUtils {
       {metadataClass: Metadata.Classes.ClasseProduto, service: ClassesProdutoService},
       {metadataClass: Metadata.Classes.Entrada, service: EntradaService},
       {metadataClass: Metadata.Classes.GrupoItens, service: GrupoItensService},
+      {metadataClass: Metadata.Classes.VariavelEOperacao, service: VariavelEOperacaoService},
       // ml
       {metadataClass: Metadata.Classes.AnuncioProduto, service: AnuncioProdutoService});
     return mapeamentos;

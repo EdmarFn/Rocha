@@ -8,4 +8,9 @@ public class ClasseProdutoQuantidadeController {
 //	public List<ClasseProdutoEQuantidadeVO> obterListaClasseProdutoPorQuantidade() {
 //		
 //	}
+	
+	
+	
+	
+	
 }

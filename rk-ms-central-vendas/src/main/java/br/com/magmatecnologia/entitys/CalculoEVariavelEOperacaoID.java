@@ -1,5 +1,7 @@
 package br.com.magmatecnologia.entitys;
 
+import java.io.Serializable;
+
 import javax.persistence.Embeddable;
 
 import lombok.Data;
@@ -10,8 +12,13 @@ import lombok.experimental.FieldNameConstants;
 @EqualsAndHashCode(callSuper = false)
 @Data
 @Embeddable
-public class CalculoEVariavelEOperacaoID {
+public class CalculoEVariavelEOperacaoID implements Serializable {
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	private Long idVariavelEOperacao;
 	
 	private Long idCalculo;

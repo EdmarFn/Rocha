@@ -8,15 +8,15 @@ export class ClasseProduto extends ObjetoSpringDataRest implements Identificavel
 
   @Id()
   id: number;
-	nome: string;
-	classeProdutoSuperior: ClasseProduto;
+  nome: string;
+  classeProdutoSuperior: ClasseProduto;
 
   getNome(): string {
     return this.nome;
   }
 
-	getId(): number {
-		return this.id;
+  getId(): number {
+    return this.id;
   }
 
 

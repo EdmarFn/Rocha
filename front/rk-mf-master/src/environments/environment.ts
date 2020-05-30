@@ -9,6 +9,9 @@ export const environment = {
     rkMsCentralUsuarios: {
       nome: 'RK-MS-CENTRAL-USUARIOS'
     },
+    rkMsCentralVendas: {
+      nome: 'RK-MS-CENTRAL-VENDAS'
+    },
     rkMsCentralEstoque: {
       nome: 'RK-MS-CENTRAL-ESTOQUE'
     },

@@ -33,6 +33,6 @@ import { ClassesProdutoComponent } from './classes-produto.component';
     // InputTextModule,
     // DropdownModule
 
-  ],providers: []
+  ], providers: []
 })
 export class ClassesProdutoModule { }

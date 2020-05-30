@@ -11,6 +11,7 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { getDnsWhenLoaded } from 'src/commons/commons-rocha/mfIntegration/getDns';
 import { getUrlRkMsCentralEstoqueWhenLoaded } from 'src/commons/commons-rocha/functions/getUrlRkMsCentralEstoque';
 import { getUrlRkMsCentralMercadoLivreWhenLoaded } from 'src/commons/commons-rocha/functions/getUrlRkMsCentraMercadoLivre';
+import { getUrlRkMsCentralVendasWhenLoaded } from '../commons/commons-rocha/functions/getUrlRkMsCentraVendas';
 
 
 @NgModule({
@@ -27,6 +28,10 @@ import { getUrlRkMsCentralMercadoLivreWhenLoaded } from 'src/commons/commons-roc
 
     { provide: 'promiseUrlCentralEstoque',
     useValue: getUrlRkMsCentralEstoqueWhenLoaded()},
+    // vendas inicio
+    { provide: 'promiseUrlCentralVendas',
+    useValue: getUrlRkMsCentralVendasWhenLoaded()},
+    // vendas fim
     { provide: 'localStorage', useFactory: getLocalStorage },
     { provide: 'getDnsWhenLoaded', useValue: getDnsWhenLoaded},
     { provide: 'getUrlRkMsCentralMercadoLivreWhenLoaded', useValue: getUrlRkMsCentralMercadoLivreWhenLoaded},
@@ -42,5 +47,5 @@ import { getUrlRkMsCentralMercadoLivreWhenLoaded } from 'src/commons/commons-roc
 export class AppModule { }
 
 export function getLocalStorage() {
-  return (typeof window !== "undefined") ? window.localStorage : null;
+  return (typeof window !== 'undefined') ? window.localStorage : null;
 }

@@ -1,10 +1,16 @@
 import {AnuncioProduto} from  'src/app/services-and-entities/entities/anuncio-produto';
 
+import {CalculoEVariavelEOperacao} from  'src/app/services-and-entities/entities/calculo-e-variavel-e-operacao';
+
+import {Calculo} from  'src/app/services-and-entities/entities/calculo';
+
 import {ClasseProduto} from  'src/app/services-and-entities/entities/classe-produto';
 
 import {Entrada} from  'src/app/services-and-entities/entities/entrada';
 
 import {GrupoItens} from  'src/app/services-and-entities/entities/grupo-itens';
+
+import {VariavelEOperacao} from  'src/app/services-and-entities/entities/variavel-e-operacao';
 
 export class Metadata {
 static Classes = {AnuncioProduto: {
@@ -73,6 +79,78 @@ type: 'string',
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'HiddenIfNullOrEmpty', declaration: '@HiddenIfNullOrEmpty()', arguments: []}, {name: 'DisabledToEdit', declaration: '@DisabledToEdit()', arguments: []}, {name: 'BigText', declaration: '@BigText()', arguments: []}]
 }
 }
+},CalculoEVariavelEOperacao: {
+name: 'CalculoEVariavelEOperacao', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\calculo-e-variavel-e-operacao.ts', 
+newInstance: () => new CalculoEVariavelEOperacao(), 
+fields: {
+id: {
+name: 'id', 
+type: 'number', 
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+}, 
+nome: {
+name: 'nome', 
+type: 'string', 
+decorators: []
+}, 
+operacao: {
+name: 'operacao', 
+type: 'string', 
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/operacoes\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/operacoes'}]}]
+}, 
+tipoValorEmQueIncide: {
+name: 'tipoValorEmQueIncide', 
+type: 'string', 
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/tiposValor\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/tiposValor'}]}]
+}, 
+valor: {
+name: 'valor', 
+type: 'number', 
+decorators: [{name: 'Money', declaration: '@Money()', arguments: []}]
+}, 
+descricao: {
+name: 'descricao', 
+type: 'string', 
+decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
+}
+}
+},Calculo: {
+name: 'Calculo', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\calculo.ts', 
+newInstance: () => new Calculo(), 
+fields: {
+id: {
+name: 'id', 
+type: 'number', 
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+}, 
+nome: {
+name: 'nome', 
+type: 'string', 
+decorators: []
+}, 
+operacao: {
+name: 'operacao', 
+type: 'string', 
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/operacoes\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/operacoes'}]}]
+}, 
+tipoValorEmQueIncide: {
+name: 'tipoValorEmQueIncide', 
+type: 'string', 
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/tiposValor\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/tiposValor'}]}]
+}, 
+valor: {
+name: 'valor', 
+type: 'number', 
+decorators: [{name: 'Money', declaration: '@Money()', arguments: []}]
+}, 
+descricao: {
+name: 'descricao', 
+type: 'string', 
+decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
+}
+}
 },ClasseProduto: {
 name: 'ClasseProduto', 
 relativePath: '\\src\\app\\services-and-entities\\entities\\classe-produto.ts', 
@@ -134,6 +212,42 @@ quantidadeItens: {
 name: 'quantidadeItens', 
 type: 'number', 
 decorators: []
+}
+}
+},VariavelEOperacao: {
+name: 'VariavelEOperacao', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\variavel-e-operacao.ts', 
+newInstance: () => new VariavelEOperacao(), 
+fields: {
+id: {
+name: 'id', 
+type: 'number', 
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+}, 
+nome: {
+name: 'nome', 
+type: 'string', 
+decorators: []
+}, 
+operacao: {
+name: 'operacao', 
+type: 'string', 
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/operacoes\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/operacoes'}]}]
+}, 
+tipoValorEmQueIncide: {
+name: 'tipoValorEmQueIncide', 
+type: 'string', 
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/tiposValor\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/tiposValor'}]}]
+}, 
+valor: {
+name: 'valor', 
+type: 'number', 
+decorators: [{name: 'Money', declaration: '@Money()', arguments: []}]
+}, 
+descricao: {
+name: 'descricao', 
+type: 'string', 
+decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
 }
 }
 }

@@ -16,14 +16,14 @@ export class EntradaService extends SpringBootService<Entrada> {
   }
   public obterNomeRecurso(): string {
     return 'entrada';
-
-    // throw new Error("Method not implemented.");
   }
   public criarNovoT(): Entrada {
     return new Entrada();
   }
 
-  constructor(@Inject('promiseUrlCentralEstoque') protected promiseUrlCentralEstoque: Promise<string>, protected httpClient: HttpClient, protected injector: Injector) {
+  constructor(@Inject('promiseUrlCentralEstoque') protected promiseUrlCentralEstoque: Promise<string>,
+              protected httpClient: HttpClient,
+              protected injector: Injector) {
     super(promiseUrlCentralEstoque, httpClient, Metadata);
 
   }

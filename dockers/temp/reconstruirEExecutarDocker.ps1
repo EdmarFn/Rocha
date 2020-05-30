@@ -19,8 +19,8 @@ docker rm rock-apps
 docker build -f dockerfile -t rock-apps . 
 #docker run --name rock-apps -it -d -p 8080:80 -p 8761:8761 -p 8762:8762 -p 8763:8763 -p 8764:8764 -p 8765:8765 -p 8766:8766 -p 8000:8000 -p 22:22 -p 8180:8180 -p 9762:9762 -p 9763:9763 -p 9764:9764 -p 9765:9765 -p 9766:9766 --network rock-network rock-apps
 
-#semCentralMercadoLivreEZullAbaixo
-docker run --name rock-apps -it -d -p 8080:80 -p 8761:8761 -p 8762:8762 -p 8763:8763 -p 8764:8764 -p 8766:8766 -p 8000:8000 -p 22:22 -p 9762:9762 -p 9763:9763 -p 9764:9764 -p 9765:9765 -p 9766:9766 --network rock-network rock-apps
+#semCentralMercadoLivreEZullAbaixoECentralVendas
+docker run --name rock-apps -it -d -p 8080:80 -p 8761:8761 -p 8763:8763 -p 8764:8764 -p 8766:8766 -p 8000:8000 -p 22:22 -p 9762:9762 -p 9763:9763 -p 9764:9764 -p 9765:9765 -p 9766:9766 --network rock-network rock-apps
 
 docker stop rock-jenkins
 docker rm rock-jenkins

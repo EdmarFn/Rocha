@@ -107,6 +107,12 @@ this.getDnsWhenLoaded().then((dns: Dns) => {
       command: (event: Event) => {
         this.urlIframePrincipal = dns.rkMfCentralEstoque + '/home-ml/anuncio-produto';
       }},
+      {
+        label: 'Parâmetros',
+        icon: 'fas fa-boxes',
+        command: (event: Event) => {
+          this.urlIframePrincipal = dns.rkMfCentralEstoque + '/parametros/calculos';
+        }},
 	  {
       label: 'Configurações',
       icon: 'fas fa-boxes',
