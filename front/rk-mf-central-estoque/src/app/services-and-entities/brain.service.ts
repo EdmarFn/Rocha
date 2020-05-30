@@ -1,3 +1,5 @@
+import { CalculoService } from './services/calculo.service';
+import { CalculoEVariavelEOperacaoService } from './services/calculo-e-variavel-e-operacao.service';
 import { VariavelEOperacaoService } from './services/variavel-e-operacao.service';
 import { forkJoin } from 'rxjs';
 import { AnuncioProdutoService } from './services/anuncio-produto.service';
@@ -11,6 +13,7 @@ import { Injectable, Injector, Type, InjectionToken } from '@angular/core';
 import { EntradaService } from './services/entrada.service';
 import { stringify } from 'querystring';
 import { getUrlRkMsCentralMercadoLivreWhenLoaded } from '../../commons/commons-rocha/functions/getUrlRkMsCentraMercadoLivre';
+import { getUrlRkMsCentralVendasWhenLoaded } from '../../commons/commons-rocha/functions/getUrlRkMsCentraVendas';
 interface MapeamentoServiceEntidade {
   metadataClass: MetadataClass;
   service: Type<SpringBootService<any>> | InjectionToken<SpringBootService<any>>;
@@ -23,7 +26,10 @@ class MapeamentosUtils {
       {metadataClass: Metadata.Classes.ClasseProduto, service: ClassesProdutoService},
       {metadataClass: Metadata.Classes.Entrada, service: EntradaService},
       {metadataClass: Metadata.Classes.GrupoItens, service: GrupoItensService},
+      // vendas
       {metadataClass: Metadata.Classes.VariavelEOperacao, service: VariavelEOperacaoService},
+      {metadataClass: Metadata.Classes.CalculoEVariavelEOperacao, service: CalculoEVariavelEOperacaoService},
+      {metadataClass: Metadata.Classes.Calculo, service: CalculoService},
       // ml
       {metadataClass: Metadata.Classes.AnuncioProduto, service: AnuncioProdutoService});
     return mapeamentos;
@@ -165,6 +171,7 @@ export class BrainService {
   getMapeamentosElExpression() {
     const retorno = new Array<MapeamentoElExpression>();
     retorno.push({name: 'getUrlRkMsCentralMercadoLivreWhenLoaded()', value: getUrlRkMsCentralMercadoLivreWhenLoaded()});
+    retorno.push({name: 'getUrlRkMsCentralVendasWhenLoaded()', value: getUrlRkMsCentralVendasWhenLoaded()});
     return retorno;
   }
   private interpretarTextoComElExpressionComMapaSemPromises(mapeamentosElInner: MapeamentoElExpression[], retorno: string) {

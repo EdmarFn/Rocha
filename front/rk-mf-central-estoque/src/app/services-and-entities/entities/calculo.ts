@@ -10,7 +10,7 @@ export class Calculo extends ObjetoSpringDataRest implements IdentificavelENomea
     @Id()
     id: number;
     nome: string;
-    variaveisEOperacoes: Array<CalculoEVariavelEOperacao> = new Array<CalculoEVariavelEOperacao>();
+    variaveisEOperacoes: Array<CalculoEVariavelEOperacao>;
 
     getId(): number {
         return this.id;

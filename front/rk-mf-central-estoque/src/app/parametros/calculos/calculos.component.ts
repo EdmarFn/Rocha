@@ -24,7 +24,7 @@ export class CalculosComponent implements OnInit {
     }
 
     onClickBotaoIrParaVariaveisEOperacoes() {
-      this.router.navigate(['variavel-e-operacao-crud']);
+      this.router.navigate(['/parametros/calculos/variavel-e-operacao-crud']);
     }
 
 }

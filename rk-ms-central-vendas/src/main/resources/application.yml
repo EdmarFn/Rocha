@@ -1,7 +1,7 @@
 
 spring:
   application:
-    name: rk-ms-centralvendas
+    name: rk-ms-central-vendas
   cloud:
     config:
       uri:

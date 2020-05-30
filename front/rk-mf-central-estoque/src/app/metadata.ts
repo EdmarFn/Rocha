@@ -89,30 +89,15 @@ name: 'id',
 type: 'number', 
 decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
 }, 
-nome: {
-name: 'nome', 
-type: 'string', 
+variavelEOperacao: {
+name: 'variavelEOperacao', 
+type: 'VariavelEOperacao', 
 decorators: []
 }, 
-operacao: {
-name: 'operacao', 
-type: 'string', 
-decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/operacoes\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/operacoes'}]}]
-}, 
-tipoValorEmQueIncide: {
-name: 'tipoValorEmQueIncide', 
-type: 'string', 
-decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/tiposValor\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/tiposValor'}]}]
-}, 
-valor: {
-name: 'valor', 
+posicao: {
+name: 'posicao', 
 type: 'number', 
-decorators: [{name: 'Money', declaration: '@Money()', arguments: []}]
-}, 
-descricao: {
-name: 'descricao', 
-type: 'string', 
-decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
+decorators: [{name: 'OnlyInt', declaration: '@OnlyInt()', arguments: []}]
 }
 }
 },Calculo: {
@@ -130,25 +115,10 @@ name: 'nome',
 type: 'string', 
 decorators: []
 }, 
-operacao: {
-name: 'operacao', 
-type: 'string', 
-decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/operacoes\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/operacoes'}]}]
-}, 
-tipoValorEmQueIncide: {
-name: 'tipoValorEmQueIncide', 
-type: 'string', 
-decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/tiposValor\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/tiposValor'}]}]
-}, 
-valor: {
-name: 'valor', 
-type: 'number', 
-decorators: [{name: 'Money', declaration: '@Money()', arguments: []}]
-}, 
-descricao: {
-name: 'descricao', 
-type: 'string', 
-decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
+variaveisEOperacoes: {
+name: 'variaveisEOperacoes', 
+type: 'Array<CalculoEVariavelEOperacao>', 
+decorators: []
 }
 }
 },ClasseProduto: {

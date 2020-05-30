@@ -10,15 +10,16 @@ import { Calculo } from './calculo';
 export class CalculoEVariavelEOperacao extends ObjetoSpringDataRest implements IdentificavelENomeavel<number> {
 
     @Id()
-    calculo: Calculo;
+    id: number;
+    
     variavelEOperacao: VariavelEOperacao;
     @OnlyInt()
     posicao: number;
 
     getId(): number {
-        return this.calculo.getId();
+        return this.id;
     }
     getNome(): string {
-        return this.calculo.getNome();
+        return this.posicao + '';
     }
 }

@@ -19,11 +19,11 @@ curl.exe -X POST 'rocksoft.hopto.org:8091/job/reinstalarMsCommon/build' --user r
 ./utilsScripts/eurekaIsUp.ps1
 
 # INICIAR ZUUL LOCAL
-Start-Process java '-jar ./rk-zuul-server/target/rk-zuul-server-0.0.1-SNAPSHOT.jar'
+Start-Process powershell.exe -ArgumentList "-file ./utilsScripts/subirJar.ps1", "./rk-zuul-server/target/rk-zuul-server-0.0.1-SNAPSHOT.jar"
 
 # INICIAR NG SERVE DO FRONT CENTRAL ESTOQUE LOCAL
 cd ./front/rk-mf-central-estoque
-Start-Process ng 'serve --port 4201 --base-href /RK-MF-CENTRAL-ESTOQUE/ & pause'
+Start-Process powershell.exe -ArgumentList "-file ./../../utilsScripts/subirFront.ps1", 4201, /RK-MF-CENTRAL-ESTOQUE/
 
 # SUBIR RK-MF-MASTER LOCAL
 # cd ./../rk-mf-master

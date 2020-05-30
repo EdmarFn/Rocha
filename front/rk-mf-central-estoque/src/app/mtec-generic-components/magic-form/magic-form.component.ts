@@ -347,10 +347,14 @@ export class MagicFormComponent implements OnInit {
   }
 
   ifSimpleField(field: Field, repositoryMetadata: RepositoryMetadata): boolean {
+    if (!repositoryMetadata) {
+      throw new Error('Repository Metadata está nulo. Classe: ' + this.metadataClass.name + '; Field: ' + field.name);
+    }
+
     return !this.seCampoIsDeTipoMapeadoNoMetadata(field)
     && !this.ifFieldIsArray(field)
     && !this.ifFieldIsBigText(field)
-    && !this.ifFieldHasAnnotationDropDown(field, this.repositoryMetadata)
+    && !this.ifFieldHasAnnotationDropDown(field, repositoryMetadata)
     && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.Money, repositoryMetadata)
     && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.OnlyInt, repositoryMetadata);
   }
