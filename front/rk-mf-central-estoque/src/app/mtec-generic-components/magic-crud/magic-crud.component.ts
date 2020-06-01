@@ -1,3 +1,4 @@
+import { Decorator } from 'src/commons/metadata-generator/decorator';
 import { Identificavel } from './../../../commons/interfaces/utils/Identificavel';
 import { Distinguivel } from './../../../commons/interfaces/utils/Distinguivel';
 import { Nomeavel } from './../../../commons/interfaces/utils/Nomeavel';
@@ -107,6 +108,10 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
   // tslint:disable-next-line:member-ordering
   @Input()
   saveFunction: (item: ObjetoSpringDataRestIdentificavelENomeavel<any>) => Promise<any>;
+
+  // // tslint:disable-next-line:member-ordering
+  // @Input()
+  // beforeSave: (item: ObjetoSpringDataRestIdentificavelENomeavel<any>) => void;
 
   // tslint:disable-next-line:member-ordering
   @Input()
@@ -334,6 +339,13 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
     } else if (this.valorFormControl) {
       return (item: ObjetoSpringDataRestIdentificavelENomeavel<any>) => {
         return new Promise<any>((resolve, reject) => {
+
+        // começo aqui
+        // if (this.beforeSave) {
+        //   this.beforeSave(item);
+        // }
+
+        // termino aqui
         this.salvarNaLista(this.valorFormControl, item);
         resolve(item);
         });
@@ -375,6 +387,10 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
 
 onObjetoSelecionado(item: ObjetoSpringDataRestIdentificavelENomeavel<any>) {
 
+}
+
+voltar() {
+  window.history.back();
 }
 
 }

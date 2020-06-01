@@ -1,5 +1,7 @@
 import {AnuncioProduto} from  'src/app/services-and-entities/entities/anuncio-produto';
 
+import {CalculoEVariavelOperacaoID} from  'src/app/services-and-entities/entities/calculo-e-variavel-e-operacao-id';
+
 import {CalculoEVariavelEOperacao} from  'src/app/services-and-entities/entities/calculo-e-variavel-e-operacao';
 
 import {Calculo} from  'src/app/services-and-entities/entities/calculo';
@@ -79,15 +81,31 @@ type: 'string',
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'HiddenIfNullOrEmpty', declaration: '@HiddenIfNullOrEmpty()', arguments: []}, {name: 'DisabledToEdit', declaration: '@DisabledToEdit()', arguments: []}, {name: 'BigText', declaration: '@BigText()', arguments: []}]
 }
 }
+},CalculoEVariavelOperacaoID: {
+name: 'CalculoEVariavelOperacaoID', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\calculo-e-variavel-e-operacao-id.ts', 
+newInstance: () => new CalculoEVariavelOperacaoID(), 
+fields: {
+idVariavelEOperacao: {
+name: 'idVariavelEOperacao', 
+type: 'number', 
+decorators: [{name: 'IdPiece', declaration: '@IdPiece(\'variavelEOperacao\', \'VariavelEOperacao\')', arguments: ['variavelEOperacao','VariavelEOperacao']}]
+}, 
+idCalculo: {
+name: 'idCalculo', 
+type: 'number', 
+decorators: [{name: 'IdPiece', declaration: '@IdPiece(\'calculo\', \'Calculo\')', arguments: ['calculo','Calculo']}]
+}
+}
 },CalculoEVariavelEOperacao: {
 name: 'CalculoEVariavelEOperacao', 
 relativePath: '\\src\\app\\services-and-entities\\entities\\calculo-e-variavel-e-operacao.ts', 
 newInstance: () => new CalculoEVariavelEOperacao(), 
 fields: {
-id: {
-name: 'id', 
-type: 'number', 
-decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+calculoEVariavelEOperacaoID: {
+name: 'calculoEVariavelEOperacaoID', 
+type: 'CalculoEVariavelOperacaoID', 
+decorators: [{name: 'CompositeId', declaration: '@CompositeId()', arguments: []}]
 }, 
 variavelEOperacao: {
 name: 'variavelEOperacao', 
@@ -224,13 +242,16 @@ decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
 };
 static Decorators = {
 BigText: {name: 'BigText', relativePath: '\\src\\commons\\metadata-generator\\annotations\\big-text.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
+,CompositeId: {name: 'CompositeId', relativePath: '\\src\\commons\\metadata-generator\\annotations\\composite-id.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,DisabledToEdit: {name: 'DisabledToEdit', relativePath: '\\src\\commons\\metadata-generator\\annotations\\disabled-to-edit.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,DropDown: {name: 'DropDown', relativePath: '\\src\\commons\\metadata-generator\\annotations\\dropdown.ts', declarationParameters: 'config: ConfigDropDown' , parameters: {config: {name:'config',type:'ConfigDropDown',optional:false,index:0}}}
 ,GenerateMetadata: {name: 'GenerateMetadata', relativePath: '\\src\\commons\\metadata-generator\\annotations\\generate-metadata.ts', declarationParameters: '' , parameters: {}}
 ,HiddenIfNullOrEmpty: {name: 'HiddenIfNullOrEmpty', relativePath: '\\src\\commons\\metadata-generator\\annotations\\hidden-if-null-or-empty.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
+,IdPiece: {name: 'IdPiece', relativePath: '\\src\\commons\\metadata-generator\\annotations\\id-piece.ts', declarationParameters: 'namePropertyInOwner: string, metadataClassThatRepresents: string' , parameters: {namePropertyInOwner: {name:'namePropertyInOwner',type:'string',optional:false,index:0},metadataClassThatRepresents: {name:'metadataClassThatRepresents',type:'string',optional:false,index:1}}}
 ,Id: {name: 'Id', relativePath: '\\src\\commons\\metadata-generator\\annotations\\id.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,Money: {name: 'Money', relativePath: '\\src\\commons\\metadata-generator\\annotations\\money.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,NotShowInList: {name: 'NotShowInList', relativePath: '\\src\\commons\\metadata-generator\\annotations\\not-show-in-list.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
+,OnlyDecimal: {name: 'OnlyDecimal', relativePath: '\\src\\commons\\metadata-generator\\annotations\\only-decimal.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,OnlyInt: {name: 'OnlyInt', relativePath: '\\src\\commons\\metadata-generator\\annotations\\only-int.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 
 }

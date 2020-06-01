@@ -1,28 +1,26 @@
-import { GrupoItensService } from './../services/grupo-itens.service';
-import { GrupoItens } from './grupo-itens';
-import { Id } from '../../../commons/metadata-generator/annotations/id';
+import { ObjetoSpringDataRest } from '../../../commons/interfaces/utils/ObjetoSpringDataRest';
 import { GenerateMetadata } from '../../../commons/metadata-generator/annotations/generate-metadata';
-import { IdentificavelENomeavel } from 'src/commons/interfaces/utils/IdentificavelENomeavel';
-import { ObjetoSpringDataRest } from 'src/commons/interfaces/utils/ObjetoSpringDataRest';
+import { IdentificavelENomeavel } from '../../../commons/interfaces/utils/IdentificavelENomeavel';
+import { Id } from '../../../commons/metadata-generator/annotations/id';
+import { DropDown } from '../../../commons/metadata-generator/annotations/dropdown';
+import { Money } from '../../../commons/metadata-generator/annotations/money';
 import { BigText } from '../../../commons/metadata-generator/annotations/big-text';
-
+import { EntradaProduto } from './entrada-produto';
+// central-estoque
 @GenerateMetadata()
 export class Entrada extends ObjetoSpringDataRest implements IdentificavelENomeavel<number> {
-  getId(): number {
-    return this.id;
-  }
-  getNome(): string {
-    return 'Entrada :' + this.getId();
-  }
 
   @Id()
-	id: number;
+  id: number;
+  nome: string;
+  descricao: string;
+  produtos: Array<EntradaProduto>;
 
-  gruposDeItens: Array<GrupoItens> = new Array<GrupoItens>();
-
-  @BigText()
-  informacoes: string;
-
-
+    getId(): number {
+        return this.id;
+    }
+    getNome(): string {
+        return this.nome;
+    }
 
 }

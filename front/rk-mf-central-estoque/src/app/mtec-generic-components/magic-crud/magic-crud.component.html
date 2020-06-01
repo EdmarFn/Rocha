@@ -5,6 +5,9 @@
       <button pButton icon="far fa-plus-square" (click)="abrirFormulario(getRepositoryMetadata(), getMetadataClass(), null)" class="ui-button-success" iconPos="left" label="Novo"></button>
   </div>
   <div class="p-col">
+    <button pButton icon="far fa-plus-square" (click)="voltar()" class="ui-button-default" iconPos="left" label="Voltar"></button>
+</div>
+  <div class="p-col">
 <mt-simple-table-generic [colunas]="configuracoesColunas" (whenObjetoSelecionado)="onObjetoSelecionado($event)" [serviceComPaginacao]="service" [objetos]='valorFormControl'></mt-simple-table-generic>
 </div>
 </div>

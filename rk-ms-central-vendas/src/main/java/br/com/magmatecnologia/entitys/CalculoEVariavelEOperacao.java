@@ -2,6 +2,7 @@ package br.com.magmatecnologia.entitys;
 
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
+import javax.persistence.EntityListeners;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.MapsId;
@@ -9,6 +10,7 @@ import javax.persistence.Table;
 
 import br.com.magmatecnologia.entities.interfaces.EntidadeVinculavelAEstabelecimento;
 import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
+import br.com.magmatecnologia.entitys.listeners.CalculoEVariavelEOperacaoListener;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.FieldNameConstants;
@@ -18,6 +20,7 @@ import lombok.experimental.FieldNameConstants;
 @Data
 @Entity
 @Table
+@EntityListeners(CalculoEVariavelEOperacaoListener.class)
 public class CalculoEVariavelEOperacao extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente implements EntidadeVinculavelAEstabelecimento{
 	
 	
@@ -35,5 +38,31 @@ public class CalculoEVariavelEOperacao extends EntidadeVinculavelAEstabeleciment
     private VariavelEOperacao variavelEOperacao;
  
     private Integer posicao;
+
+    
+//    
+//    @JsonProperty(access = Access.WRITE_ONLY)
+//    private Long idVariavelEOperacao;
+//	
+//    @JsonProperty(access = Access.WRITE_ONLY)
+//	private Long idCalculo;
+
+//	public void setIdVariavelEOperacao(Long idVariavelEOperacao) {
+//		this.calculoEVariavelEOperacaoID.setIdVariavelEOperacao(idVariavelEOperacao);
+//	}
+//
+//	public void setIdCalculo(Long idCalculo) {
+//		this.calculoEVariavelEOperacaoID.setIdCalculo(idCalculo);
+//	}
+
+	
+	
+	
+	
+	
+	
+	
+    
+    
 	
 }

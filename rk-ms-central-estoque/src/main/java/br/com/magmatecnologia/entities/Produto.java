@@ -9,7 +9,6 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
-import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
 import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
@@ -34,15 +33,17 @@ public class Produto extends EntidadeLogicamenteDeletavelEAuditavelTemporalmente
 	@GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private Long id;
 	
+	private String nome;
+
+	@ManyToOne
+	@JoinColumn
+	private Fabricante fabricante;
+	
 	@Column(nullable = true)
 	private String descricao;
 	
-	@JoinColumn(nullable = false)
-	@ManyToOne
-	private ClasseProduto classeProduto;
-	
-	@OneToOne(mappedBy = "produto")
-	private SaidaProduto saida;
-	
-	
+	// refere-se ao código do produto no fabricante
+	@Column(nullable = true)
+	private String codigo;
+		
 }

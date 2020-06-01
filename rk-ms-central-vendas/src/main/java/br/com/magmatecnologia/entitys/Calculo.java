@@ -2,6 +2,7 @@ package br.com.magmatecnologia.entitys;
 
 import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -32,7 +33,7 @@ public class Calculo extends EntidadeVinculavelAEstabelecimentoELogicamenteDelet
 	@Column(nullable = false)
 	private String nome;
 	
-	@OneToMany(mappedBy = "calculo")
+	@OneToMany(mappedBy = "calculo", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<CalculoEVariavelEOperacao> variaveisEOperacoes; 
 	
 	

@@ -112,7 +112,7 @@ export class MagicFormComponent implements OnInit {
     const objetoToParameterGroup = {};
     let textoParametroGroupToEval = '{';
     fields.forEach((field: Field, index) => {
-      if (this.seCampoIsDeTipoMapeadoNoMetadata(field)) {
+      if (this.seCampoIsDeTipoMapeadoNoMetadata(field) && !this.ifFieldIsId(field)) {
         this.promisesThatLoadRepositories.push(
           this.adicionarRepositorioDeOpcoesParaSelecao(field,
             MetadataUtils.get(this.repositoryMetadata).getClassInMetadataThatRepresentsTypeOfField(field)));
@@ -236,7 +236,8 @@ export class MagicFormComponent implements OnInit {
   }
 
   ifFieldIsId(field: Field) {
-    return MetadataUtils.get(this.repositoryMetadata).ifFieldHasDecorator(field, Metadata.Decorators.Id);
+    return MetadataUtils.get(this.repositoryMetadata).ifFieldHasDecorator(field, Metadata.Decorators.Id)
+    || MetadataUtils.get(this.repositoryMetadata).ifFieldHasDecorator(field, Metadata.Decorators.CompositeId);
   }
 
   ifFieldIsArray(field: Field) {
@@ -392,5 +393,9 @@ export class MagicFormComponent implements OnInit {
     const valorDoField = this.obterObjetoPreenchidoPeloFormulario()[field.name];
     return valorDoField === undefined || valorDoField === null || (valorDoField && valorDoField === '');
   }
+
+  // beforeSaveEachItemInArray() {
+  //   return (objetoInSaving) => this.tratarCompositeIdAntesDeSalvaObjetos(objetoInSaving);
+  // }
 
 }
