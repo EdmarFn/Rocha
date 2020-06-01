@@ -7,7 +7,7 @@ import br.com.magmatecnologia.entities.Produto;
 import br.com.magmatecnologia.repositories.superinterfaces.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelRepository;
 
 
-@RestResource(path = "produtos", rel = "objetos")
+@RestResource(path = "produto", rel = "objetos")
 public interface ProdutoRepository extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelRepository<Produto, Long>{
 
 }
