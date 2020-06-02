@@ -17,9 +17,9 @@ import br.com.magmatecnologia.entities.interfaces.EntidadeVinculavelAEstabelecim
 import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import lombok.Data;
 
-@Data
 @Entity
 @Table
+@Data
 public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente implements EntidadeVinculavelAEstabelecimento{
 
 	@Column(name = "idMl")
@@ -31,13 +31,14 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 	private Long idRK;
 	private String category_id_root;
 	private String category_after_root;
-	private String category_next_leaf;
+	private String category_before_leaf;
 	private String category_id;
 	private Double price;
 	private String currency_id = "BRL";
 	private Long available_quantity;
 	private String buying_mode = "buy_it_now";
 	private String condition = "new";
+	private String idEntradaProduto;
 
 	// TipoPublicacaoMLVO
 	private String listing_type_id;
@@ -87,6 +88,10 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 			return new TipoPublicacaoMLVO(this.listing_type_id);
 		}
 		return tipoPublicacaoMLVO;
+	}
+
+	public String getCategory_id() {
+		return category_id != null ? category_id : getCategory_before_leaf();
 	}
 
 }

@@ -1,4 +1,5 @@
 package br.com.magmatecnologia.utils;
+
 public class UtilsString {
 	public static String toPrimeiraLetraMaiscula(String texto) {
 		return texto.length() > 0 ? texto.substring(0, 1).toUpperCase() + texto.substring(1, texto.length()) : texto;
@@ -20,4 +21,6 @@ public class UtilsString {
 	public static boolean seIsNullOrEmpty(String cpfCnpjClienteDealer) {
 		return cpfCnpjClienteDealer == null || cpfCnpjClienteDealer.equals("");
 	}
+
+
 }

@@ -36,7 +36,7 @@ public class Entrada
 	@Column(nullable = true)
 	private String descricao;
 
-	@OneToMany(mappedBy = "calculo", orphanRemoval = true, cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "entrada", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<EntradaProduto> produtos;
 
 }

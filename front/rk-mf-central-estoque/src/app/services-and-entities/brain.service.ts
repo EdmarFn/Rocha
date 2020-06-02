@@ -4,16 +4,17 @@ import { VariavelEOperacaoService } from './services/variavel-e-operacao.service
 import { forkJoin } from 'rxjs';
 import { AnuncioProdutoService } from './services/anuncio-produto.service';
 import { AnuncioProduto } from './entities/anuncio-produto';
-import { GrupoItensService } from './services/grupo-itens.service';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { MetadataClass } from '../../commons/metadata-generator/metadata-class';
-import { ClassesProdutoService } from './services/classes-produto.service';
 import { Metadata } from './../metadata';
 import { Injectable, Injector, Type, InjectionToken } from '@angular/core';
 import { EntradaService } from './services/entrada.service';
-import { stringify } from 'querystring';
 import { getUrlRkMsCentralMercadoLivreWhenLoaded } from '../../commons/commons-rocha/functions/getUrlRkMsCentraMercadoLivre';
 import { getUrlRkMsCentralVendasWhenLoaded } from '../../commons/commons-rocha/functions/getUrlRkMsCentraVendas';
+import { ProdutoService } from './services/produto.service';
+import { EntradaProdutoService } from './services/entrada-produto.service';
+import { FabricanteService } from './services/fabricante.service';
+import { getUrlRkMsCentralEstoqueWhenLoaded } from '../../commons/commons-rocha/functions/getUrlRkMsCentralEstoque';
 interface MapeamentoServiceEntidade {
   metadataClass: MetadataClass;
   service: Type<SpringBootService<any>> | InjectionToken<SpringBootService<any>>;
@@ -23,9 +24,11 @@ class MapeamentosUtils {
   static getMapeamentos() {
     const mapeamentos = new Array<MapeamentoServiceEntidade>();
     mapeamentos.push(
-      {metadataClass: Metadata.Classes.ClasseProduto, service: ClassesProdutoService},
+      // central-estoque
       {metadataClass: Metadata.Classes.Entrada, service: EntradaService},
-      {metadataClass: Metadata.Classes.GrupoItens, service: GrupoItensService},
+      {metadataClass: Metadata.Classes.EntradaProduto, service: EntradaProdutoService},
+      {metadataClass: Metadata.Classes.Produto, service: ProdutoService},
+      {metadataClass: Metadata.Classes.Fabricante, service: FabricanteService},
       // vendas
       {metadataClass: Metadata.Classes.VariavelEOperacao, service: VariavelEOperacaoService},
       {metadataClass: Metadata.Classes.CalculoEVariavelEOperacao, service: CalculoEVariavelEOperacaoService},
@@ -172,6 +175,7 @@ export class BrainService {
     const retorno = new Array<MapeamentoElExpression>();
     retorno.push({name: 'getUrlRkMsCentralMercadoLivreWhenLoaded()', value: getUrlRkMsCentralMercadoLivreWhenLoaded()});
     retorno.push({name: 'getUrlRkMsCentralVendasWhenLoaded()', value: getUrlRkMsCentralVendasWhenLoaded()});
+    retorno.push({name: 'getUrlRkMsCentralEstoqueWhenLoaded()', value: getUrlRkMsCentralEstoqueWhenLoaded()});
     return retorno;
   }
   private interpretarTextoComElExpressionComMapaSemPromises(mapeamentosElInner: MapeamentoElExpression[], retorno: string) {

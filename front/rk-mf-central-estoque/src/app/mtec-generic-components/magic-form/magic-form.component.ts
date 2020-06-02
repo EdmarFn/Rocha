@@ -1,3 +1,4 @@
+import { ConfigDefaultValue } from './../../../commons/metadata-generator/annotations/default-value';
 import { Decorator } from './../../../commons/metadata-generator/decorator';
 import { HttpClient } from '@angular/common/http';
 import { ConfigDropDown } from './../../../commons/metadata-generator/annotations/dropdown';
@@ -22,6 +23,11 @@ import { UtilsObjeto } from 'src/commons/classes/uteis/UtilsObjeto';
 interface RepositorioOpcoes {
   chave: MetadataClass | string;
   itemsDisponiveisEscolha: ItemDropDown[];
+}
+
+interface RegistryOfFieldsWithDefaultValue {
+  field: Field;
+  value: any;
 }
 
 // interface RepositorioOpcoesByField {
@@ -50,6 +56,7 @@ export class MagicFormComponent implements OnInit {
   // repositoriosOpcoesByField: RepositorioOpcoesByField[] = new Array<RepositorioOpcoesByField>();
   private flagRepositoriosJaCarregados = false;
   private promisesThatLoadRepositories: Promise<any>[] = new Array<Promise<any>>();
+  private valoresDosCamposComDefaultValue = new Array<RegistryOfFieldsWithDefaultValue>();
 
   objectForm: any;
 
@@ -78,6 +85,53 @@ export class MagicFormComponent implements OnInit {
     this.edicaoForm = this.construirForm(this.repositoryMetadata, this.obterMetadataClass(), this.objectForm);
   }
 
+  seFieldComDefaultValueJaTeveOValorRecuperado(field: Field) {
+    const indiceDoObjeto = UtilsArray.obterIndiceDoObjetoNaListaPorFuncaoDeComparacao(this.valoresDosCamposComDefaultValue,
+       ((registro: RegistryOfFieldsWithDefaultValue) => {
+      return registro.field.name === field.name;
+    }));
+
+    return indiceDoObjeto !== -1;
+  }
+
+  atualizarValorDeCampoNoFormulario(field: Field, novoValor: any) {
+    this.edicaoForm.controls[field.name].patchValue(novoValor, {onlySelf: true});
+  }
+
+  definirValorDosCamposComDefaultValue(objetoInForm) {
+    this.getFields().forEach((field: Field) => {
+      if (this.ifFieldWithDefaultValue(field) && !this.seFieldComDefaultValueJaTeveOValorRecuperado(field)) {
+        const arrayOfFieldsQueAsAnotacoesDesteDependem = MetadataUtils
+          .get(this.repositoryMetadata)
+          .getArrayOfFieldsQueAsAnotacoesDesteDependem(field);
+
+        if ((arrayOfFieldsQueAsAnotacoesDesteDependem.length === 0
+            || !this.seFieldDependeDeOutroAindaNulo(field))) {
+
+              const configDefaultValue: ConfigDefaultValue = MetadataUtils.get(this.repositoryMetadata)
+              .getArgumentOfAnnotation(field,
+                                      Metadata.Decorators.DefaultValue,
+                                      Metadata.Decorators.DefaultValue.parameters.config) as ConfigDefaultValue;
+              if (!configDefaultValue) {
+                throw new Error(`O parâmetro ${Metadata.Decorators.DropDown.parameters.config.name}
+                                deve ser definido. Field: ${field.name};
+                                Annotation: ${Metadata.Decorators.DropDown.name};
+                                Casse: ${this.metadataClass.name}`);
+              }
+
+              this.brainService.interpretarTextoComElExpression(configDefaultValue.uriToGet, objetoInForm).then((uriToGet: string) => {
+                this.httpClient.get(uriToGet).toPromise().then((retorno: Array<any>) => {
+                  const novoValor = configDefaultValue.nameOfPropertyValue ? retorno[configDefaultValue.nameOfPropertyValue] : retorno;
+                  this.valoresDosCamposComDefaultValue.push({field, value: novoValor});
+                  this.atualizarValorDeCampoNoFormulario(field, novoValor);
+                  this.definirValorDosCamposComDefaultValue(objetoInForm);
+                });
+              });
+        }
+      }
+    });
+  }
+
   obterMetadataClass(): MetadataClass {
     return this.metadataClass;
   }
@@ -86,11 +140,16 @@ export class MagicFormComponent implements OnInit {
     return this.repositoryMetadata;
   }
 
+  getFields(): Field[] {
+    return this.obterFieldsDaMetadataClass(this.repositoryMetadata, this.metadataClass);
+  }
+
   obterFieldsDaMetadataClass(repositoryMetadata: RepositoryMetadata, metadataClass: MetadataClass): Field[] {
     return MetadataUtils.get(repositoryMetadata).getFieldsAsArray(metadataClass);
   }
 
   onChangePropertyNecessairilyToOther(repositoryMetadata: RepositoryMetadata, metadataClass: MetadataClass, event?: any) {
+    this.definirValorDosCamposComDefaultValue(this.obterObjetoPreenchidoPeloFormulario());
     this.obterFieldsDependentes(repositoryMetadata, metadataClass).forEach((field: Field) => {
       this.adicionarRepositorioByFieldParaSelecao(field);
     });
@@ -246,6 +305,10 @@ export class MagicFormComponent implements OnInit {
 
   ifFieldIsBigText(field: Field): boolean {
     return MetadataUtils.get(this.repositoryMetadata).ifFieldHasDecorator(field, Metadata.Decorators.BigText);
+  }
+
+  ifFieldWithDefaultValue(field: Field): boolean {
+    return MetadataUtils.get(this.repositoryMetadata).ifFieldHasDecorator(field, Metadata.Decorators.DefaultValue);
   }
 
   getMetadataClassOfGenericTypeInField(field: Field) {

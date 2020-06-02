@@ -45,37 +45,15 @@ public class RkMsCentralVendasApplication {
 	
 	}
 	
-//	@Configuration
-//	public class WebConfig implements WebMvcConfigurer {
-//	 
-//	    @Override
-//	    public void addFormatters(FormatterRegistry registry) {
-////	        registry.addConverterFactory(new StringToCalculoEVariavelEOperacaoIDConverterFactory());
-////	        registry.addConverter(new StringToEmployeeConverter());
-////	        registry.addConverterFactory(new StringToCalculoEVariavelEOperacaoIDConverterFactory());
-//	    }
-//	}
-	
 	@Configuration
 	public class MyConfig {
 
 	    @Autowired
 	    void conversionService(GenericConversionService defaultConversionService) {
 	    	defaultConversionService.addConverter(String.class, CalculoEVariavelEOperacaoID.class, StringToCalculoEVariavelEOperacaoIDConverter::convert);
-//	        genericConversionService.addConverter(String.class, DateTime.class, DateTime::parse);
-//	        genericConversionService.addConverter(String.class, EnumState.class, EnumState::valueOf);
 	    }
 	}
 	
-//	@Configuration
-//	public class ConverterProvider {
-//
-//	    @Bean
-//	    public ConversionService conversionService() {
-//	        ConversionService conversionService = new GenericConversionService();
-//	        return conversionService;
-//	    }
-//	}
 	
 	
 	

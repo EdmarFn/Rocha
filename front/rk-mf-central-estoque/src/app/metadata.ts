@@ -6,11 +6,15 @@ import {CalculoEVariavelEOperacao} from  'src/app/services-and-entities/entities
 
 import {Calculo} from  'src/app/services-and-entities/entities/calculo';
 
-import {ClasseProduto} from  'src/app/services-and-entities/entities/classe-produto';
+import {EntradaProdutoID} from  'src/app/services-and-entities/entities/entrada-produto-id';
+
+import {EntradaProduto} from  'src/app/services-and-entities/entities/entrada-produto';
 
 import {Entrada} from  'src/app/services-and-entities/entities/entrada';
 
-import {GrupoItens} from  'src/app/services-and-entities/entities/grupo-itens';
+import {Fabricante} from  'src/app/services-and-entities/entities/fabricante';
+
+import {Produto} from  'src/app/services-and-entities/entities/produto';
 
 import {VariavelEOperacao} from  'src/app/services-and-entities/entities/variavel-e-operacao';
 
@@ -45,10 +49,30 @@ name: 'category_after_root',
 type: 'string', 
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id_root}\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id_root}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
 }, 
+category_before_leaf: {
+name: 'category_before_leaf', 
+type: 'string', 
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_after_root}\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_after_root}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
+}, 
 category_id: {
 name: 'category_id', 
 type: 'string', 
-decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_after_root}\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_after_root}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_before_leaf}\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_before_leaf}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
+}, 
+idProduto: {
+name: 'idProduto', 
+type: 'string', 
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'nome\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nome'}]}]
+}, 
+idEntradaProduto: {
+name: 'idEntradaProduto', 
+type: 'string', 
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/?idProduto=${#this.idProduto}\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'nomeEntrada\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/?idProduto=${#this.idProduto}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nomeEntrada'}]}]
+}, 
+idCalculo: {
+name: 'idCalculo', 
+type: 'string', 
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'nome\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nome'}]}]
 }, 
 price: {
 name: 'price', 
@@ -64,6 +88,21 @@ listing_type_id: {
 name: 'listing_type_id', 
 type: 'string', 
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
+}, 
+quantidadeDeProdutosDisponiveis: {
+name: 'quantidadeDeProdutosDisponiveis', 
+type: 'number', 
+decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis\'})', arguments: [{uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis'}]}]
+}, 
+valorUnitario: {
+name: 'valorUnitario', 
+type: 'number', 
+decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario\'})', arguments: [{uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario'}]}]
+}, 
+valorVendaSugerido: {
+name: 'valorVendaSugerido', 
+type: 'number', 
+decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}\'})', arguments: [{uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}'}]}]
 }, 
 descricao: {
 name: 'descricao', 
@@ -139,25 +178,46 @@ type: 'Array<CalculoEVariavelEOperacao>',
 decorators: []
 }
 }
-},ClasseProduto: {
-name: 'ClasseProduto', 
-relativePath: '\\src\\app\\services-and-entities\\entities\\classe-produto.ts', 
-newInstance: () => new ClasseProduto(), 
+},EntradaProdutoID: {
+name: 'EntradaProdutoID', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\entrada-produto-id.ts', 
+newInstance: () => new EntradaProdutoID(), 
 fields: {
-id: {
-name: 'id', 
+idEntrada: {
+name: 'idEntrada', 
 type: 'number', 
-decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+decorators: [{name: 'IdPiece', declaration: '@IdPiece(\'entrada\', \'Entrada\')', arguments: ['entrada','Entrada']}]
 }, 
-nome: {
-name: 'nome', 
-type: 'string', 
+idProduto: {
+name: 'idProduto', 
+type: 'number', 
+decorators: [{name: 'IdPiece', declaration: '@IdPiece(\'produto\', \'Produto\')', arguments: ['produto','Produto']}]
+}
+}
+},EntradaProduto: {
+name: 'EntradaProduto', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\entrada-produto.ts', 
+newInstance: () => new EntradaProduto(), 
+fields: {
+entradaProdutoID: {
+name: 'entradaProdutoID', 
+type: 'EntradaProdutoID', 
+decorators: [{name: 'CompositeId', declaration: '@CompositeId()', arguments: []}]
+}, 
+produto: {
+name: 'produto', 
+type: 'Produto', 
 decorators: []
 }, 
-classeProdutoSuperior: {
-name: 'classeProdutoSuperior', 
-type: 'ClasseProduto', 
-decorators: []
+valorTotal: {
+name: 'valorTotal', 
+type: 'number', 
+decorators: [{name: 'Money', declaration: '@Money()', arguments: []}]
+}, 
+quantidade: {
+name: 'quantidade', 
+type: 'number', 
+decorators: [{name: 'OnlyInt', declaration: '@OnlyInt()', arguments: []}]
 }
 }
 },Entrada: {
@@ -170,35 +230,71 @@ name: 'id',
 type: 'number', 
 decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
 }, 
-gruposDeItens: {
-name: 'gruposDeItens', 
-type: 'Array<GrupoItens>', 
+nome: {
+name: 'nome', 
+type: 'string', 
 decorators: []
 }, 
-informacoes: {
-name: 'informacoes', 
+descricao: {
+name: 'descricao', 
 type: 'string', 
-decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
+decorators: []
+}, 
+produtos: {
+name: 'produtos', 
+type: 'Array<EntradaProduto>', 
+decorators: []
 }
 }
-},GrupoItens: {
-name: 'GrupoItens', 
-relativePath: '\\src\\app\\services-and-entities\\entities\\grupo-itens.ts', 
-newInstance: () => new GrupoItens(), 
+},Fabricante: {
+name: 'Fabricante', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\fabricante.ts', 
+newInstance: () => new Fabricante(), 
 fields: {
 id: {
 name: 'id', 
 type: 'number', 
 decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
 }, 
-classeProduto: {
-name: 'classeProduto', 
-type: 'ClasseProduto', 
+nome: {
+name: 'nome', 
+type: 'string', 
 decorators: []
 }, 
-quantidadeItens: {
-name: 'quantidadeItens', 
+contato: {
+name: 'contato', 
+type: 'string', 
+decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
+}
+}
+},Produto: {
+name: 'Produto', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\produto.ts', 
+newInstance: () => new Produto(), 
+fields: {
+id: {
+name: 'id', 
 type: 'number', 
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+}, 
+nome: {
+name: 'nome', 
+type: 'string', 
+decorators: []
+}, 
+descricao: {
+name: 'descricao', 
+type: 'string', 
+decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
+}, 
+codigo: {
+name: 'codigo', 
+type: 'string', 
+decorators: []
+}, 
+fabricante: {
+name: 'fabricante', 
+type: 'Fabricante', 
 decorators: []
 }
 }
@@ -243,6 +339,7 @@ decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
 static Decorators = {
 BigText: {name: 'BigText', relativePath: '\\src\\commons\\metadata-generator\\annotations\\big-text.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,CompositeId: {name: 'CompositeId', relativePath: '\\src\\commons\\metadata-generator\\annotations\\composite-id.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
+,DefaultValue: {name: 'DefaultValue', relativePath: '\\src\\commons\\metadata-generator\\annotations\\default-value.ts', declarationParameters: 'config: ConfigDefaultValue' , parameters: {config: {name:'config',type:'ConfigDefaultValue',optional:false,index:0}}}
 ,DisabledToEdit: {name: 'DisabledToEdit', relativePath: '\\src\\commons\\metadata-generator\\annotations\\disabled-to-edit.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,DropDown: {name: 'DropDown', relativePath: '\\src\\commons\\metadata-generator\\annotations\\dropdown.ts', declarationParameters: 'config: ConfigDropDown' , parameters: {config: {name:'config',type:'ConfigDropDown',optional:false,index:0}}}
 ,GenerateMetadata: {name: 'GenerateMetadata', relativePath: '\\src\\commons\\metadata-generator\\annotations\\generate-metadata.ts', declarationParameters: '' , parameters: {}}

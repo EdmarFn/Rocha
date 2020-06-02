@@ -11,7 +11,7 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
-import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
+import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.FieldNameConstants;
@@ -21,7 +21,9 @@ import lombok.experimental.FieldNameConstants;
 @Data
 @Entity
 @Table
-public class Produto extends EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente implements Serializable{
+public class Produto
+		extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente
+		implements Serializable {
 	
 	/**
 	 * 

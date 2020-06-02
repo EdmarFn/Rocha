@@ -1,3 +1,5 @@
+// tslint:disable:max-line-length
+// tslint:disable:variable-name
 import { ObjetoSpringDataRest } from './../../../commons/interfaces/utils/ObjetoSpringDataRest';
 import { GenerateMetadata } from '../../../commons/metadata-generator/annotations/generate-metadata';
 import { IdentificavelENomeavel } from 'src/commons/interfaces/utils/IdentificavelENomeavel';
@@ -9,7 +11,7 @@ import { OnlyInt } from '../../../commons/metadata-generator/annotations/only-in
 import { DisabledToEdit } from '../../../commons/metadata-generator/annotations/disabled-to-edit';
 import { HiddenIfNullOrEmpty } from '../../../commons/metadata-generator/annotations/hidden-if-null-or-empty';
 import { NotShowInList } from '../../../commons/metadata-generator/annotations/not-show-in-list';
-
+import { DefaultValue } from '../../../commons/metadata-generator/annotations/default-value';
 @GenerateMetadata()
 export class AnuncioProduto extends ObjetoSpringDataRest implements IdentificavelENomeavel<number> {
 
@@ -19,39 +21,57 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   @DisabledToEdit()
   id: number;
   title: string;
-  // tslint:disable-next-line:max-line-length
 
   @NotShowInList()
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categoriasRaiz', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
-  // tslint:disable-next-line:variable-name
   category_id_root: string;
 
   @NotShowInList()
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id_root}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
-  // tslint:disable-next-line:variable-name
   category_after_root: string;
-  
+
   @NotShowInList()
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_after_root}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
-  // tslint:disable-next-line:variable-name
+  category_before_leaf: string;
+
+  @NotShowInList()
+  @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_before_leaf}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   category_id: string;
+
+  @NotShowInList()
+  @DropDown({uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nome'})
+  idProduto: string;
+
+  @NotShowInList()
+  @DropDown({uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/?idProduto=${#this.idProduto}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nomeEntrada'})
+  idEntradaProduto: string;
+
+  @NotShowInList()
+  @DropDown({uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nome'})
+  idCalculo: string;
 
   @Money()
   price: number;
-  // tslint:disable-next-line:variable-name
+
   @OnlyInt()
-  // tslint:disable-next-line:variable-name
   available_quantity: number;
-  // tslint:disable-next-line:max-line-length
+
   @NotShowInList()
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
-  // tslint:disable-next-line:variable-name
   listing_type_id: string;
-  
+
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis'})
+  quantidadeDeProdutosDisponiveis: number;
+
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario'})
+  valorUnitario: number;
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}'})
+  valorVendaSugerido: number;
+
   @NotShowInList()
   @BigText()
   descricao: string;
-// tslint:disable-next-line:variable-name
+
   @NotShowInList()
   imagensUrls: Array<string> = new Array<string>();
 

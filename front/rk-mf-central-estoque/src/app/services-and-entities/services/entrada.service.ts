@@ -4,6 +4,7 @@ import { SpringBootService } from 'src/commons/classes/core/spring.boot.service'
 import { HttpClient } from '@angular/common/http';
 import { BrainService } from '../brain.service';
 import { BrainServiceType } from 'src/commons/interfaces/core/brain.service.type';
+import { Entrada } from '../entities/entrada';
 
 @Injectable({
   providedIn: 'root'

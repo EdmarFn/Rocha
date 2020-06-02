@@ -8,6 +8,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.MapsId;
 import javax.persistence.Table;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import br.com.magmatecnologia.entities.interfaces.EntidadeVinculavelAEstabelecimento;
 import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import br.com.magmatecnologia.entitys.listeners.CalculoEVariavelEOperacaoListener;
@@ -27,6 +29,7 @@ public class CalculoEVariavelEOperacao extends EntidadeVinculavelAEstabeleciment
 	@EmbeddedId
 	private CalculoEVariavelEOperacaoID calculoEVariavelEOperacaoID = new CalculoEVariavelEOperacaoID(); 
 	
+	@JsonIgnore
 	@ManyToOne
     @MapsId("idCalculo")
     @JoinColumn
