@@ -60,12 +60,16 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   listing_type_id: string;
 
+  @DisabledToEdit()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis'})
   quantidadeDeProdutosDisponiveis: number;
 
+  @DisabledToEdit()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario'})
   valorUnitario: number;
+
   @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}'})
+  @DisabledToEdit()
   valorVendaSugerido: number;
 
   @NotShowInList()

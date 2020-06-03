@@ -92,17 +92,17 @@ decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments:
 quantidadeDeProdutosDisponiveis: {
 name: 'quantidadeDeProdutosDisponiveis', 
 type: 'number', 
-decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis\'})', arguments: [{uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis'}]}]
+decorators: [{name: 'DisabledToEdit', declaration: '@DisabledToEdit()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis\'})', arguments: [{uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis'}]}]
 }, 
 valorUnitario: {
 name: 'valorUnitario', 
 type: 'number', 
-decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario\'})', arguments: [{uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario'}]}]
+decorators: [{name: 'DisabledToEdit', declaration: '@DisabledToEdit()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario\'})', arguments: [{uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario'}]}]
 }, 
 valorVendaSugerido: {
 name: 'valorVendaSugerido', 
 type: 'number', 
-decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}\'})', arguments: [{uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}'}]}]
+decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}\'})', arguments: [{uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}'}]}, {name: 'DisabledToEdit', declaration: '@DisabledToEdit()', arguments: []}]
 }, 
 descricao: {
 name: 'descricao', 

@@ -113,8 +113,8 @@ RUN cp ./rock/scripts/deployRkEurekaServer.sh /etc/service/RkEurekaServer/run
 # RUN cp ./rock/scripts/deployRkMfMaster.sh /etc/service/RkMfMaster/run
 
 # # RkMsCentralEstoque
-# RUN mkdir /etc/service/RkMsCentralEstoque
-# RUN cp ./rock/scripts/deployRkMsCentralEstoque.sh /etc/service/RkMsCentralEstoque/run
+RUN mkdir /etc/service/RkMsCentralEstoque
+RUN cp ./rock/scripts/deployRkMsCentralEstoque.sh /etc/service/RkMsCentralEstoque/run
 
 # # RkMsCentralMercadoLivre
 
@@ -125,6 +125,11 @@ RUN cp ./rock/scripts/deployRkEurekaServer.sh /etc/service/RkEurekaServer/run
 
 RUN mkdir /etc/service/RkMsCentralUsuarios
 RUN cp ./rock/scripts/deployRkMsCentralUsuarios.sh /etc/service/RkMsCentralUsuarios/run
+
+# # RkMsCentralVendas
+
+RUN mkdir /etc/service/RkMsCentralVendas
+RUN cp ./rock/scripts/deployRkMsCentralVendas.sh /etc/service/RkMsCentralVendas/run
 
 # RkZuulServer
 
