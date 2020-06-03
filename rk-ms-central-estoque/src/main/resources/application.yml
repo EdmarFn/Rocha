@@ -29,7 +29,7 @@ eureka:
     serviceUrl:
       defaultZone: http://@eureka.host@:@eureka.port@/eureka/
   instance:
-    preferIpAddress: true
+    preferIpAddress: false
     hostname: @eureka.host@
     homePageUrl: @eureka.host@:@rkMsCentralEstoque.port@
     nonSecurePortEnabled: true
