@@ -43,7 +43,7 @@ public class CalculoService {
 				break;
 			}
 
-			valorRetorno = toResultado(variavelEOperacao, valorUtilizadoNaOperacao);
+			valorRetorno += toResultado(variavelEOperacao, valorUtilizadoNaOperacao);
 
 		}
 
@@ -58,13 +58,13 @@ public class CalculoService {
 			valorRetorno = valorUtilizadoNaOperacao * variavelEOperacao.getValor();
 			break;
 		case SOMA:
-			valorRetorno = valorUtilizadoNaOperacao + variavelEOperacao.getValor();
+			valorRetorno = variavelEOperacao.getValor();
 			break;
 		case DIVISAO:
 			valorRetorno = valorUtilizadoNaOperacao / variavelEOperacao.getValor();
 			break;
 		case SUBTRACAO:
-			valorRetorno = valorUtilizadoNaOperacao - variavelEOperacao.getValor();
+			valorRetorno = variavelEOperacao.getValor() * (-1);
 			break;
 		}
 		return valorRetorno;
