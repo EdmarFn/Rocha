@@ -17,3 +17,7 @@ docker stop $(docker ps -aq)
 docker container prune
 docker build -f dockerfile -t magmatecnologia/svs-teste . 
 docker run -p 8080:8080 -p 9990:9990 -p 22:22 -it magmatecnologia/svs-teste
+
+
+# PARA ALTERAR ENDEREÇOS OU PORTAS
+	-ALÉM ARQUIVOS: reconstruirEExecutarDocker, dockerfile ./root/.bash_profile
