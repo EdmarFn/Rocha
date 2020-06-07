@@ -14,7 +14,7 @@ export class LoginComponent implements OnInit{
 
   public loginForm: FormGroup;
   public GOOGLE_AUTH_URL = '';
-  public urlToRedirectAfterLogin = window.location.href + 'centrais';
+  public urlToRedirectAfterLogin = window.location.href + 'home';
   public urlRkMsCentralUsuarios = '';
   title = 'Rocha';
 
