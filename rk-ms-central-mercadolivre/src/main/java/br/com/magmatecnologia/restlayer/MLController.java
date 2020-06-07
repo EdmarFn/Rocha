@@ -3,11 +3,16 @@ package br.com.magmatecnologia.restlayer;
 import java.util.List;
 
 import javax.servlet.http.HttpServletResponse;
+import javax.ws.rs.core.Request;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.magmatecnologia.feign.clients.CategoriasMLClient;
@@ -39,6 +44,12 @@ public class MLController {
 	public List<CategoriaMLVO> listRootCategories(@PathVariable("category_id_root") String category_id) throws ApiException {
 		CategoriaMLVO categorias = categoriasMLClient.findById(category_id);
 		return categorias.getChildren_categories();
+	}
+
+	@PostMapping(path = "/ml/notificacoes")
+	public @ResponseBody ResponseEntity<String> queueNotifications(Request request) throws ApiException {
+		System.out.println(request);
+		return new ResponseEntity<String>("POST Response", HttpStatus.OK);
 	}
 
 	@ExceptionHandler({ ApiException.class })

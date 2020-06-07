@@ -1,34 +1,28 @@
 package br.com.magmatecnologia.schedulers;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import br.com.magmatecnologia.feign.vos.AnuncioProduto;
 import br.com.magmatecnologia.feign.vos.CategoriaMLVO;
+import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;
+import br.com.magmatecnologia.services.MLService;
 
 @Component
-public class GetDadosDominioMLScheduler {
+public class SchedulerPostAnuncioProdutoMercadoLivre {
 
-//	@Autowired
-//	private CategoriasMLClient categoriasMLClient;
-//
-//	@Autowired
-//	private TiposPublicacaoMLClient tiposPublicacaoMLClient;
-//
-//	@Autowired
-//	private CategoriasMLRepository categoriasMLRepository;
-//
-//	@Autowired
-//	private TiposPublicacaoMLRepository tiposPublicacaoMLRepository;
+	@Autowired
+	private AnuncioProdutoRepository anuncioProdutoRepository;
+
+	@Autowired
+	private MLService mlService;
 
 //	@Scheduled(fixedRate = 300000)
-	public void reportCurrentTime() {
-//		categoriasMLClient.listRootCategories().forEach(rootCategory -> {
-//			CategoriaMLVO category = categoriasMLClient.findById(rootCategory.getId());
-//			salvarCategoriaMLVO(category);
-//		});
-//		tiposPublicacaoMLClient.list().forEach(tpml -> {
-////			tiposPublicacaoMLRepository.save(tpml);
-//		});
-
+	public void postAnunciosProdutosComIdNull() {
+		List<AnuncioProduto> anuncios = anuncioProdutoRepository.findByIdIsNull();
+		mlService.anunciar(anuncios);
 	}
 
 	public void salvarCategoriaMLVO(CategoriaMLVO category) {

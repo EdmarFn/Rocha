@@ -52,7 +52,7 @@ ENV PATH_ROCK=/rock/project
 ENV PATH_SCRIPTS_ROCK=/rock/scripts
 ENV PATH_LOG_ROCK=/var/log/rock
 ENV HOST_NAME=rocksoft.hopto.org
-ENV NGINX_PORT_EXTERNALLY=8080
+ENV NGINX_PORT_EXTERNALLY=8081
 
 # clone do projeto rocha
 RUN git config --global http.sslVerify false

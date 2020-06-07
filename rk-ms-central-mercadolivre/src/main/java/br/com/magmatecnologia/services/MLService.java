@@ -31,7 +31,7 @@ public class MLService {
 	private AnuncioProdutoRepository anuncioProdutoRepository;
 	
 	public AnuncioProduto anunciarAndSync(AnuncioProduto anuncioProduto) throws ApiException {
-		anuncioProduto = anunciarAndSync(anuncioProduto);
+		anuncioProduto = anunciar(anuncioProduto);
 		anuncioProdutoRepository.save(anuncioProduto);
 		return anuncioProduto;
 	}
@@ -68,6 +68,4 @@ public class MLService {
 		});
 		return anunciosRetorno;
 	}
-	
-	
 }

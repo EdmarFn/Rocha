@@ -1,19 +1,13 @@
 package br.com.magmatecnologia;
 
 import java.io.IOException;
-import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.stereotype.Component;
 
 import br.com.magmatecnologia.exceptions.IntegrationMLException;
-import br.com.magmatecnologia.feign.vos.AnuncioProduto;
-import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;
-import br.com.magmatecnologia.services.MLService;
 import br.com.magmatecnologia.utils.UtilsHttp;
 import feign.Response;
 import feign.codec.ErrorDecoder;
@@ -26,23 +20,6 @@ public class RkMsCentralMercadolivreApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(RkMsCentralMercadolivreApplication.class, args);
-	}
-	
-	@Component
-	public class MyRunner implements CommandLineRunner {
-		@Autowired
-		private AnuncioProdutoRepository anuncioProdutoRepository;
-		
-		@Autowired
-		private MLService mlService;
-		
-		
-		@Override
-		public void run(String... args) throws Exception {
-			List<AnuncioProduto> anuncios = anuncioProdutoRepository.findByIdIsNull();
-			mlService.anunciar(anuncios);
-		}
-	
 	}
 	
 	@Component

@@ -12,10 +12,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.magmatecnologia.RkMsCentralMercadolivreApplication.MyRunner;
 import br.com.magmatecnologia.configuration.DadosRequisicao;
 import br.com.magmatecnologia.entities.DadosAutenticacaoML;
 import br.com.magmatecnologia.repositories.DadosAutenticacaoMLRepository;
+import br.com.magmatecnologia.schedulers.SchedulerPostAnuncioProdutoMercadoLivre;
 import br.com.magmatecnologia.services.AutenticacaoMLService;
 import br.com.magmatecnologia.services.DadosAutenticacaoMLService;
 import io.swagger.client.ApiException;
@@ -36,7 +36,7 @@ public class AutenticacaoController {
 	private DadosRequisicao dadosRequisicao;
 	
 	@Autowired
-	private MyRunner myRunner;
+	private SchedulerPostAnuncioProdutoMercadoLivre schedulerPostAnuncioProdutoMercadoLivre;
 
 	@GetMapping(path = "/urlAutenticacao")
 	public UrlAutenticacao method(HttpServletResponse httpServletResponse) throws ApiException {
@@ -57,7 +57,7 @@ public class AutenticacaoController {
 	
 	@GetMapping(path = "/ml/test")
 	public void method() throws Exception {
-		myRunner.run();
+		schedulerPostAnuncioProdutoMercadoLivre.postAnunciosProdutosComIdNull();
 	}
 	
 	@PostMapping(path = "/dadosAutenticacao")
