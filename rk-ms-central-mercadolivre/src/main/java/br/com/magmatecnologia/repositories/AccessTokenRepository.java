@@ -9,4 +9,6 @@ public interface AccessTokenRepository
 		extends EntidadeLogicamenteDeletavelRepository<AccessToken, Long>
 {
 	List<AccessToken> findFirstByIdEstabelecimento(Long idEstabelecimento);
+
+	AccessToken findFirstByUserIdOrderByInstanteGeracaoDesc(Long userId);
 }

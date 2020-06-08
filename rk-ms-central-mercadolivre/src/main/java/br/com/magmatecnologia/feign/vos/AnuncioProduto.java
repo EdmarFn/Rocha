@@ -57,6 +57,7 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 	@ElementCollection(fetch = FetchType.EAGER) // 1
 	private List<String> imagensUrls = new ArrayList<String>();
 	
+	@Column(length = 4000)
 	private String mensagemDeErroNaPublicacao;
 	
 	public String getListing_type_id() {

@@ -52,7 +52,8 @@ export class ConfMlComponent implements OnInit {
   onClickBotaoAutenticarML() {
     this.getUrlRkMsCentralMercadoLivreWhenLoaded().then((enderecoRkMsCentralMercadoLivre: string) => {
       this.httpClient.get(enderecoRkMsCentralMercadoLivre + 'urlAutenticacao').toPromise().then((response: ContainerValue) => {
-        window.location.href = response.value;
+        // window.location.href = response.value;
+        window.open(response.value);
       });
     });
   }

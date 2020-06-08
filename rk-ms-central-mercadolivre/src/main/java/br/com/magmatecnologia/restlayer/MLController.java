@@ -1,9 +1,9 @@
 package br.com.magmatecnologia.restlayer;
 
+import java.io.IOException;
 import java.util.List;
 
 import javax.servlet.http.HttpServletResponse;
-import javax.ws.rs.core.Request;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -12,13 +12,17 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.magmatecnologia.entities.NotificacaoML;
+import br.com.magmatecnologia.exceptions.ProcessamentoNotificacaoMLException;
 import br.com.magmatecnologia.feign.clients.CategoriasMLClient;
 import br.com.magmatecnologia.feign.clients.TiposPublicacaoMLClient;
 import br.com.magmatecnologia.feign.vos.CategoriaMLVO;
 import br.com.magmatecnologia.feign.vos.TipoPublicacaoMLVO;
+import br.com.magmatecnologia.services.NotificacaoService;
 import io.swagger.client.ApiException;
 
 @RestController
@@ -26,7 +30,11 @@ public class MLController {
 	
 	@Autowired
 	private CategoriasMLClient categoriasMLClient;
+
 	
+	@Autowired
+	private NotificacaoService notificacaoService;
+
 	@Autowired
 	private TiposPublicacaoMLClient tiposPublicacaoMLClient;
 
@@ -47,8 +55,9 @@ public class MLController {
 	}
 
 	@PostMapping(path = "/ml/notificacoes")
-	public @ResponseBody ResponseEntity<String> queueNotifications(Request request) throws ApiException {
-		System.out.println(request);
+	public @ResponseBody ResponseEntity<String> queueNotifications(@RequestBody NotificacaoML notificacaoML)
+			throws ApiException, IOException, ProcessamentoNotificacaoMLException {
+		notificacaoService.processarNotificacao(notificacaoML);
 		return new ResponseEntity<String>("POST Response", HttpStatus.OK);
 	}
 
