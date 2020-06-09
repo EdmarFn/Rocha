@@ -70,6 +70,10 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
 
   @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}'})
   valorVendaSugerido: number;
+  
+  @BigText()
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}/produtosML/${#this.idProduto}/descricao'})
+  descricaoSugerida: number;
 
   @NotShowInList()
   @BigText()

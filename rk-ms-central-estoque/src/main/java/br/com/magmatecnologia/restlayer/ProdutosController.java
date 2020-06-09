@@ -64,6 +64,16 @@ public class ProdutosController {
 
 	}
 
+	@GetMapping(path = "/produtos/{idProduto}")
+	private Produto obterProduto(@PathVariable("idProduto") Long idProduto) throws ItemNaoEncontradoException {
+		Produto produto = produtoRepository.findById(idProduto).get();
+		if (produto == null) {
+			throw new ItemNaoEncontradoException();
+		}
+		return produto;
+
+	}
+
 	@ExceptionHandler({ ItemNaoEncontradoException.class })
 	public void handleException(HttpServletResponse response) {
 		response.setStatus(404);
