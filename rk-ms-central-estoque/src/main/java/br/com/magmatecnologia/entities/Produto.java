@@ -10,6 +10,10 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
 
 import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import lombok.Data;
@@ -47,5 +51,13 @@ public class Produto
 	// refere-se ao código do produto no fabricante
 	@Column(nullable = true)
 	private String codigo;
+
+	@Transient
+	@JsonProperty(access = Access.READ_ONLY)
+	private String codigoENome;
+
+	public String getCodigoENome() {
+		return this.codigo + " - " + this.nome;
+	}
 		
 }
