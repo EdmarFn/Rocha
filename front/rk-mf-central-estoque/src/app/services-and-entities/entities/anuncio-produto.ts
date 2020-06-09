@@ -12,6 +12,7 @@ import { DisabledToEdit } from '../../../commons/metadata-generator/annotations/
 import { HiddenIfNullOrEmpty } from '../../../commons/metadata-generator/annotations/hidden-if-null-or-empty';
 import { NotShowInList } from '../../../commons/metadata-generator/annotations/not-show-in-list';
 import { DefaultValue } from '../../../commons/metadata-generator/annotations/default-value';
+import { NotRequired } from '../../../commons/metadata-generator/annotations/not-required';
 @GenerateMetadata()
 export class AnuncioProduto extends ObjetoSpringDataRest implements IdentificavelENomeavel<number> {
 
@@ -34,6 +35,7 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_after_root}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   category_before_leaf: string;
 
+  @NotRequired()
   @NotShowInList()
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_before_leaf}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   category_id: string;

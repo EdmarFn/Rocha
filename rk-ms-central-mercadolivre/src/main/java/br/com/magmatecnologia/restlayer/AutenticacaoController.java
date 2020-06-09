@@ -16,7 +16,7 @@ import br.com.magmatecnologia.configuration.DadosRequisicao;
 import br.com.magmatecnologia.entities.DadosAutenticacaoML;
 import br.com.magmatecnologia.repositories.DadosAutenticacaoMLRepository;
 import br.com.magmatecnologia.schedulers.SchedulerPostAnuncioProdutoMercadoLivre;
-import br.com.magmatecnologia.services.AutenticacaoMLService;
+import br.com.magmatecnologia.services.MLService;
 import br.com.magmatecnologia.services.DadosAutenticacaoMLService;
 import io.swagger.client.ApiException;
 
@@ -27,7 +27,7 @@ public class AutenticacaoController {
 	private DadosAutenticacaoMLRepository dadosAutenticacaoMLRepository;
 
 	@Autowired
-	private AutenticacaoMLService autenticacaoMLService;
+	private MLService mLService;
 	
 	@Autowired
 	private DadosAutenticacaoMLService dadosAutenticacaoMLService;
@@ -40,7 +40,7 @@ public class AutenticacaoController {
 
 	@GetMapping(path = "/urlAutenticacao")
 	public UrlAutenticacao method(HttpServletResponse httpServletResponse) throws ApiException {
-		return new UrlAutenticacao(autenticacaoMLService.obterUrlDeAutenticacao());
+		return new UrlAutenticacao(mLService.obterUrlDeAutenticacao());
 	}
 
 	@GetMapping(path = "/redirectUriML")
@@ -72,7 +72,7 @@ public class AutenticacaoController {
 		}
 		dadosAutenticacaoMLRepository
 				.save(dadosAutenticacaoML);
-		autenticacaoMLService.obterAccessToken(dadosAutenticacaoML.getIdEstabelecimento());
+		mLService.obterAccessToken(dadosAutenticacaoML.getIdEstabelecimento());
 	}
 	
 	@SuppressWarnings("rawtypes")

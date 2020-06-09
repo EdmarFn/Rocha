@@ -57,7 +57,7 @@ decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments:
 category_id: {
 name: 'category_id', 
 type: 'string', 
-decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_before_leaf}\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_before_leaf}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
+decorators: [{name: 'NotRequired', declaration: '@NotRequired()', arguments: []}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_before_leaf}\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_before_leaf}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
 }, 
 idProduto: {
 name: 'idProduto', 
@@ -347,6 +347,7 @@ BigText: {name: 'BigText', relativePath: '\\src\\commons\\metadata-generator\\an
 ,IdPiece: {name: 'IdPiece', relativePath: '\\src\\commons\\metadata-generator\\annotations\\id-piece.ts', declarationParameters: 'namePropertyInOwner: string, metadataClassThatRepresents: string' , parameters: {namePropertyInOwner: {name:'namePropertyInOwner',type:'string',optional:false,index:0},metadataClassThatRepresents: {name:'metadataClassThatRepresents',type:'string',optional:false,index:1}}}
 ,Id: {name: 'Id', relativePath: '\\src\\commons\\metadata-generator\\annotations\\id.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,Money: {name: 'Money', relativePath: '\\src\\commons\\metadata-generator\\annotations\\money.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
+,NotRequired: {name: 'NotRequired', relativePath: '\\src\\commons\\metadata-generator\\annotations\\not-required.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,NotShowInList: {name: 'NotShowInList', relativePath: '\\src\\commons\\metadata-generator\\annotations\\not-show-in-list.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,OnlyDecimal: {name: 'OnlyDecimal', relativePath: '\\src\\commons\\metadata-generator\\annotations\\only-decimal.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}
 ,OnlyInt: {name: 'OnlyInt', relativePath: '\\src\\commons\\metadata-generator\\annotations\\only-int.ts', declarationParameters: 'teste?: any' , parameters: {teste: {name:'teste',type:'any',optional:true,index:0}}}

@@ -171,10 +171,11 @@ export class MagicFormComponent implements OnInit {
     const objetoToParameterGroup = {};
     let textoParametroGroupToEval = '{';
     fields.forEach((field: Field, index) => {
+      const metadataUtils = MetadataUtils.get(this.repositoryMetadata);
       if (this.seCampoIsDeTipoMapeadoNoMetadata(field) && !this.ifFieldIsId(field)) {
         this.promisesThatLoadRepositories.push(
           this.adicionarRepositorioDeOpcoesParaSelecao(field,
-            MetadataUtils.get(this.repositoryMetadata).getClassInMetadataThatRepresentsTypeOfField(field)));
+            metadataUtils.getClassInMetadataThatRepresentsTypeOfField(field)));
       }
       if (this.ifFieldHasAnnotationDropDown(field, this.repositoryMetadata)) {
         this.adicionarRepositorioByFieldParaSelecao(field);
@@ -195,10 +196,18 @@ export class MagicFormComponent implements OnInit {
         }
       }
 
+      let opcoesField = null;
+      if (this.ifFieldIsId(field)) {
+        opcoesField = null;
+      } else if (this.ifFieldIsArray(field) || metadataUtils.ifFieldHasDecorator(field, this.repositoryMetadata.Decorators.NotRequired)) {
+        opcoesField = [];
+       } else {
+         opcoesField = Validators.required;
+       }
+
       objetoToParameterGroup[field.name] =
       [objectForm ? objectForm[field.name] : '',
-      this.ifFieldIsId(field) ? null :
-      this.ifFieldIsArray(field) ? [] : Validators.required];
+      opcoesField];
     });
 
     if (this.promisesThatLoadRepositories.length !== 0) {

@@ -8,14 +8,17 @@ import org.springframework.stereotype.Service;
 import br.com.magmatecnologia.entities.NotificacaoML;
 import br.com.magmatecnologia.entities.ml.AccessToken;
 import br.com.magmatecnologia.entities.ml.enums.TipoNotificacaoEnum;
+import br.com.magmatecnologia.exceptions.IntegrationMLException;
 import br.com.magmatecnologia.exceptions.ProcessamentoNotificacaoMLException;
 import br.com.magmatecnologia.feign.clients.QuestionsMLClient;
+import br.com.magmatecnologia.feign.vos.QuestionMLVO;
 import br.com.magmatecnologia.repositories.AccessTokenRepository;
 import br.com.magmatecnologia.utils.UtilsHttp;
 import feign.Response;
+import io.swagger.client.api.DefaultApi;
 
 @Service
-public class NotificacaoService {
+public class NotificacaoMLService {
 
 	@Autowired
 	private QuestionsMLClient questionsMLClient;
@@ -55,12 +58,11 @@ public class NotificacaoService {
 			throw new ProcessamentoNotificacaoMLException("Nenhum access_token para o user_id foi encontrado",
 					new NullPointerException());
 		}
-		Response questao = questionsMLClient.obterQuestao(notificacaoML.idOfResource(), accessToken.getAccess_token());
 		try {
-			String body = UtilsHttp.extractBody(questao);
-			System.out.println(body);
-		} catch (IOException e) {
-			throw new ProcessamentoNotificacaoMLException(e);
+			QuestionMLVO questao = questionsMLClient.obterQuestao(notificacaoML.idOfResource(),
+					accessToken.getAccess_token());
+		} catch (IntegrationMLException e) {
+			throw new ProcessamentoNotificacaoMLException(e.getMessage(), e);
 		}
 
 	}

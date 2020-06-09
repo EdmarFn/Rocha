@@ -22,7 +22,7 @@ import br.com.magmatecnologia.feign.clients.CategoriasMLClient;
 import br.com.magmatecnologia.feign.clients.TiposPublicacaoMLClient;
 import br.com.magmatecnologia.feign.vos.CategoriaMLVO;
 import br.com.magmatecnologia.feign.vos.TipoPublicacaoMLVO;
-import br.com.magmatecnologia.services.NotificacaoService;
+import br.com.magmatecnologia.services.NotificacaoMLService;
 import io.swagger.client.ApiException;
 
 @RestController
@@ -33,7 +33,7 @@ public class MLController {
 
 	
 	@Autowired
-	private NotificacaoService notificacaoService;
+	private NotificacaoMLService notificacaoService;
 
 	@Autowired
 	private TiposPublicacaoMLClient tiposPublicacaoMLClient;
@@ -58,7 +58,7 @@ public class MLController {
 	public @ResponseBody ResponseEntity<String> queueNotifications(@RequestBody NotificacaoML notificacaoML)
 			throws ApiException, IOException, ProcessamentoNotificacaoMLException {
 		notificacaoService.processarNotificacao(notificacaoML);
-		return new ResponseEntity<String>("POST Response", HttpStatus.OK);
+		return new ResponseEntity<String>("Ok", HttpStatus.OK);
 	}
 
 	@ExceptionHandler({ ApiException.class })

@@ -1,0 +1,3 @@
+INSERT INTO public.anuncio_produto
+(id, flag_ativo, data_hora_alteracao, data_hora_inclusao, email_responsavel_alteracao, email_responsavel_inclusao, id_estabelecimento, available_quantity, buying_mode, category_after_root, category_before_leaf, category_id, category_id_root, "condition", currency_id, descricao, id_ml, id_entrada_produto, listing_type_id, mensagem_de_erro_na_publicacao, price, title, video_id, warranty)
+VALUES(3, true, '2020-06-08 17:43:38.152', '2020-06-08 17:24:03.126', NULL, NULL, 1, 10, 'buy_it_now', 'MLB1712', 'MLB430796', 'MLB438774', 'MLB1648', 'new', 'BRL', 'tft ftiftfryiftgfvk fv tiufyt f fu uk tg t vt', 'MLB1552252580', 'E11P2', 'gold_special', '', 50, 'Item De Test - No Ofertar', NULL, NULL);

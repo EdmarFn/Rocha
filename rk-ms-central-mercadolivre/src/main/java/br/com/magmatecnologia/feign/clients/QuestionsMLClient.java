@@ -5,10 +5,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import feign.Response;
+import br.com.magmatecnologia.exceptions.IntegrationMLException;
+import br.com.magmatecnologia.feign.vos.QuestionMLVO;
 
 @FeignClient(name="questionsMLClient", url = "https://api.mercadolibre.com/questions")
 public interface QuestionsMLClient {
 	 	@GetMapping("/{question_id}")
-	    public Response obterQuestao(@PathVariable("question_id") String question_id, @RequestParam("access_token") String access_token);
+	public QuestionMLVO obterQuestao(@PathVariable("question_id") String question_id,
+			@RequestParam("access_token") String access_token) throws IntegrationMLException;
 }

@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import br.com.magmatecnologia.feign.vos.AnuncioProduto;
 import br.com.magmatecnologia.feign.vos.CategoriaMLVO;
 import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;
-import br.com.magmatecnologia.services.MLService;
+import br.com.magmatecnologia.services.AnuncioMLService;
 
 @Component
 public class SchedulerPostAnuncioProdutoMercadoLivre {
@@ -17,7 +17,7 @@ public class SchedulerPostAnuncioProdutoMercadoLivre {
 	private AnuncioProdutoRepository anuncioProdutoRepository;
 
 	@Autowired
-	private MLService mlService;
+	private AnuncioMLService mlService;
 
 //	@Scheduled(fixedRate = 300000)
 	public void postAnunciosProdutosComIdNull() {

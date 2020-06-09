@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import br.com.magmatecnologia.entities.DadosAutenticacaoML;
-import br.com.magmatecnologia.services.AutenticacaoMLService;
+import br.com.magmatecnologia.services.MLService;
 import br.com.magmatecnologia.services.DadosAutenticacaoMLService;
 
 @RunWith(SpringRunner.class)
@@ -23,8 +23,8 @@ public class GetDadosDominioMLSchedulerTests {
 	    static class EmployeeServiceImplTestContextConfiguration {
 	  
 	        @Bean
-	        public AutenticacaoMLService autenticacaoMLService() {
-	            return new AutenticacaoMLService();
+	        public MLService autenticacaoMLService() {
+	            return new MLService();
 	        }
 	    }
 	 

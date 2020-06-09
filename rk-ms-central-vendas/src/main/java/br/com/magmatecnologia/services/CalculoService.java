@@ -1,5 +1,6 @@
 package br.com.magmatecnologia.services;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -27,26 +28,82 @@ public class CalculoService {
 		if (calculo == null) {
 			throw new ItemNaoEncontradoException();
 		}
-		List<CalculoEVariavelEOperacao> calculosVariaveisEOperacoes = calculo.getVariaveisEOperacoes();
-		List<CalculoEVariavelEOperacao> calculosVariaveisEOperacoesOrdenado = calculosVariaveisEOperacoes.stream()
+		List<CalculoEVariavelEOperacao> listaCvosSemRepetidos = toListWithMergeDosComMesmaOrdemTipoEOperacao(
+				calculo.getVariaveisEOperacoes());
+		List<CalculoEVariavelEOperacao> calculosVariaveisEOperacoesOrdenado = listaCvosSemRepetidos.stream()
 				.sorted((cvo1, cvo2) -> cvo1.getPosicao().compareTo(cvo2.getPosicao())).collect(Collectors.toList());
+
 		for (CalculoEVariavelEOperacao calculoEVariavelEOperacao : calculosVariaveisEOperacoesOrdenado) {
 			VariavelEOperacao variavelEOperacao = calculoEVariavelEOperacao.getVariavelEOperacao();
-			Double valorUtilizadoNaOperacao = null;
 			TipoValorEnum tipoValorEmQueIncide = variavelEOperacao.getTipoValorEmQueIncide();
 			switch (tipoValorEmQueIncide) {
 			case FINAL:
-				valorUtilizadoNaOperacao = valorRetorno;
+				valorRetorno += toResultadoValorFinal(variavelEOperacao, valorRetorno);
 				break;
 			case PRINCIPAL:
-				valorUtilizadoNaOperacao = valorBase;
+				valorRetorno += toResultado(variavelEOperacao, valorBase);
 				break;
 			}
 
-			valorRetorno += toResultado(variavelEOperacao, valorUtilizadoNaOperacao);
-
 		}
 
+		return valorRetorno;
+	}
+
+	private List<CalculoEVariavelEOperacao> toListWithMergeDosComMesmaOrdemTipoEOperacao(
+			List<CalculoEVariavelEOperacao> calculosVariaveisEOperacoes) {
+		List<CalculoEVariavelEOperacao> listaCvosSemRepetidos = new ArrayList<CalculoEVariavelEOperacao>();
+		for (CalculoEVariavelEOperacao calculoEVariavelEOperacao : calculosVariaveisEOperacoes) {
+			Integer posicaoCvo = obterPosicaoDeVariavelEOperacaoComPosicao(listaCvosSemRepetidos,
+					calculoEVariavelEOperacao.getPosicao());
+			VariavelEOperacao variavelEOperacaoCandidataInclusao = calculoEVariavelEOperacao.getVariavelEOperacao();
+			VariavelEOperacao variavelEOperacaoJaInclusa = calculosVariaveisEOperacoes.get(posicaoCvo)
+					.getVariavelEOperacao();
+			if (posicaoCvo != -1
+					&& variavelEOperacaoJaInclusa.getTipoValorEmQueIncide() == variavelEOperacaoCandidataInclusao
+							.getTipoValorEmQueIncide()
+					&& variavelEOperacaoJaInclusa.getOperacao() == variavelEOperacaoCandidataInclusao.getOperacao()) {
+
+				variavelEOperacaoJaInclusa.setValor(
+						variavelEOperacaoJaInclusa.getValor() + variavelEOperacaoCandidataInclusao.getValor());
+
+			} else {
+				listaCvosSemRepetidos.add(calculoEVariavelEOperacao);
+			}
+		}
+		return listaCvosSemRepetidos;
+	}
+
+	public Integer obterPosicaoDeVariavelEOperacaoComPosicao(List<CalculoEVariavelEOperacao> listaCvo,
+			Integer posicao) {
+		for (int i = 0; i < listaCvo.size(); i++) {
+			CalculoEVariavelEOperacao cvo = listaCvo.get(i);
+			if (cvo.getPosicao() == posicao) {
+				return i;
+			}
+		}
+		return -1;
+
+	}
+
+	private Double toResultadoValorFinal(VariavelEOperacao variavelEOperacao, Double valorUtilizadoNaOperacao) {
+
+		Double valorRetorno = 0.0;
+		OperacaoEnum operacao = variavelEOperacao.getOperacao();
+		switch (operacao) {
+		case MULTIPLICACAO:
+			valorRetorno = (valorUtilizadoNaOperacao / (1 - variavelEOperacao.getValor())) - valorUtilizadoNaOperacao;
+			break;
+		case SOMA:
+			valorRetorno = variavelEOperacao.getValor();
+			break;
+		case DIVISAO:
+			valorRetorno = valorUtilizadoNaOperacao / variavelEOperacao.getValor();
+			break;
+		case SUBTRACAO:
+			valorRetorno = variavelEOperacao.getValor() * (-1);
+			break;
+		}
 		return valorRetorno;
 	}
 
