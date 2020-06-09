@@ -57,13 +57,14 @@ public class CalculoService {
 			Integer posicaoCvo = obterPosicaoDeVariavelEOperacaoComPosicao(listaCvosSemRepetidos,
 					calculoEVariavelEOperacao.getPosicao());
 			VariavelEOperacao variavelEOperacaoCandidataInclusao = calculoEVariavelEOperacao.getVariavelEOperacao();
-			VariavelEOperacao variavelEOperacaoJaInclusa = calculosVariaveisEOperacoes.get(posicaoCvo)
-					.getVariavelEOperacao();
-			if (posicaoCvo != -1
-					&& variavelEOperacaoJaInclusa.getTipoValorEmQueIncide() == variavelEOperacaoCandidataInclusao
-							.getTipoValorEmQueIncide()
-					&& variavelEOperacaoJaInclusa.getOperacao() == variavelEOperacaoCandidataInclusao.getOperacao()) {
 
+			if (posicaoCvo != -1
+					&& calculosVariaveisEOperacoes.get(posicaoCvo).getVariavelEOperacao()
+							.getTipoValorEmQueIncide() == variavelEOperacaoCandidataInclusao.getTipoValorEmQueIncide()
+					&& calculosVariaveisEOperacoes.get(posicaoCvo).getVariavelEOperacao()
+							.getOperacao() == variavelEOperacaoCandidataInclusao.getOperacao()) {
+				VariavelEOperacao variavelEOperacaoJaInclusa = calculosVariaveisEOperacoes.get(posicaoCvo)
+						.getVariavelEOperacao();
 				variavelEOperacaoJaInclusa.setValor(
 						variavelEOperacaoJaInclusa.getValor() + variavelEOperacaoCandidataInclusao.getValor());
 
