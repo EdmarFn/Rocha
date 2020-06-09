@@ -125,7 +125,9 @@ export class MagicFormComponent implements OnInit {
                   this.valoresDosCamposComDefaultValue.push({field, value: novoValor});
                   this.atualizarValorDeCampoNoFormulario(field, novoValor);
                   this.definirValorDosCamposComDefaultValue(objetoInForm);
-                });
+                }, (error => {
+                  throw error;
+                }));
               });
         }
       }

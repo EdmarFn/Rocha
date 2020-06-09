@@ -104,15 +104,10 @@ name: 'valorVendaSugerido',
 type: 'number', 
 decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}\'})', arguments: [{uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}'}]}]
 }, 
-descricaoSugerida: {
-name: 'descricaoSugerida', 
-type: 'number', 
-decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}/produtosML/${#this.idProduto}/descricao\'})', arguments: [{uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}/produtosML/${#this.idProduto}/descricao'}]}]
-}, 
 descricao: {
 name: 'descricao', 
 type: 'string', 
-decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'BigText', declaration: '@BigText()', arguments: []}]
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'BigText', declaration: '@BigText()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/descricao\'})', arguments: [{uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/descricao'}]}]
 }, 
 imagensUrls: {
 name: 'imagensUrls', 

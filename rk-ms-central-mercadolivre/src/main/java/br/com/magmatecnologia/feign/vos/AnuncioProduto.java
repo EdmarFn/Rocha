@@ -10,6 +10,7 @@ import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Lob;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 
@@ -49,6 +50,7 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 	@Transient
 	private TipoPublicacaoMLVO tipoPublicacaoMLVO;
 
+	@Column(length = 4000)
 	private String descricao;
 	private String video_id;
 	private String warranty;

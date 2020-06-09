@@ -35,8 +35,7 @@ public class AutenticacaoController {
 	@Autowired
 	private DadosRequisicao dadosRequisicao;
 	
-	@Autowired
-	private SchedulerPostAnuncioProdutoMercadoLivre schedulerPostAnuncioProdutoMercadoLivre;
+
 
 	@GetMapping(path = "/urlAutenticacao")
 	public UrlAutenticacao method(HttpServletResponse httpServletResponse) throws ApiException {
@@ -53,11 +52,6 @@ public class AutenticacaoController {
 		dadosAutenticacao.setToken(codigo);
 		dadosAutenticacaoMLRepository
 				.save(dadosAutenticacao);
-	}
-	
-	@GetMapping(path = "/ml/test")
-	public void method() throws Exception {
-		schedulerPostAnuncioProdutoMercadoLivre.postAnunciosProdutosComIdNull();
 	}
 	
 	@PostMapping(path = "/dadosAutenticacao")

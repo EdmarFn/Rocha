@@ -1,6 +1,8 @@
+import { AnuncioProdutoService } from './../../services-and-entities/services/anuncio-produto.service';
 import { Metadata } from './../../metadata';
 import { Component, OnInit } from '@angular/core';
 import { RepositoryMetadata } from 'src/commons/metadata-generator/repository-metadata';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-anuncio-produto',
@@ -9,7 +11,7 @@ import { RepositoryMetadata } from 'src/commons/metadata-generator/repository-me
 })
 export class AnuncioProdutoComponent implements OnInit {
 
-  constructor() { }
+  constructor(private anuncioProdutoService: AnuncioProdutoService) { }
 
   ngOnInit() {
   }
@@ -20,6 +22,14 @@ export class AnuncioProdutoComponent implements OnInit {
 
   getRepositoryMetadata(): RepositoryMetadata {
     return Metadata;
+  }
+
+  onClickBotaoPostarAnuncios() {
+    this.anuncioProdutoService.postarAnunciosAindaNaoPostados().then(response => {
+      window.alert('Postando...');
+    }, (error) => {
+      throw error;
+    });
   }
 
 }

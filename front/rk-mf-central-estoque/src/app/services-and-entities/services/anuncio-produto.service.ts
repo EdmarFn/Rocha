@@ -26,6 +26,15 @@ export class AnuncioProdutoService extends SpringBootService<AnuncioProduto> {
 
     // throw new Error("Method not implemented.");
   }
+
+  postarAnunciosAindaNaoPostados(): Promise<any> {
+    return this.getUrlRkMsCentralMercadoLivreWhenLoaded().then(url => {
+      return this.httpClient.get(url + 'ml/postarAnuncios').toPromise().then(response => response, error => {
+        throw error;
+      });
+    });
+  }
+
   public criarNovoT(): AnuncioProduto {
     return new AnuncioProduto();
   }
