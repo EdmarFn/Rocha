@@ -1,6 +1,6 @@
 # remover containers antigos
 docker stop rock-postgres
-docker rm rock-postgres
+# docker rm rock-postgres
 docker stop rock-apps
 docker rm rock-apps
 
@@ -14,7 +14,8 @@ docker network create --driver bridge rock-network
 
 cd ./postgres
 docker build -f dockerfile -t rock-postgres . 
-docker run --name rock-postgres -e POSTGRES_PASSWORD=123456 -p 5439:5432 -p 5432:5432 -d --network rock-network rock-postgres
+# docker run --name rock-postgres -e POSTGRES_PASSWORD=123456 -p 5439:5432 -p 5432:5432 -d --network rock-network rock-postgres
+docker start rock-postgres
 cd ..
 
 docker build -f dockerfile -t rock-apps . 
