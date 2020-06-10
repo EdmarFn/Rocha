@@ -29,7 +29,6 @@ interface RegistryOfFieldsWithDefaultValue {
   field: Field;
   value: any;
 }
-
 // interface RepositorioOpcoesByField {
 //   nameField: string;
 //   itemsDisponiveisEscolha: ItemDropDown[];
@@ -107,15 +106,15 @@ export class MagicFormComponent implements OnInit {
 
         if ((arrayOfFieldsQueAsAnotacoesDesteDependem.length === 0
             || !this.seFieldDependeDeOutroAindaNulo(field))) {
-
+              const declaracaoDecoratorDefaultValue = Metadata.Decorators.DefaultValue;
               const configDefaultValue: ConfigDefaultValue = MetadataUtils.get(this.repositoryMetadata)
               .getArgumentOfAnnotation(field,
-                                      Metadata.Decorators.DefaultValue,
-                                      Metadata.Decorators.DefaultValue.parameters.config) as ConfigDefaultValue;
+                                      declaracaoDecoratorDefaultValue,
+                                      declaracaoDecoratorDefaultValue.parameters.config) as ConfigDefaultValue;
               if (!configDefaultValue) {
-                throw new Error(`O parâmetro ${Metadata.Decorators.DropDown.parameters.config.name}
+                throw new Error(`O parâmetro ${declaracaoDecoratorDefaultValue.parameters.config.name}
                                 deve ser definido. Field: ${field.name};
-                                Annotation: ${Metadata.Decorators.DropDown.name};
+                                Annotation: ${declaracaoDecoratorDefaultValue.name};
                                 Casse: ${this.metadataClass.name}`);
               }
 
@@ -153,7 +152,10 @@ export class MagicFormComponent implements OnInit {
   onChangePropertyNecessairilyToOther(repositoryMetadata: RepositoryMetadata, metadataClass: MetadataClass, event?: any) {
     this.definirValorDosCamposComDefaultValue(this.obterObjetoPreenchidoPeloFormulario());
     this.obterFieldsDependentes(repositoryMetadata, metadataClass).forEach((field: Field) => {
-      this.adicionarRepositorioByFieldParaSelecao(field);
+      const metadataUtils = MetadataUtils.get(repositoryMetadata);
+      if (metadataUtils.ifFieldHasDecorator(field, repositoryMetadata.Decorators.DropDown)) {
+        this.adicionarRepositorioByFieldParaSelecao(field);
+      }
     });
   }
 
@@ -234,14 +236,15 @@ export class MagicFormComponent implements OnInit {
     if (this.ifFieldHasAnnotationDropDown(field, repositorioMetadata)
     && (arrayOfFieldsQueAsAnotacoesDesteDependem.length === 0
       || !this.seFieldDependeDeOutroAindaNulo(field))) {
+      const declarationOfDecoratorDropDown = Metadata.Decorators.DropDown;
       const configDropDown: ConfigDropDown = MetadataUtils.get(repositorioMetadata)
       .getArgumentOfAnnotation(field,
-                              Metadata.Decorators.DropDown,
-                              Metadata.Decorators.DropDown.parameters.config) as ConfigDropDown;
+                              declarationOfDecoratorDropDown,
+                              declarationOfDecoratorDropDown.parameters.config) as ConfigDropDown;
       if (!configDropDown) {
-        throw new Error(`O parâmetro ${Metadata.Decorators.DropDown.parameters.config.name}
+        throw new Error(`O parâmetro ${declarationOfDecoratorDropDown.parameters.config.name}
                         deve ser definido. Field: ${field.name};
-                        Annotation: ${Metadata.Decorators.DropDown.name};
+                        Annotation: ${declarationOfDecoratorDropDown.name};
                         Casse: ${this.metadataClass.name}`);
       }
       const objetoInForm = this.obterObjetoPreenchidoPeloFormulario();

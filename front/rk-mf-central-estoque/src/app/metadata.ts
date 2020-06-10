@@ -75,21 +75,6 @@ name: 'idEntradaProduto',
 type: 'string', 
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/?idProduto=${#this.idProduto}\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'nomeEntrada\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/?idProduto=${#this.idProduto}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nomeEntrada'}]}]
 }, 
-valorMercadoHigher: {
-name: 'valorMercadoHigher', 
-type: 'number', 
-decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet:  \'${getUrlRkMsCentralVendasWhenLoaded()', arguments: []}]
-}, 
-valorMercadoLower: {
-name: 'valorMercadoLower', 
-type: 'number', 
-decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet:  \'${getUrlRkMsCentralVendasWhenLoaded()', arguments: []}]
-}, 
-valorMercadModa: {
-name: 'valorMercadModa', 
-type: 'number', 
-decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet:  \'${getUrlRkMsCentralVendasWhenLoaded()', arguments: []}]
-}, 
 idCalculo: {
 name: 'idCalculo', 
 type: 'string', 
@@ -109,6 +94,21 @@ listing_type_id: {
 name: 'listing_type_id', 
 type: 'string', 
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
+}, 
+valorMercadoHigher: {
+name: 'valorMercadoHigher', 
+type: 'number', 
+decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/higher\'})', arguments: [{uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/higher'}]}]
+}, 
+valorMercadoLower: {
+name: 'valorMercadoLower', 
+type: 'number', 
+decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/lower\'})', arguments: [{uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/lower'}]}]
+}, 
+valorMercadoModa: {
+name: 'valorMercadoModa', 
+type: 'number', 
+decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/moda\'})', arguments: [{uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/moda'}]}]
 }, 
 quantidadeDeProdutosDisponiveis: {
 name: 'quantidadeDeProdutosDisponiveis', 

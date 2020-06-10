@@ -24,7 +24,7 @@ public class PesquisaPrecoMercadoController {
 	private ZoomIntegracaoService zoomIntegracaoService;
 
 
-	@GetMapping(path = "/pesquisa-preco-mercado/{idProduto}/zoom/moda")
+	@GetMapping(path = "/pesquisaPrecoMercado/{idProduto}/zoom/moda")
 	public Double obterModa(@PathVariable("idProduto") Long idProduto) throws IOException {
 		List<RegistroZoomVO> registrosZoom = zoomIntegracaoService.obterRegistrosNoZoom(idProduto);
 		Double[] precosEncontradosArray = toArrayPrecosEncontrados(registrosZoom);
@@ -32,7 +32,7 @@ public class PesquisaPrecoMercadoController {
 		return moda;
 	}
 
-	@GetMapping(path = "/pesquisa-preco-mercado/{idProduto}/zoom/lower")
+	@GetMapping(path = "/pesquisaPrecoMercado/{idProduto}/zoom/lower")
 	public Double obterLower(@PathVariable("idProduto") Long idProduto) throws IOException {
 		Double[] precosEncontradosArray = obterPrecosEncontradosNoZoomOrdenados(idProduto);
 		return precosEncontradosArray[0];
@@ -45,7 +45,7 @@ public class PesquisaPrecoMercadoController {
 		return precosEncontradosArray;
 	}
 
-	@GetMapping(path = "/pesquisa-preco-mercado/{idProduto}/zoom/higher")
+	@GetMapping(path = "/pesquisaPrecoMercado/{idProduto}/zoom/higher")
 	public Double obterHigher(@PathVariable("idProduto") Long idProduto) throws IOException {
 		Double[] precosEncontradosArray = obterPrecosEncontradosNoZoomOrdenados(idProduto);
 		return precosEncontradosArray[precosEncontradosArray.length - 1];

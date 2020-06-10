@@ -1,3 +1,4 @@
+import { PalavrasChavePesquisaPrecoMercadoService } from './services/palavras-chave-pesquisa-preco-mercado.service';
 import { OpcoesEnvioAnuncioProdutoML } from './entities/opcoes-envio-anuncio-produto-ml';
 import { AtributoAnuncioProdutoML } from './entities/atributo-anuncio-produto-ml';
 import { AtributoAnuncioProdutoMLService } from './services/atributo-anuncio-produto-ml.service';
@@ -37,6 +38,7 @@ class MapeamentosUtils {
       {metadataClass: Metadata.Classes.VariavelEOperacao, service: VariavelEOperacaoService},
       {metadataClass: Metadata.Classes.CalculoEVariavelEOperacao, service: CalculoEVariavelEOperacaoService},
       {metadataClass: Metadata.Classes.Calculo, service: CalculoService},
+      {metadataClass: Metadata.Classes.PalavrasChavePesquisaPrecoMercado, service: PalavrasChavePesquisaPrecoMercadoService},
       // ml
       {metadataClass: Metadata.Classes.AnuncioProduto, service: AnuncioProdutoService},
       {metadataClass: Metadata.Classes.OpcoesEnvioAnuncioProdutoML, service: OpcoesEnvioAnuncioProdutoMlService},

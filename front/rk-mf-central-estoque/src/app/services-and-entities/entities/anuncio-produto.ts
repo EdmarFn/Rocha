@@ -51,18 +51,6 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   idEntradaProduto: string;
 
   @NotShowInList()
-  @DefaultValue({uriToGet:  '${getUrlRkMsCentralVendasWhenLoaded()}pesquisa-preco-mercado/${#this.idProduto}/zoom/higher'})
-  valorMercadoHigher: number;
-
-  @NotShowInList()
-  @DefaultValue({uriToGet:  '${getUrlRkMsCentralVendasWhenLoaded()}pesquisa-preco-mercado/${#this.idProduto}/zoom/lower'})
-  valorMercadoLower: number;
-
-  @NotShowInList()
-  @DefaultValue({uriToGet:  '${getUrlRkMsCentralVendasWhenLoaded()}pesquisa-preco-mercado/${#this.idProduto}/zoom/moda'})
-  valorMercadModa: number;
-
-  @NotShowInList()
   @DropDown({uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nome'})
   idCalculo: string;
 
@@ -75,6 +63,15 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   @NotShowInList()
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   listing_type_id: string;
+
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/higher'})
+  valorMercadoHigher: number;
+
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/lower'})
+  valorMercadoLower: number;
+
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/moda'})
+  valorMercadoModa: number;
 
   @DefaultValue({uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis'})
   quantidadeDeProdutosDisponiveis: number;

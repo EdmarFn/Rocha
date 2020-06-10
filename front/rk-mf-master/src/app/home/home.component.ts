@@ -115,20 +115,7 @@ this.getDnsWhenLoaded().then((dns: Dns) => {
             icon: 'fas fa-boxes',
             command: (event: Event) => {
               this.urlIframePrincipal = dns.rkMfCentralEstoque + '/entrada';
-            }},
-      {
-      label: 'Estoque',
-      icon: 'fas fa-boxes',
-      command: (event: Event) => {
-        this.urlIframePrincipal = dns.rkMfCentralEstoque;
-      }},
-      {
-        label: 'Vendas',
-        icon: 'fas fa-boxes',
-        command: (event: Event) => {
-          this.urlIframePrincipal = dns.rkMfCentralVendas;
-        }}
-    //     {label: 'Download', icon: 'pi pi-fw pi-download'}
+            }}
     ]
   },
   {

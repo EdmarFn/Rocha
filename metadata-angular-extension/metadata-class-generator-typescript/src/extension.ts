@@ -369,7 +369,7 @@ function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declar
 			
 			const argumentosDaAnnotation = new Array<string>();
 			if (posicaoAbreParentesis !== -1 && posicaoFechaParentesis !== -1 && (posicaoAbreParentesis + 1) !== posicaoFechaParentesis) {
-				const regexArgumentosAnnotation = /[ ]?['"]?(({.*}|['"]{1}[a-zA-Z0-9$]+['"]{1}|[0-9]+))['"]?[,]?/g;
+				const regexArgumentosAnnotation = /[ ]?['"]?(({.*}|['"]{1}[a-zA-Z0-9$-]+['"]{1}|[0-9]+))['"]?[,]?/g;
 				const trechoArgumentos = declaration.substring(posicaoAbreParentesis + 1, posicaoFechaParentesis);
 				let matchRegexArgumentosAnnotation = null;
 				
