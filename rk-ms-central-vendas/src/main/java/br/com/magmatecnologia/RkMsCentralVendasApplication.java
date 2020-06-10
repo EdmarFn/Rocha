@@ -42,22 +42,22 @@ public class RkMsCentralVendasApplication {
 //		
 //		@Autowired
 //		private VariavelEOperacaoRepository variavelEOperacaoRepository;
-		@Autowired
-		private ZoomIntegracaoService zoomIntegracaoService;
+//		@Autowired
+//		private ZoomIntegracaoService zoomIntegracaoService;
 		
 		@Override
 		public void run(String... args) throws Exception {
 
-			String pesquisa = "sr971";
-			List<RegistroZoomVO> registrosZoom = zoomIntegracaoService.obterProdutosEPrecosNoZoom(pesquisa);
-
-			Predicate<? super RegistroZoomVO> predicato = rz -> rz.getNomeProduto().indexOf(pesquisa) != -1
-					|| rz.getNomeProduto().indexOf(pesquisa.toUpperCase()) != -1;
-
-			List<RegistroZoomVO> registros = registrosZoom.stream()
-					.filter(predicato)
-					.collect(Collectors.toList());
-			System.out.println(registrosZoom);
+//			String pesquisa = "sr971";
+//			List<RegistroZoomVO> registrosZoom = zoomIntegracaoService.obterProdutosEPrecosNoZoom(pesquisa);
+//
+//			Predicate<? super RegistroZoomVO> predicato = rz -> rz.getNomeProduto().indexOf(pesquisa) != -1
+//					|| rz.getNomeProduto().indexOf(pesquisa.toUpperCase()) != -1;
+//
+//			List<RegistroZoomVO> registros = registrosZoom.stream()
+//					.filter(predicato)
+//					.collect(Collectors.toList());
+//			System.out.println(registrosZoom);
 		}
 	
 	}
