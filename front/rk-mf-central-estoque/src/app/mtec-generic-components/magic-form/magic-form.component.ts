@@ -431,7 +431,8 @@ export class MagicFormComponent implements OnInit {
     && !this.ifFieldIsBigText(field)
     && !this.ifFieldHasAnnotationDropDown(field, repositoryMetadata)
     && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.Money, repositoryMetadata)
-    && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.OnlyInt, repositoryMetadata);
+    && !this.ifFieldHasAnnotation(field, repositoryMetadata.Decorators.OnlyInt, repositoryMetadata)
+    && !this.ifFieldIsBoolean(field);
   }
 
   private fecharModal() {
@@ -461,6 +462,10 @@ export class MagicFormComponent implements OnInit {
 
   private obterObjetoPreenchidoPeloFormulario(): any {
     return this.edicaoForm ? this.edicaoForm.value : null;
+  }
+
+  ifFieldIsBoolean(field: Field): boolean {
+    return field.type === 'boolean';
   }
 
   seValorDoFieldEstaNuloNoForm(field: Field): boolean {

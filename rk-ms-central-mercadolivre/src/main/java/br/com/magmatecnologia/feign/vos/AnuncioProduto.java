@@ -10,10 +10,15 @@ import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
 import javax.persistence.Lob;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 
+import br.com.magmatecnologia.entities.AtributoAnuncioProdutoML;
+import br.com.magmatecnologia.entities.OpcoesEnvioAnuncioProdutoML;
 import br.com.magmatecnologia.entities.interfaces.EntidadeVinculavelAEstabelecimento;
 import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import lombok.Data;
@@ -50,6 +55,13 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 	@Transient
 	private TipoPublicacaoMLVO tipoPublicacaoMLVO;
 
+	@ManyToOne
+	@JoinColumn
+	private OpcoesEnvioAnuncioProdutoML opcoesEnvio;
+
+	@Transient
+	private ShippingVO shipping;
+
 	@Column(length = 4000)
 	private String descricao;
 	private String video_id;
@@ -59,6 +71,12 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 	@ElementCollection(fetch = FetchType.EAGER) // 1
 	private List<String> imagensUrls = new ArrayList<String>();
 	
+	@OneToMany(mappedBy = "anuncioProduto")
+	private List<AtributoAnuncioProdutoML> atributos = new ArrayList<AtributoAnuncioProdutoML>();
+
+	@Transient
+	private List<AtributoVO> attributes = new ArrayList<AtributoVO>();
+
 	@Column(length = 4000)
 	private String mensagemDeErroNaPublicacao;
 	
@@ -95,6 +113,24 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 
 	public String getCategory_id() {
 		return category_id != null ? category_id : getCategory_before_leaf();
+	}
+
+	public ShippingVO getShipping() {
+		if (this.getOpcoesEnvio() == null) {
+			return null;
+		}
+		ShippingVO shippingVO = new ShippingVO(this.getOpcoesEnvio().getStore_pick_up(),
+				this.getOpcoesEnvio().getLocal_pick_up());
+		return shippingVO;
+	}
+
+	public List<AtributoVO> getAttributes() {
+		if (this.getAtributos() == null) {
+			return null;
+		}
+		List<AtributoVO> retorno = new ArrayList<AtributoVO>();
+		this.getAtributos().forEach(a -> retorno.add(new AtributoVO(a.getId(), a.getValue_name())));
+		return retorno;
 	}
 
 }

@@ -10,20 +10,21 @@ import javax.persistence.Table;
 import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.experimental.FieldNameConstants;
 
 @Data
-@EqualsAndHashCode(callSuper=false)
+@EqualsAndHashCode(callSuper = false)
+@FieldNameConstants
 @Entity
 @Table
-public class SolicitacaoPublicacaoProduto extends EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente {
+public class OpcoesEnvioAnuncioProdutoML extends EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente {
 	@Id
 	@Column
 	@GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private Long id;
-	
-	@Column(nullable = false)
-	private Long idEstabelecimento;
-	
-	@Column
-	private Long idSolicitacaoVenda;
+	private String nome;
+	private Boolean store_pick_up;
+	private Boolean local_pick_up;
+
+
 }

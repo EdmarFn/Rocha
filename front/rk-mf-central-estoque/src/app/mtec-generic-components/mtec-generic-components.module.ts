@@ -9,14 +9,13 @@ import {DynamicDialogModule} from 'primeng/dynamicdialog';
 import { ReactiveFormsModule } from '@angular/forms';
 import {InputTextModule} from 'primeng/inputtext';
 import {ButtonModule} from 'primeng/button';
-import { DropdownModule } from 'primeng/primeng';
+import { DropdownModule, CheckboxModule } from 'primeng/primeng';
 import {InputTextareaModule} from 'primeng/inputtextarea';
 import { MagicCrudPrimitiveTypeComponent } from './magic-crud-primitive-type/magic-crud-primitive-type.component';
 import { MagicFormPrimitiveTypeComponent } from './magic-form-primitive-type/magic-form-primitive-type.component';
 import { CurrencyMaskModule } from 'ng2-currency-mask';
 import {KeyFilterModule} from 'primeng/keyfilter';
 import { DisableControlDirective } from './directives/disable-control.directive';
-
 @NgModule({
   declarations: [
     MagicCrudComponent,
@@ -30,6 +29,7 @@ import { DisableControlDirective } from './directives/disable-control.directive'
     AutoMessageGenericModule,
     ConfirmDialogModule,
     DynamicDialogModule,
+    CheckboxModule,
     ButtonModule,
     // GenericMessageLoadingModule,
     ReactiveFormsModule,

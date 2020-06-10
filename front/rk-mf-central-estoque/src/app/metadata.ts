@@ -1,5 +1,7 @@
 import {AnuncioProduto} from  'src/app/services-and-entities/entities/anuncio-produto';
 
+import {AtributoAnuncioProdutoML} from  'src/app/services-and-entities/entities/atributo-anuncio-produto-ml';
+
 import {CalculoEVariavelOperacaoID} from  'src/app/services-and-entities/entities/calculo-e-variavel-e-operacao-id';
 
 import {CalculoEVariavelEOperacao} from  'src/app/services-and-entities/entities/calculo-e-variavel-e-operacao';
@@ -13,6 +15,8 @@ import {EntradaProduto} from  'src/app/services-and-entities/entities/entrada-pr
 import {Entrada} from  'src/app/services-and-entities/entities/entrada';
 
 import {Fabricante} from  'src/app/services-and-entities/entities/fabricante';
+
+import {OpcoesEnvioAnuncioProdutoML} from  'src/app/services-and-entities/entities/opcoes-envio-anuncio-produto-ml';
 
 import {Produto} from  'src/app/services-and-entities/entities/produto';
 
@@ -62,7 +66,7 @@ decorators: [{name: 'NotRequired', declaration: '@NotRequired()', arguments: []}
 idProduto: {
 name: 'idProduto', 
 type: 'string', 
-decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'nome\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nome'}]}]
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'codigoENome\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'codigoENome'}]}]
 }, 
 idEntradaProduto: {
 name: 'idEntradaProduto', 
@@ -118,6 +122,37 @@ mensagemDeErroNaPublicacao: {
 name: 'mensagemDeErroNaPublicacao', 
 type: 'string', 
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'HiddenIfNullOrEmpty', declaration: '@HiddenIfNullOrEmpty()', arguments: []}, {name: 'DisabledToEdit', declaration: '@DisabledToEdit()', arguments: []}, {name: 'BigText', declaration: '@BigText()', arguments: []}]
+}, 
+atributos: {
+name: 'atributos', 
+type: 'Array<AtributoAnuncioProdutoML>', 
+decorators: []
+}, 
+opcoesEnvio: {
+name: 'opcoesEnvio', 
+type: 'OpcoesEnvioAnuncioProdutoML', 
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}]
+}
+}
+},AtributoAnuncioProdutoML: {
+name: 'AtributoAnuncioProdutoML', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\atributo-anuncio-produto-ml.ts', 
+newInstance: () => new AtributoAnuncioProdutoML(), 
+fields: {
+pk: {
+name: 'pk', 
+type: 'number', 
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+}, 
+id: {
+name: 'id', 
+type: 'string', 
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/anuncioProduto/atributos/tipos\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/anuncioProduto/atributos/tipos'}]}]
+}, 
+value_name: {
+name: 'value_name', 
+type: 'string', 
+decorators: []
 }
 }
 },CalculoEVariavelOperacaoID: {
@@ -265,6 +300,32 @@ contato: {
 name: 'contato', 
 type: 'string', 
 decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
+}
+}
+},OpcoesEnvioAnuncioProdutoML: {
+name: 'OpcoesEnvioAnuncioProdutoML', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\opcoes-envio-anuncio-produto-ml.ts', 
+newInstance: () => new OpcoesEnvioAnuncioProdutoML(), 
+fields: {
+id: {
+name: 'id', 
+type: 'number', 
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+}, 
+nome: {
+name: 'nome', 
+type: 'string', 
+decorators: []
+}, 
+store_pick_up: {
+name: 'store_pick_up', 
+type: 'boolean', 
+decorators: []
+}, 
+local_pick_up: {
+name: 'local_pick_up', 
+type: 'boolean', 
+decorators: []
 }
 }
 },Produto: {

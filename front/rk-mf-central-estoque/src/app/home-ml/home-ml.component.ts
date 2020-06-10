@@ -17,4 +17,5 @@ export class HomeMlComponent implements OnInit {
     this.router.navigate(['/home-ml/anuncio-produto']);
   }
 
+
 }

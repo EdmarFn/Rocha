@@ -41,6 +41,7 @@ public class AnuncioMLService {
 		AccessToken accessToken = mLService.obterAccessToken(idEstabelecimento);
 		AnuncioProdutoVO anuncioProdutoVO = new AnuncioProdutoVO();
 		try {
+			
 			BeanUtils.copyProperties(anuncioProdutoVO, anuncioProduto);
 		} catch (IllegalAccessException | InvocationTargetException e1) {
 			e1.printStackTrace();

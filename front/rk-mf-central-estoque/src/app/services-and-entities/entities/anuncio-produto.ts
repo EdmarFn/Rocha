@@ -13,6 +13,8 @@ import { HiddenIfNullOrEmpty } from '../../../commons/metadata-generator/annotat
 import { NotShowInList } from '../../../commons/metadata-generator/annotations/not-show-in-list';
 import { DefaultValue } from '../../../commons/metadata-generator/annotations/default-value';
 import { NotRequired } from '../../../commons/metadata-generator/annotations/not-required';
+import { AtributoAnuncioProdutoML } from './atributo-anuncio-produto-ml';
+import { OpcoesEnvioAnuncioProdutoML } from './opcoes-envio-anuncio-produto-ml';
 @GenerateMetadata()
 export class AnuncioProduto extends ObjetoSpringDataRest implements IdentificavelENomeavel<number> {
 
@@ -41,7 +43,7 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   category_id: string;
 
   @NotShowInList()
-  @DropDown({uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nome'})
+  @DropDown({uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'codigoENome'})
   idProduto: string;
 
   @NotShowInList()
@@ -83,6 +85,11 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   @DisabledToEdit()
   @BigText()
   mensagemDeErroNaPublicacao: string;
+
+  @NotShowInList()
+  atributos: Array<AtributoAnuncioProdutoML>;
+  @NotShowInList()
+  opcoesEnvio: OpcoesEnvioAnuncioProdutoML;
 
   getNome(): string {
       return this.title;

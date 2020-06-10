@@ -12,6 +12,7 @@
           formControlName="{{field.name}}" pKeyFilter="int"
           placeholder="{{field.name}}"
           autofocus/>
+      <p-checkbox *ngIf="ifFieldIsBoolean(field)" formControlName="{{field.name}}" [binary]="true"></p-checkbox>
 
           <textarea [rows]="5" style="width: 100%;" autoResize="true" *ngIf="ifFieldIsBigText(field)" pInputTextarea type="text" name="{{field.name}}"
           formControlName="{{field.name}}"

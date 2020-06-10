@@ -1,6 +1,13 @@
 
-<div class="ui-g-12 ui-md-4 ui-lg-2">
+<div class="ui-g-12 ui-md-4 ui-lg-1">
     <button pButton type="button" (click)="onClickBotaoPostarAnuncios()"
       class="ui-button-success" label="Postar anuncios"></button>
 </div>
+
+<div class="ui-g-12 ui-md-4 ui-lg-1">
+  <button pButton type="button" (click)="onClickBotaoOpcoesDeEnvio()"
+    class="ui-button-success" label="CRUD Opções de Envio"></button>
+</div>
+<div class="ui-g-12 ui-md-12 ui-lg-12">
 <mtec-magic-crud [metadataClass]="getMetadataClass()" [repositoryMetadata]="getRepositoryMetadata()"></mtec-magic-crud>
+</div>

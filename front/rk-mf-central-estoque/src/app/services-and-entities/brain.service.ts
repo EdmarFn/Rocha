@@ -1,3 +1,7 @@
+import { OpcoesEnvioAnuncioProdutoML } from './entities/opcoes-envio-anuncio-produto-ml';
+import { AtributoAnuncioProdutoML } from './entities/atributo-anuncio-produto-ml';
+import { AtributoAnuncioProdutoMLService } from './services/atributo-anuncio-produto-ml.service';
+import { OpcoesEnvioAnuncioProdutoMlService } from './services/opcoes-envio-anuncio-produto-ml.service';
 import { CalculoService } from './services/calculo.service';
 import { CalculoEVariavelEOperacaoService } from './services/calculo-e-variavel-e-operacao.service';
 import { VariavelEOperacaoService } from './services/variavel-e-operacao.service';
@@ -34,7 +38,9 @@ class MapeamentosUtils {
       {metadataClass: Metadata.Classes.CalculoEVariavelEOperacao, service: CalculoEVariavelEOperacaoService},
       {metadataClass: Metadata.Classes.Calculo, service: CalculoService},
       // ml
-      {metadataClass: Metadata.Classes.AnuncioProduto, service: AnuncioProdutoService});
+      {metadataClass: Metadata.Classes.AnuncioProduto, service: AnuncioProdutoService},
+      {metadataClass: Metadata.Classes.OpcoesEnvioAnuncioProdutoML, service: OpcoesEnvioAnuncioProdutoMlService},
+      {metadataClass: Metadata.Classes.AtributoAnuncioProdutoML, service: AtributoAnuncioProdutoMLService});
     return mapeamentos;
   }
 }

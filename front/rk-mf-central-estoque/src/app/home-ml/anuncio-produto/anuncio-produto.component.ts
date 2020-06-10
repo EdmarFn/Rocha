@@ -3,6 +3,7 @@ import { Metadata } from './../../metadata';
 import { Component, OnInit } from '@angular/core';
 import { RepositoryMetadata } from 'src/commons/metadata-generator/repository-metadata';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-anuncio-produto',
@@ -11,7 +12,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class AnuncioProdutoComponent implements OnInit {
 
-  constructor(private anuncioProdutoService: AnuncioProdutoService) { }
+  constructor(private anuncioProdutoService: AnuncioProdutoService, private router: Router) { }
 
   ngOnInit() {
   }
@@ -30,6 +31,11 @@ export class AnuncioProdutoComponent implements OnInit {
     }, (error) => {
       throw error;
     });
+  }
+
+
+  onClickBotaoOpcoesDeEnvio() {
+    this.router.navigate(['/home-ml/opcoes-envio']);
   }
 
 }

@@ -2,6 +2,7 @@ package br.com.magmatecnologia.feign.vos;
 
 import java.util.List;
 
+import br.com.magmatecnologia.entities.OpcoesEnvioAnuncioProdutoML;
 import lombok.Data;
 
 @Data
@@ -20,6 +21,8 @@ public class AnuncioProdutoVO {
 	private String video_id;
 	private String warranty;
 	private List<PictureItemMLVO> pictures;
+	private ShippingVO shipping;
+	private List<AtributoVO> attributes;
 	
 	
 }
