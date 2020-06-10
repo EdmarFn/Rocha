@@ -28,7 +28,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Service
 public class ZoomIntegracaoService {
-	private static final String CACHE_PRECOS_ZOOM = "cachePrecosZoom";
+	public static final String CACHE_PRECOS_ZOOM = "cachePrecosZoom";
 
 	@Autowired
 	private ProdutosCentralEstoqueClient produtosCentralEstoqueClient;
