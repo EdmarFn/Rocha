@@ -18,6 +18,8 @@ import {Fabricante} from  'src/app/services-and-entities/entities/fabricante';
 
 import {OpcoesEnvioAnuncioProdutoML} from  'src/app/services-and-entities/entities/opcoes-envio-anuncio-produto-ml';
 
+import {PalavrasChavePesquisaPrecoMercado} from  'src/app/services-and-entities/entities/palavras-chave-pesquisa-preco-mercado';
+
 import {Produto} from  'src/app/services-and-entities/entities/produto';
 
 import {VariavelEOperacao} from  'src/app/services-and-entities/entities/variavel-e-operacao';
@@ -72,6 +74,21 @@ idEntradaProduto: {
 name: 'idEntradaProduto', 
 type: 'string', 
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/?idProduto=${#this.idProduto}\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'nomeEntrada\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/?idProduto=${#this.idProduto}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nomeEntrada'}]}]
+}, 
+valorMercadoHigher: {
+name: 'valorMercadoHigher', 
+type: 'number', 
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet:  \'${getUrlRkMsCentralVendasWhenLoaded()', arguments: []}]
+}, 
+valorMercadoLower: {
+name: 'valorMercadoLower', 
+type: 'number', 
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet:  \'${getUrlRkMsCentralVendasWhenLoaded()', arguments: []}]
+}, 
+valorMercadModa: {
+name: 'valorMercadModa', 
+type: 'number', 
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet:  \'${getUrlRkMsCentralVendasWhenLoaded()', arguments: []}]
 }, 
 idCalculo: {
 name: 'idCalculo', 
@@ -326,6 +343,27 @@ local_pick_up: {
 name: 'local_pick_up', 
 type: 'boolean', 
 decorators: []
+}
+}
+},PalavrasChavePesquisaPrecoMercado: {
+name: 'PalavrasChavePesquisaPrecoMercado', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\palavras-chave-pesquisa-preco-mercado.ts', 
+newInstance: () => new PalavrasChavePesquisaPrecoMercado(), 
+fields: {
+id: {
+name: 'id', 
+type: 'number', 
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+}, 
+idProduto: {
+name: 'idProduto', 
+type: 'number', 
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'codigoENome\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'codigoENome'}]}]
+}, 
+palavras: {
+name: 'palavras', 
+type: 'string', 
+decorators: [{name: 'BigText', declaration: '@BigText()', arguments: []}]
 }
 }
 },Produto: {

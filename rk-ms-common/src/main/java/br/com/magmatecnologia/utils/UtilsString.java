@@ -22,5 +22,15 @@ public class UtilsString {
 		return cpfCnpjClienteDealer == null || cpfCnpjClienteDealer.equals("");
 	}
 
+	public static Boolean ifTextContainsAllWords(String texto, String... words) {
+		for (int i = 0; i < words.length; i++) {
+			String word = words[i];
+			if (texto.indexOf(word) == -1) {
+				return Boolean.FALSE;
+			}
+		}
+		return Boolean.TRUE;
+	}
+
 
 }

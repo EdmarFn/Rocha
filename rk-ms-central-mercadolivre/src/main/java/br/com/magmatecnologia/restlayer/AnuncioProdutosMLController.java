@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.magmatecnologia.entities.enums.TipoAtributoAnuncioProdutoMLEnum;
 import br.com.magmatecnologia.exceptions.ItemNaoEncontradoException;
-import br.com.magmatecnologia.feign.clients.ProdutosCentralEstoqueClient;
+import br.com.magmatecnologia.integration.clients.ProdutosCentralEstoqueClient;
 import br.com.magmatecnologia.schedulers.SchedulerPostAnuncioProdutoMercadoLivre;
 import br.com.magmatecnologia.utils.UtilsEnum;
 import br.com.magmatecnologia.vos.ProdutoVO;

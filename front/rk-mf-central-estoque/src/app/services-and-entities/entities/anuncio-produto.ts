@@ -51,6 +51,18 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   idEntradaProduto: string;
 
   @NotShowInList()
+  @DefaultValue({uriToGet:  '${getUrlRkMsCentralVendasWhenLoaded()}pesquisa-preco-mercado/${#this.idProduto}/zoom/higher'})
+  valorMercadoHigher: number;
+
+  @NotShowInList()
+  @DefaultValue({uriToGet:  '${getUrlRkMsCentralVendasWhenLoaded()}pesquisa-preco-mercado/${#this.idProduto}/zoom/lower'})
+  valorMercadoLower: number;
+
+  @NotShowInList()
+  @DefaultValue({uriToGet:  '${getUrlRkMsCentralVendasWhenLoaded()}pesquisa-preco-mercado/${#this.idProduto}/zoom/moda'})
+  valorMercadModa: number;
+
+  @NotShowInList()
   @DropDown({uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nome'})
   idCalculo: string;
 
