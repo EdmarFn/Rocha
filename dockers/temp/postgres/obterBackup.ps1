@@ -1,0 +1,1 @@
+docker exec -t temp_bancos_1 pg_dumpall -c -U postgres > dump.sql

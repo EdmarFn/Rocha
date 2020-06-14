@@ -1,0 +1,48 @@
+version: '3.8'
+services:
+  bancos:
+    image: rock-postgres
+    # build: ./postgres
+    networks:
+      rock-network:
+        aliases:
+          - rock-postgres
+    ports:
+      - "5439:5432"
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: 123456
+  microservices:
+    image: rock-apps
+    # build: .
+    networks:
+      - rock-network
+    ports:
+      - "8081:80"
+      - "8761:8761"
+      - "8762:8762"
+      - "8763:8763"
+      # - "8764:8764"
+      - "8765:8765"
+      - "8766:8766"
+      - "8000:8000"
+      - "22:22"
+      - "8180:8180"
+      - "9762-9766:9762-9766"
+    depends_on:
+      - bancos
+  jenkins:
+    image: jenkins/jenkins:2.205
+    networks:
+      - rock-network
+    env_file: ./jenkins/env_variables.txt
+    ports:
+      - "8091:8080"
+      - "50001:50000"
+    volumes:
+      - .\files_jenkins:/var/jenkins_home
+    depends_on:
+      - microservices
+networks:
+  rock-network:
+    driver: bridge

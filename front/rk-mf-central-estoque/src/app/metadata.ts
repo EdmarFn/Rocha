@@ -93,7 +93,7 @@ decorators: [{name: 'OnlyInt', declaration: '@OnlyInt()', arguments: []}]
 listing_type_id: {
 name: 'listing_type_id', 
 type: 'string', 
-decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
+decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'https://api.mercadolibre.com/sites/MLB/listing_types\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: 'https://api.mercadolibre.com/sites/MLB/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
 }, 
 valorMercadoHigher: {
 name: 'valorMercadoHigher', 

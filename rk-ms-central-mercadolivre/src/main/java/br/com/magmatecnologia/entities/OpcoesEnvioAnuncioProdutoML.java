@@ -7,7 +7,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
 
-import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
+import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.FieldNameConstants;
@@ -17,7 +17,8 @@ import lombok.experimental.FieldNameConstants;
 @FieldNameConstants
 @Entity
 @Table
-public class OpcoesEnvioAnuncioProdutoML extends EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente {
+public class OpcoesEnvioAnuncioProdutoML
+		extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente {
 	@Id
 	@Column
 	@GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -25,6 +26,5 @@ public class OpcoesEnvioAnuncioProdutoML extends EntidadeLogicamenteDeletavelEAu
 	private String nome;
 	private Boolean store_pick_up;
 	private Boolean local_pick_up;
-
 
 }

@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import br.com.magmatecnologia.feign.vos.AnuncioProduto;
+import br.com.magmatecnologia.entities.AnuncioProduto;
 import br.com.magmatecnologia.feign.vos.CategoriaMLVO;
 import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;
 import br.com.magmatecnologia.services.AnuncioMLService;

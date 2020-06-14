@@ -8,9 +8,9 @@ import org.dozer.Mapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import br.com.magmatecnologia.entities.AnuncioProduto;
 import br.com.magmatecnologia.entities.DadosAutenticacaoML;
 import br.com.magmatecnologia.entities.ml.AccessToken;
-import br.com.magmatecnologia.feign.vos.AnuncioProduto;
 import br.com.magmatecnologia.properties.DadosAutenticacaoSistema;
 import br.com.magmatecnologia.repositories.AccessTokenRepository;
 import io.swagger.client.ApiClient;

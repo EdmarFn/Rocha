@@ -61,7 +61,7 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   available_quantity: number;
 
   @NotShowInList()
-  @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id}/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
+  @DropDown({uriToGetList: 'https://api.mercadolibre.com/sites/MLB/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   listing_type_id: string;
 
   @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/higher'})

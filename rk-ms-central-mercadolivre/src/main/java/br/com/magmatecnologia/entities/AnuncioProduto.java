@@ -1,8 +1,9 @@
-package br.com.magmatecnologia.feign.vos;
+package br.com.magmatecnologia.entities;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.ElementCollection;
 import javax.persistence.Entity;
@@ -11,16 +12,18 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
-import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 
-import br.com.magmatecnologia.entities.AtributoAnuncioProdutoML;
-import br.com.magmatecnologia.entities.OpcoesEnvioAnuncioProdutoML;
 import br.com.magmatecnologia.entities.interfaces.EntidadeVinculavelAEstabelecimento;
 import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
+import br.com.magmatecnologia.feign.vos.AtributoVO;
+import br.com.magmatecnologia.feign.vos.DescriptionItemMLVO;
+import br.com.magmatecnologia.feign.vos.PictureItemMLVO;
+import br.com.magmatecnologia.feign.vos.ShippingVO;
+import br.com.magmatecnologia.feign.vos.TipoPublicacaoMLVO;
 import lombok.Data;
 
 @Entity
@@ -71,7 +74,7 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 	@ElementCollection(fetch = FetchType.EAGER) // 1
 	private List<String> imagensUrls = new ArrayList<String>();
 	
-	@OneToMany(mappedBy = "anuncioProduto")
+	@OneToMany(mappedBy = "anuncioProduto", cascade = CascadeType.ALL)
 	private List<AtributoAnuncioProdutoML> atributos = new ArrayList<AtributoAnuncioProdutoML>();
 
 	@Transient
@@ -80,6 +83,9 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 	@Column(length = 4000)
 	private String mensagemDeErroNaPublicacao;
 	
+	@OneToMany(cascade = CascadeType.ALL, mappedBy = "anuncioProduto")
+	private List<ConfiguracaoMultiplicadorAnuncioProduto> configuracoesMultiplicador;
+
 	public String getListing_type_id() {
 		if (this.getTipoPublicacaoMLVO() == null) {
 			return null;

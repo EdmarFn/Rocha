@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.data.rest.core.annotation.RestResource;
 
-import br.com.magmatecnologia.feign.vos.AnuncioProduto;
+import br.com.magmatecnologia.entities.AnuncioProduto;
 import br.com.magmatecnologia.repositories.superinterfaces.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelRepository;
 
 @RestResource(path = "anunciosProdutos", rel = "objetos")

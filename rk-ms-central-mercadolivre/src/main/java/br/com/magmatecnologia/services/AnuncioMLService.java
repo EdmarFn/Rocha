@@ -9,10 +9,10 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import br.com.magmatecnologia.entities.AnuncioProduto;
 import br.com.magmatecnologia.entities.ml.AccessToken;
 import br.com.magmatecnologia.exceptions.IntegrationMLException;
 import br.com.magmatecnologia.feign.clients.ItemsMLClient;
-import br.com.magmatecnologia.feign.vos.AnuncioProduto;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoVO;
 import br.com.magmatecnologia.feign.vos.DadosProdutoAnunciadoVO;
 import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;

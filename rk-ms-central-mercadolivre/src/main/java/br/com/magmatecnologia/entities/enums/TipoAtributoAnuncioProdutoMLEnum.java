@@ -1,5 +1,5 @@
 package br.com.magmatecnologia.entities.enums;
 
 public enum TipoAtributoAnuncioProdutoMLEnum {
-	BRAND, MODEL
+	BRAND, MODEL, EAN, HEIGHT, WIDTH, DEPTH
 }
