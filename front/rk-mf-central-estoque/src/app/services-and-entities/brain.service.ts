@@ -1,6 +1,5 @@
+import { ConfiguracaoMultiplicadorAnuncioProdutoService } from './services/configuracao-multiplicador-anuncio-produto.service';
 import { PalavrasChavePesquisaPrecoMercadoService } from './services/palavras-chave-pesquisa-preco-mercado.service';
-import { OpcoesEnvioAnuncioProdutoML } from './entities/opcoes-envio-anuncio-produto-ml';
-import { AtributoAnuncioProdutoML } from './entities/atributo-anuncio-produto-ml';
 import { AtributoAnuncioProdutoMLService } from './services/atributo-anuncio-produto-ml.service';
 import { OpcoesEnvioAnuncioProdutoMlService } from './services/opcoes-envio-anuncio-produto-ml.service';
 import { CalculoService } from './services/calculo.service';
@@ -8,7 +7,6 @@ import { CalculoEVariavelEOperacaoService } from './services/calculo-e-variavel-
 import { VariavelEOperacaoService } from './services/variavel-e-operacao.service';
 import { forkJoin } from 'rxjs';
 import { AnuncioProdutoService } from './services/anuncio-produto.service';
-import { AnuncioProduto } from './entities/anuncio-produto';
 import { SpringBootService } from 'src/commons/classes/core/spring.boot.service';
 import { MetadataClass } from '../../commons/metadata-generator/metadata-class';
 import { Metadata } from './../metadata';
@@ -42,6 +40,7 @@ class MapeamentosUtils {
       // ml
       {metadataClass: Metadata.Classes.AnuncioProduto, service: AnuncioProdutoService},
       {metadataClass: Metadata.Classes.OpcoesEnvioAnuncioProdutoML, service: OpcoesEnvioAnuncioProdutoMlService},
+      {metadataClass: Metadata.Classes.ConfiguracaoMultiplicadorAnuncioProduto, service: ConfiguracaoMultiplicadorAnuncioProdutoService},
       {metadataClass: Metadata.Classes.AtributoAnuncioProdutoML, service: AtributoAnuncioProdutoMLService});
     return mapeamentos;
   }
@@ -64,14 +63,6 @@ export class BrainService {
     this.mapeamentos = MapeamentosUtils.getMapeamentos();
     this.mapeamentosElExpression = this.getMapeamentosElExpression();
   }
-
-
-  // private carregarMapeamentos() {
-  //   this.mapeamentos.push(
-  //     {metadataClass: Metadata.Classes.ClasseProduto, service: ClassesProdutoService},
-  //     {metadataClass: Metadata.Classes.Entrada, service: EntradaService},
-  //     {metadataClass: Metadata.Classes.GrupoItens, service: GrupoItensService});
-  // }
 
   newInstance(metadataClass: MetadataClass) {
     return metadataClass.newInstance();

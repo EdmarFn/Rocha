@@ -305,7 +305,8 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
             saveFunction: this.saveFunction,
             afterSave: (object) => this.afterSave(object) },
       header: 'Formulário ' + UtilsString.toTitleCaseWithSpace(this.metadataClass.name),
-      width: '70%'
+      width: '70%',
+      height: '100%'
     });
   }
 

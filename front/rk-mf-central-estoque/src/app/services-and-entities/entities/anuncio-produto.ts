@@ -15,6 +15,7 @@ import { DefaultValue } from '../../../commons/metadata-generator/annotations/de
 import { NotRequired } from '../../../commons/metadata-generator/annotations/not-required';
 import { AtributoAnuncioProdutoML } from './atributo-anuncio-produto-ml';
 import { OpcoesEnvioAnuncioProdutoML } from './opcoes-envio-anuncio-produto-ml';
+import { ConfiguracaoMultiplicadorAnuncioProduto } from './configuracao-multiplicador-anuncio-produto';
 @GenerateMetadata()
 export class AnuncioProduto extends ObjetoSpringDataRest implements IdentificavelENomeavel<number> {
 
@@ -97,8 +98,12 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
 
   @NotShowInList()
   atributos: Array<AtributoAnuncioProdutoML>;
+
   @NotShowInList()
   opcoesEnvio: OpcoesEnvioAnuncioProdutoML;
+  
+  @NotShowInList()
+  configuracoesMultiplicador: Array<ConfiguracaoMultiplicadorAnuncioProduto>;
 
   getNome(): string {
       return this.title;

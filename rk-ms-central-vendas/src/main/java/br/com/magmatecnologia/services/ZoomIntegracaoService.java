@@ -72,7 +72,8 @@ public class ZoomIntegracaoService {
 			String nomeProduto = element.select("a.name").text();
 			String mainValue = element.select("span.mainValue").text();
 			String centsValue = element.select("span.centsValue").text();
-			Double preco = Double.parseDouble((mainValue + centsValue).replace("R$ ", "").replace(",", "."));
+			Double preco = Double
+					.parseDouble((mainValue + centsValue).replace(".", "").replace("R$ ", "").replace(",", "."));
 			String nomeLoja = element.select("a.merchantName").text();
 			registrosZoom.add(new RegistroZoomVO(nomeProduto, preco, nomeLoja));
 		}

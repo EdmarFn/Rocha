@@ -1,7 +1,7 @@
 import { MtecGenericComponentsModule } from './../../../mtec-generic-components/mtec-generic-components.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import {AccordionModule} from 'primeng/accordion';
 import { PalavrasChaveRoutingModule } from './palavras-chave-routing.module';
 import { PalavrasChaveComponent } from './palavras-chave.component';
 
@@ -11,7 +11,8 @@ import { PalavrasChaveComponent } from './palavras-chave.component';
   imports: [
     CommonModule,
     MtecGenericComponentsModule,
-    PalavrasChaveRoutingModule
+    PalavrasChaveRoutingModule,
+    AccordionModule
   ]
 })
 export class PalavrasChaveModule { }

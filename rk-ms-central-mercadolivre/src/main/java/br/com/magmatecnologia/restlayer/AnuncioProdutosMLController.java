@@ -9,9 +9,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.magmatecnologia.entities.AnuncioProduto;
 import br.com.magmatecnologia.entities.enums.TipoAtributoAnuncioProdutoMLEnum;
 import br.com.magmatecnologia.exceptions.ItemNaoEncontradoException;
 import br.com.magmatecnologia.integration.clients.ProdutosCentralEstoqueClient;
+import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;
 import br.com.magmatecnologia.schedulers.SchedulerPostAnuncioProdutoMercadoLivre;
 import br.com.magmatecnologia.utils.UtilsEnum;
 import br.com.magmatecnologia.vos.ProdutoVO;
@@ -22,14 +24,25 @@ public class AnuncioProdutosMLController {
 	@Autowired
 	private ProdutosCentralEstoqueClient produtosCentralEstoqueClient;
 	@Autowired
+	private AnuncioProdutoRepository anuncioProdutoRepository;
+	@Autowired
 	private SchedulerPostAnuncioProdutoMercadoLivre schedulerPostAnuncioProdutoMercadoLivre;
 
 	@GetMapping(path = "/produtosML/{idProduto}/descricao")
 	private String obterDescricaoMercadoLivreParaOProduto(@PathVariable("idProduto") Long idProduto)
 			throws ItemNaoEncontradoException {
-		ProdutoVO produto = produtosCentralEstoqueClient.obterProduto(idProduto);
-		return JSONObject.quote(produto.getDescricao());
+		String retorno = null;
+		AnuncioProduto anuncioProduto = anuncioProdutoRepository
+				.findFirstByIdEntradaProdutoLikeOrderByDataHoraInclusaoDesc(
+						AnuncioProdutoRepository.toParameterLikeIdEntradaProduto(idProduto));
+		if (anuncioProduto != null) {
+			retorno = anuncioProduto.getDescricao();
+		} else {
+			ProdutoVO produto = produtosCentralEstoqueClient.obterProduto(idProduto);
+			retorno = produto.getDescricao();
 
+		}
+		return JSONObject.quote(retorno);
 	}
 
 	@GetMapping(path = "/ml/postarAnuncios")

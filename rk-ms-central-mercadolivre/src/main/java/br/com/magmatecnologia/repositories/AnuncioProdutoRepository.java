@@ -10,4 +10,10 @@ import br.com.magmatecnologia.repositories.superinterfaces.EntidadeVinculavelAEs
 @RestResource(path = "anunciosProdutos", rel = "objetos")
 public interface AnuncioProdutoRepository extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelRepository<AnuncioProduto, Long>{
 	List<AnuncioProduto> findByIdIsNull();
+
+	AnuncioProduto findFirstByIdEntradaProdutoLikeOrderByDataHoraInclusaoDesc(String idEntradaProduto);
+
+	public static String toParameterLikeIdEntradaProduto(Long idProduto) {
+		return idProduto != null ? "%P" + idProduto.toString() : null;
+	}
 }

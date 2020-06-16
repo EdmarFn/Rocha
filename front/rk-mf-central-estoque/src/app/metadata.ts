@@ -8,6 +8,8 @@ import {CalculoEVariavelEOperacao} from  'src/app/services-and-entities/entities
 
 import {Calculo} from  'src/app/services-and-entities/entities/calculo';
 
+import {ConfiguracaoMultiplicadorAnuncioProduto} from  'src/app/services-and-entities/entities/configuracao-multiplicador-anuncio-produto';
+
 import {EntradaProdutoID} from  'src/app/services-and-entities/entities/entrada-produto-id';
 
 import {EntradaProduto} from  'src/app/services-and-entities/entities/entrada-produto';
@@ -149,6 +151,11 @@ opcoesEnvio: {
 name: 'opcoesEnvio', 
 type: 'OpcoesEnvioAnuncioProdutoML', 
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}]
+}, 
+configuracoesMultiplicador: {
+name: 'configuracoesMultiplicador', 
+type: 'Array<ConfiguracaoMultiplicadorAnuncioProduto>', 
+decorators: []
 }
 }
 },AtributoAnuncioProdutoML: {
@@ -228,6 +235,32 @@ variaveisEOperacoes: {
 name: 'variaveisEOperacoes', 
 type: 'Array<CalculoEVariavelEOperacao>', 
 decorators: []
+}
+}
+},ConfiguracaoMultiplicadorAnuncioProduto: {
+name: 'ConfiguracaoMultiplicadorAnuncioProduto', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\configuracao-multiplicador-anuncio-produto.ts', 
+newInstance: () => new ConfiguracaoMultiplicadorAnuncioProduto(), 
+fields: {
+id: {
+name: 'id', 
+type: 'number', 
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+}, 
+quantidadeProdutos: {
+name: 'quantidadeProdutos', 
+type: 'number', 
+decorators: []
+}, 
+valorVenda: {
+name: 'valorVenda', 
+type: 'number', 
+decorators: []
+}, 
+listing_type_id: {
+name: 'listing_type_id', 
+type: 'string', 
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'https://api.mercadolibre.com/sites/MLB/listing_types\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: 'https://api.mercadolibre.com/sites/MLB/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
 }
 }
 },EntradaProdutoID: {
