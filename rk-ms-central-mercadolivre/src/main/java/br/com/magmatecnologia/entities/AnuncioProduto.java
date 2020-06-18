@@ -13,6 +13,8 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.NamedAttributeNode;
+import javax.persistence.NamedEntityGraph;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Transient;
@@ -25,12 +27,16 @@ import br.com.magmatecnologia.feign.vos.PictureItemMLVO;
 import br.com.magmatecnologia.feign.vos.ShippingVO;
 import br.com.magmatecnologia.feign.vos.TipoPublicacaoMLVO;
 import lombok.Data;
+import lombok.experimental.FieldNameConstants;
 
 @Entity
 @Table
+@FieldNameConstants
 @Data
+@NamedEntityGraph(name = AnuncioProduto.NG_FETCH_ALL, attributeNodes = @NamedAttributeNode(AnuncioProduto.Fields.atributos))
 public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente implements EntidadeVinculavelAEstabelecimento{
 
+	public static final String NG_FETCH_ALL = "AnuncioProduto.fetchAll";
 	@Column(name = "idMl")
 	private String id;
 	private String title;

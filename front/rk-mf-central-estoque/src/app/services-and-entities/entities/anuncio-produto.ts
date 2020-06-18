@@ -24,22 +24,27 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   idRK: number;
   @DisabledToEdit()
   id: number;
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/title'})
   title: string;
 
   @NotShowInList()
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/categoryIdRoot'})
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categoriasRaiz', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   category_id_root: string;
 
   @NotShowInList()
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/categoryAfterRoot'})
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_id_root}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   category_after_root: string;
 
   @NotShowInList()
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/categoryBeforeLeaf'})
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_after_root}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   category_before_leaf: string;
 
   @NotRequired()
   @NotShowInList()
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/categoryId'})
   @DropDown({uriToGetList: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}ml/categorias/${#this.category_before_leaf}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   category_id: string;
 
@@ -65,21 +70,27 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   @DropDown({uriToGetList: 'https://api.mercadolibre.com/sites/MLB/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   listing_type_id: string;
 
+  @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/higher'})
   valorMercadoHigher: number;
 
+  @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/lower'})
   valorMercadoLower: number;
 
+  @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/moda'})
   valorMercadoModa: number;
 
+  @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis'})
   quantidadeDeProdutosDisponiveis: number;
 
+  @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario'})
   valorUnitario: number;
 
+  @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}'})
   valorVendaSugerido: number;
 
@@ -89,6 +100,7 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   descricao: string;
 
   @NotShowInList()
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/imagensUrls'})
   imagensUrls: Array<string> = new Array<string>();
 
   @HiddenIfNullOrEmpty()
@@ -97,11 +109,12 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   mensagemDeErroNaPublicacao: string;
 
   @NotShowInList()
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/atributos'})
   atributos: Array<AtributoAnuncioProdutoML>;
 
   @NotShowInList()
   opcoesEnvio: OpcoesEnvioAnuncioProdutoML;
-  
+
   @NotShowInList()
   configuracoesMultiplicador: Array<ConfiguracaoMultiplicadorAnuncioProduto>;
 

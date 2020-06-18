@@ -1,5 +1,7 @@
 package br.com.magmatecnologia.repositories;
 
+import java.util.List;
+
 import org.springframework.data.rest.core.annotation.RestResource;
 
 import br.com.magmatecnologia.entities.AtributoAnuncioProdutoML;
@@ -9,4 +11,5 @@ import br.com.magmatecnologia.repositories.superinterfaces.EntidadeLogicamenteDe
 public interface AtributoAnuncioProdutoMLRepository
 		extends EntidadeLogicamenteDeletavelRepository<AtributoAnuncioProdutoML, Long>
 {
+	List<AtributoAnuncioProdutoML> findByAnuncioProdutoIdEntradaProdutoLike(String idEntradaProduto);
 }

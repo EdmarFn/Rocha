@@ -2,6 +2,8 @@ package br.com.magmatecnologia.repositories;
 
 import java.util.List;
 
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.EntityGraph.EntityGraphType;
 import org.springframework.data.rest.core.annotation.RestResource;
 
 import br.com.magmatecnologia.entities.AnuncioProduto;
@@ -11,6 +13,7 @@ import br.com.magmatecnologia.repositories.superinterfaces.EntidadeVinculavelAEs
 public interface AnuncioProdutoRepository extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelRepository<AnuncioProduto, Long>{
 	List<AnuncioProduto> findByIdIsNull();
 
+	@EntityGraph(value = AnuncioProduto.NG_FETCH_ALL, type = EntityGraphType.FETCH)
 	AnuncioProduto findFirstByIdEntradaProdutoLikeOrderByDataHoraInclusaoDesc(String idEntradaProduto);
 
 	public static String toParameterLikeIdEntradaProduto(Long idProduto) {

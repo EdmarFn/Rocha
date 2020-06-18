@@ -82,6 +82,9 @@ export class MagicFormComponent implements OnInit {
     }
     this.servicePrincipal = this.brainService.obterService(this.obterMetadataClass());
     this.edicaoForm = this.construirForm(this.repositoryMetadata, this.obterMetadataClass(), this.objectForm);
+    this.edicaoForm.valueChanges.subscribe(formData => {
+      console.log(formData);
+    });
   }
 
   seFieldComDefaultValueJaTeveOValorRecuperado(field: Field) {
@@ -94,12 +97,31 @@ export class MagicFormComponent implements OnInit {
   }
 
   atualizarValorDeCampoNoFormulario(field: Field, novoValor: any) {
-    this.edicaoForm.controls[field.name].patchValue(novoValor, {onlySelf: true});
+    const objeto = {};
+    const metadataUtils = MetadataUtils.get(this.repositoryMetadata);
+    if (field && novoValor && metadataUtils.ifFieldIsArray(field) && this.ifFieldHasArrayWithComplexTypes(field)) {
+      this.setNullInIdOfEachItemInArray(field, novoValor as Array<any>);
+    }
+    objeto[field.name] = novoValor;
+    this.edicaoForm.patchValue(objeto);
+    // this.edicaoForm.controls[field.name].patchValue(novoValor, {onlySelf: true});
+    // this.edicaoForm.controls[field.name].markAsTouched();
   }
 
-  definirValorDosCamposComDefaultValue(objetoInForm) {
+  private setNullInIdOfEachItemInArray(field: Field, novoValor: Array<any>) {
+    const metadataUtils = MetadataUtils.get(this.repositoryMetadata);
+    const genericType = metadataUtils.getGenericTypeOfArrayField(field);
+    const metadataClass: MetadataClass = metadataUtils.getMetadataClassWithSameName(genericType);
+    const fieldId = metadataUtils.getFieldWithDecorator(metadataClass, this.repositoryMetadata.Decorators.Id);
+    novoValor.forEach(nv => nv[fieldId.name] = null);
+  }
+
+  definirValorDosCamposComDefaultValue(objetoInForm): Promise<any>[] {
+    const promises: Promise<any>[] = [];
     this.getFields().forEach((field: Field) => {
-      if (this.ifFieldWithDefaultValue(field) && !this.seFieldComDefaultValueJaTeveOValorRecuperado(field)) {
+      const flagIfFieldWithDefaultValue = this.ifFieldWithDefaultValue(field);
+      const flagIfFieldWithDefaultValueJaTeveOValorRecuperado = this.seFieldComDefaultValueJaTeveOValorRecuperado(field);
+      if (flagIfFieldWithDefaultValue && !flagIfFieldWithDefaultValueJaTeveOValorRecuperado) {
         const arrayOfFieldsQueAsAnotacoesDesteDependem = MetadataUtils
           .get(this.repositoryMetadata)
           .getArrayOfFieldsQueAsAnotacoesDesteDependem(field);
@@ -118,19 +140,23 @@ export class MagicFormComponent implements OnInit {
                                 Casse: ${this.metadataClass.name}`);
               }
 
-              this.brainService.interpretarTextoComElExpression(configDefaultValue.uriToGet, objetoInForm).then((uriToGet: string) => {
-                this.httpClient.get(uriToGet).toPromise().then((retorno: Array<any>) => {
+              const promise = this.brainService
+              .interpretarTextoComElExpression(configDefaultValue.uriToGet, objetoInForm).then((uriToGet: string) => {
+                return this.httpClient.get(uriToGet).toPromise().then((retorno: Array<any>) => {
                   const novoValor = configDefaultValue.nameOfPropertyValue ? retorno[configDefaultValue.nameOfPropertyValue] : retorno;
                   this.valoresDosCamposComDefaultValue.push({field, value: novoValor});
                   this.atualizarValorDeCampoNoFormulario(field, novoValor);
-                  this.definirValorDosCamposComDefaultValue(objetoInForm);
+                  return {field, novoValor};
                 }, (error => {
-                  throw error;
+                  console.error(error);
+                  return null;
                 }));
               });
+              promises.push(promise);
         }
       }
     });
+    return promises;
   }
 
   obterMetadataClass(): MetadataClass {
@@ -150,12 +176,23 @@ export class MagicFormComponent implements OnInit {
   }
 
   onChangePropertyNecessairilyToOther(repositoryMetadata: RepositoryMetadata, metadataClass: MetadataClass, event?: any) {
-    this.definirValorDosCamposComDefaultValue(this.obterObjetoPreenchidoPeloFormulario());
+    const promises = [];
     this.obterFieldsDependentes(repositoryMetadata, metadataClass).forEach((field: Field) => {
       const metadataUtils = MetadataUtils.get(repositoryMetadata);
       if (metadataUtils.ifFieldHasDecorator(field, repositoryMetadata.Decorators.DropDown)) {
         this.adicionarRepositorioByFieldParaSelecao(field);
       }
+    });
+
+    const promisesDefinicaoValorCampos = this.definirValorDosCamposComDefaultValue(this.obterObjetoPreenchidoPeloFormulario());
+    forkJoin(promisesDefinicaoValorCampos).toPromise().then(response => {
+      if (response && response.length && UtilsArray.toArrayWithoutNull(response).length > 0) {
+        this.onChangePropertyNecessairilyToOther(repositoryMetadata, metadataClass);
+      }
+    }, error => {
+      // tslint:disable-next-line:no-debugger
+      debugger;
+      throw error;
     });
   }
 
@@ -185,7 +222,7 @@ export class MagicFormComponent implements OnInit {
         this.adicionarRepositorioByFieldParaSelecao(field);
       }
 
-      if (this.ifFieldIsArray(field) && MetadataUtils.get(repositoryMetadata).getGenericTypeOfArrayField(field) !== 'string') {
+      if (this.ifFieldIsArray(field) && this.ifFieldHasArrayWithComplexTypes(field)) {
         if (!objectForm[field.name]) {
           objectForm[field.name] = new Array<any>();
         } else {
@@ -226,7 +263,13 @@ export class MagicFormComponent implements OnInit {
     return this.formBuilder.group(objetoToParameterGroup);
   }
 
-  adicionarRepositorioByFieldParaSelecao(field: Field) {
+  private ifFieldHasArrayWithComplexTypes(field: Field) {
+    const genericType = MetadataUtils.get(this.repositoryMetadata).getGenericTypeOfArrayField(field);
+    return genericType !== 'string' && genericType !== 'number';
+  }
+
+  adicionarRepositorioByFieldParaSelecao(field: Field): Promise<any> {
+    const promises = [];
     const repositorioMetadata = this.repositoryMetadata;
 
     const arrayOfFieldsQueAsAnotacoesDesteDependem = MetadataUtils
@@ -248,8 +291,9 @@ export class MagicFormComponent implements OnInit {
                         Casse: ${this.metadataClass.name}`);
       }
       const objetoInForm = this.obterObjetoPreenchidoPeloFormulario();
-      this.brainService.interpretarTextoComElExpression(configDropDown.uriToGetList, objetoInForm).then((uriToGetList: string) => {
-        this.httpClient.get(uriToGetList).toPromise().then((listaRetorno: Array<any>) => {
+      return this.brainService
+      .interpretarTextoComElExpression(configDropDown.uriToGetList, objetoInForm).then((uriToGetList: string) => {
+        return this.httpClient.get(uriToGetList).toPromise().then((listaRetorno: Array<any>) => {
           const listItemDropDown = UtilsComponentsPrime
           .toListItemDropDown(listaRetorno, (itemLista) => {
             const namePropertyToValue = configDropDown.nameOfPropertyValue;
@@ -268,6 +312,7 @@ export class MagicFormComponent implements OnInit {
           });
           this.removerRepositorioParaMesmaChave(field.name);
           this.repositoriosOpcoes.push({chave: field.name, itemsDisponiveisEscolha: listItemDropDown});
+          return listaRetorno;
         });
       });
     }
@@ -464,7 +509,10 @@ export class MagicFormComponent implements OnInit {
   }
 
   private obterObjetoPreenchidoPeloFormulario(): any {
-    return this.edicaoForm ? this.edicaoForm.value : null;
+    const edicaoForm = this.edicaoForm ? this.edicaoForm.value : null;
+    // console.log('obterObjetoPreenchidoPeloFormulario');
+    // console.log(edicaoForm);
+    return edicaoForm;
   }
 
   ifFieldIsBoolean(field: Field): boolean {

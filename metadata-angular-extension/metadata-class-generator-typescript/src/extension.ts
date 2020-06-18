@@ -303,12 +303,13 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 	propriedades += 'newInstance' + ': () => new '+classe.nome +'(), ';
 	propriedades += os.EOL;
 	propriedades += 'fields' + ': {';
-	let regexp = /([A-z]+)[\s]*:[\s]*([A-z<>]+)[\s]*[;=]/g;
+	//o regex abaixo deve ser o mesmo regex que está no método que busca annotations
+	let regexToFindPropriedades = /([A-z]+)[\s]*:[\s]*([A-z<>]+)[\s]*[;=]/g;
 	let match = null;
 	
 		let isFirsIterate = true;
 	const conteudoClasse = conteudoFile.substring(classe.posicaoInicialConteudo, classe.posicaoFinalConteudo);
-		while ((match = regexp.exec(conteudoClasse)) !== null) {
+		while ((match = regexToFindPropriedades.exec(conteudoClasse)) !== null) {
 			if (!isFirsIterate) {
 				propriedades += ", ";
 			}
@@ -336,34 +337,47 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 
 function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declaracaoPropriedade: string, conteudoDaClasse: string): string {
 	let retorno = '[';
-	let match = null;
-	let regexp = /(@?)([A-z0-9]+)\([{}$/A-z,_.# :=>\(\)?\'0-9]*\)/g;
+	let matchOfRegexToFindAnnotation = null;
+	let regexToFindAnnotation = /(@?)([A-z0-9]+)\([{}$/A-z,_.# :=>\(\)?\'0-9]*\)/g;
 	let isFirsIterate = true;
-	while ((match = regexp.exec(conteudoDaClasse)) !== null) {
+	while ((matchOfRegexToFindAnnotation = regexToFindAnnotation.exec(conteudoDaClasse)) !== null) {
 		
 
 
 		const regexFuncoes = /(@?)[A-z0-9]+\([{}A-z, :=>\(\)?\'0-9]*\)((?![}])[: {]){1}/g;
-		const posicaoAposMatch = match.index + match[0].length;
-		const regexPropriedade = /([A-z]+)[\s]*:[\s]*([A-z]+)[\s]*[;=]/g;
-
-		const conteudoDaClasseAposAnnotation = conteudoDaClasse.substr(posicaoAposMatch, conteudoDaClasse.length);
+		const posicaoAposMatchOfAnnotation = matchOfRegexToFindAnnotation.index + matchOfRegexToFindAnnotation[0].length;
+		//o regex abaixo deve ser o mesmo regex que está no método anterior de descrever propriedades. Nãõ
+		// dá para compartilhar misteriosamente, comportamento fica todo doidão
+		const regexToFindPropriedades = /([A-z]+)[\s]*:[\s]*([A-z<>]+)[\s]*[;=]/g;
 		
-		let match2 = null;
-		while((match2 = regexFuncoes.exec(conteudoDaClasseAposAnnotation)) !== null) {
-			if(match2[1] !== '@') {
+
+		const conteudoDaClasseAposAnnotation = conteudoDaClasse.substr(posicaoAposMatchOfAnnotation, conteudoDaClasse.length);
+
+		let matchOfRegexFuncoes = null;
+		while((matchOfRegexFuncoes = regexFuncoes.exec(conteudoDaClasseAposAnnotation)) !== null) {
+			if(matchOfRegexFuncoes[1] !== '@') {
 				break;
 			}
 		}
-		const match3 = regexPropriedade.exec(conteudoDaClasseAposAnnotation);
+		const matchOfRegexPropriedade = regexToFindPropriedades.exec(conteudoDaClasseAposAnnotation);
 
-		if(match[1] === '@' && match.index < indexInicioPropriedade && match3 && (match3.index + posicaoAposMatch) === indexInicioPropriedade && match3[0] === declaracaoPropriedade && (!match2 || indexInicioPropriedade < (match2.index + posicaoAposMatch))) {
+		const flagIfPrimeiroGroupIsArroba = matchOfRegexToFindAnnotation[1] === '@';
+		const flagIfPosicaoAntesDoInicioDaPropriedade = matchOfRegexToFindAnnotation.index < indexInicioPropriedade;
+		const flagIfPropriedadeIteradaIsSamePropriedadeInformada = matchOfRegexPropriedade && (matchOfRegexPropriedade[0] === declaracaoPropriedade);
+		const flagSeConteudoIsExatamenteAnteriorAoInicioDaPropriedadeInformada = matchOfRegexPropriedade && ((matchOfRegexPropriedade.index + posicaoAposMatchOfAnnotation) === indexInicioPropriedade);
+		if(flagIfPrimeiroGroupIsArroba
+			&& flagIfPosicaoAntesDoInicioDaPropriedade
+			&& matchOfRegexPropriedade
+			&& flagSeConteudoIsExatamenteAnteriorAoInicioDaPropriedadeInformada
+			&& flagIfPropriedadeIteradaIsSamePropriedadeInformada
+			&& (!matchOfRegexFuncoes || indexInicioPropriedade < (matchOfRegexFuncoes.index + posicaoAposMatchOfAnnotation))) {
+
 			if (!isFirsIterate) {
 				retorno += ", ";
 			} else {
 				isFirsIterate = false;
 			}
-			const declaration = match[0];
+			const declaration = matchOfRegexToFindAnnotation[0];
 			const posicaoAbreParentesis = declaration.indexOf('(');
 			const posicaoFechaParentesis = declaration.lastIndexOf(')');
 
@@ -378,7 +392,7 @@ function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declar
 				}
 					
 			}
-			retorno += '{name: \''+ match[2] + '\', declaration: \''+declaration.split('\'').join('\\\'')+'\', arguments: [' + argumentosDaAnnotation.toString() +']}';
+			retorno += '{name: \''+ matchOfRegexToFindAnnotation[2] + '\', declaration: \''+declaration.split('\'').join('\\\'')+'\', arguments: [' + argumentosDaAnnotation.toString() +']}';
 		}
 	}
 

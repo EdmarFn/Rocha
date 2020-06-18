@@ -5,6 +5,7 @@ import { GenerateMetadata } from '../../../commons/metadata-generator/annotation
 import { IdentificavelENomeavel } from '../../../commons/interfaces/utils/IdentificavelENomeavel';
 import { Id } from '../../../commons/metadata-generator/annotations/id';
 import { DropDown } from '../../../commons/metadata-generator/annotations/dropdown';
+import { Money } from '../../../commons/metadata-generator/annotations/money';
 
 @GenerateMetadata()
 export class ConfiguracaoMultiplicadorAnuncioProduto extends ObjetoSpringDataRest implements IdentificavelENomeavel<number> {
@@ -12,6 +13,7 @@ export class ConfiguracaoMultiplicadorAnuncioProduto extends ObjetoSpringDataRes
     @Id()
     id: number;
     quantidadeProdutos: number;
+    @Money()
     valorVenda: number;
     @DropDown({uriToGetList: 'https://api.mercadolibre.com/sites/MLB/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
     listing_type_id: string;
