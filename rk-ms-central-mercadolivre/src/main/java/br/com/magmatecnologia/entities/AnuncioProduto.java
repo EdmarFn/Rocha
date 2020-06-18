@@ -7,6 +7,8 @@ import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.ElementCollection;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -19,6 +21,7 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 
+import br.com.magmatecnologia.entities.enums.StatusAnuncioProdutoEnum;
 import br.com.magmatecnologia.entities.interfaces.EntidadeVinculavelAEstabelecimento;
 import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import br.com.magmatecnologia.feign.vos.AtributoVO;
@@ -91,6 +94,13 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 	
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "anuncioProduto")
 	private List<ConfiguracaoMultiplicadorAnuncioProduto> configuracoesMultiplicador;
+
+	@Column(nullable = true)
+	@Enumerated(EnumType.STRING)
+	private StatusAnuncioProdutoEnum status;
+
+	@Column(nullable = true)
+	private Boolean deleted;
 
 	public String getListing_type_id() {
 		if (this.getTipoPublicacaoMLVO() == null) {

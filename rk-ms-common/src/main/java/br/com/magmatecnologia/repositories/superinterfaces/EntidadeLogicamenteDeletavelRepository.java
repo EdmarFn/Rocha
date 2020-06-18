@@ -2,6 +2,9 @@ package br.com.magmatecnologia.repositories.superinterfaces;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
@@ -27,7 +30,40 @@ public interface EntidadeLogicamenteDeletavelRepository<T extends EntidadeLogica
 	// Soft delete.
 	@Query("update #{#entityName} e set e.flagAtivo=false where e.id=?1")
 	@Modifying
-	public void softDelete(String id);
+	public void softDeleteById(ID id);
+
+	@Query("update #{#entityName} e set e.flagAtivo=false where e=?1")
+	@Modifying
+	public void softDeleteByEntity(T entity);
+
+	Page<T> findPageByFlagAtivo(Boolean flagAtivo, Pageable pageable);
+
+	@Override
+	default void delete(T entity) {
+		softDeleteByEntity(entity);
+	}
+
+	@Override
+	default void deleteById(ID id) {
+		softDeleteById(id);
+	}
+
+	@Override
+	default void deleteAll(Iterable<? extends T> entities) {
+		entities.forEach(e -> softDeleteByEntity(e));
+	}
+
+	@Override
+	default Page<T> findAll(Pageable pageable) {
+		// TODO Auto-generated method stub
+		return findPageByFlagAtivo(Boolean.TRUE, pageable);
+	}
+
+	@Override
+	default void deleteAll() {
+		// TODO Auto-generated method stub
+
+	}
 
 
 }

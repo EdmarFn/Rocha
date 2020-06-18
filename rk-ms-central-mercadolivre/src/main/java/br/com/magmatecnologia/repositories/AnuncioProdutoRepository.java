@@ -16,6 +16,8 @@ public interface AnuncioProdutoRepository extends EntidadeVinculavelAEstabelecim
 	@EntityGraph(value = AnuncioProduto.NG_FETCH_ALL, type = EntityGraphType.FETCH)
 	AnuncioProduto findFirstByIdEntradaProdutoLikeOrderByDataHoraInclusaoDesc(String idEntradaProduto);
 
+	public List<AnuncioProduto> findByFlagAtivoAndStatus(Boolean flagAtivo, String status);
+
 	public static String toParameterLikeIdEntradaProduto(Long idProduto) {
 		return idProduto != null ? "%P" + idProduto.toString() : null;
 	}

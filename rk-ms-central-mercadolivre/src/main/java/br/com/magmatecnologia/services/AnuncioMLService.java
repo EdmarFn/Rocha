@@ -10,9 +10,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.com.magmatecnologia.entities.AnuncioProduto;
+import br.com.magmatecnologia.entities.enums.StatusAnuncioProdutoEnum;
 import br.com.magmatecnologia.entities.ml.AccessToken;
 import br.com.magmatecnologia.exceptions.IntegrationMLException;
 import br.com.magmatecnologia.feign.clients.ItemsMLClient;
+import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeStatusVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoVO;
 import br.com.magmatecnologia.feign.vos.DadosProdutoAnunciadoVO;
 import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;
@@ -30,43 +32,49 @@ public class AnuncioMLService {
 	@Autowired
 	private AnuncioProdutoRepository anuncioProdutoRepository;
 	
-	public AnuncioProduto anunciarAndSync(AnuncioProduto anuncioProduto) throws ApiException {
-		anuncioProduto = anunciar(anuncioProduto);
+	public AnuncioProduto anunciar(AnuncioProduto anuncioProduto) {
+		try {
+			anuncioProduto = anunciarAndSync(anuncioProduto);
+		} catch (IllegalAccessException | InvocationTargetException | IntegrationMLException | ApiException e) {
+			e.printStackTrace();
+			anuncioProduto.setMensagemDeErroNaPublicacao(e.getMessage());
+		}
 		anuncioProdutoRepository.save(anuncioProduto);
 		return anuncioProduto;
 	}
 
-	public AnuncioProduto anunciar(AnuncioProduto anuncioProduto) throws ApiException {
+	private AnuncioProduto anunciarAndSync(AnuncioProduto anuncioProduto)
+			throws ApiException, IllegalAccessException, InvocationTargetException, IntegrationMLException {
 		Long idEstabelecimento = anuncioProduto.getIdEstabelecimento();
 		AccessToken accessToken = mLService.obterAccessToken(idEstabelecimento);
 		AnuncioProdutoVO anuncioProdutoVO = new AnuncioProdutoVO();
-		try {
-			
-			BeanUtils.copyProperties(anuncioProdutoVO, anuncioProduto);
-		} catch (IllegalAccessException | InvocationTargetException e1) {
-			e1.printStackTrace();
-		}
-		try {
-			DadosProdutoAnunciadoVO dados;
-			dados = itemsMLClient.publicarAnuncio(anuncioProdutoVO, accessToken.getAccess_token());
-			anuncioProduto.setId(dados.getId());
-		} catch (IntegrationMLException e) {
-//			e.printStackTrace();
-			anuncioProduto.setMensagemDeErroNaPublicacao(e.getMessage());
-		}
+		BeanUtils.copyProperties(anuncioProdutoVO, anuncioProduto);
+		DadosProdutoAnunciadoVO dados;
+		dados = itemsMLClient.publicarAnuncio(anuncioProdutoVO, accessToken.getAccess_token());
+		anuncioProduto.setId(dados.getId());
 		return anuncioProduto;
 	}
 	
 	public List<AnuncioProduto> anunciar(List<AnuncioProduto> anunciosProdutos) {
 		List<AnuncioProduto> anunciosRetorno = new ArrayList<AnuncioProduto>();
 		anunciosProdutos.forEach(ap -> {
-			try {
-				anunciosRetorno.add(anunciarAndSync(ap));
-			} catch (ApiException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
+				anunciosRetorno.add(anunciar(ap));
 		});
 		return anunciosRetorno;
 	}
+
+	public void alterarStatusParaClosed(List<AnuncioProduto> anunciosProdutos)
+			throws IntegrationMLException, ApiException, IllegalAccessException, InvocationTargetException {
+		for (AnuncioProduto anuncioProduto : anunciosProdutos) {
+			StatusAnuncioProdutoEnum closed = StatusAnuncioProdutoEnum.closed;
+			AnuncioProdutoChangeStatusVO anuncioProdutoChangeStatusVO = new AnuncioProdutoChangeStatusVO();
+			anuncioProdutoChangeStatusVO.setStatus(closed.name());
+			Long idEstabelecimento = anuncioProduto.getIdEstabelecimento();
+			AccessToken accessToken = mLService.obterAccessToken(idEstabelecimento);
+			anuncioProduto.setStatus(closed);
+			itemsMLClient.alterarStatusAnuncio(anuncioProduto.getId(), anuncioProdutoChangeStatusVO,
+					accessToken.getAccess_token());
+		}
+	}
+
 }
