@@ -29,14 +29,20 @@ public class ConfiguracaoMultiplicadorAnuncioProduto
 	@GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private Long id;
 
+	@Column(nullable = true)
+	private String idMl;
+
 	@Column(nullable = false)
 	private String listing_type_id;
 
 	@Column(nullable = false)
-	private Long quantidadeProdutos;
+	private Long available_quantity;
+
+	@Column(length = 4000, nullable = true)
+	private String mensagemDeErroNaPublicacao;
 
 	@Column(nullable = false)
-	private Double valor;
+	private Double price;
 
 	@JsonIgnore
 	@ManyToOne

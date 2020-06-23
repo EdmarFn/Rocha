@@ -12,4 +12,6 @@ public interface AtributoAnuncioProdutoMLRepository
 		extends EntidadeLogicamenteDeletavelRepository<AtributoAnuncioProdutoML, Long>
 {
 	List<AtributoAnuncioProdutoML> findByAnuncioProdutoIdEntradaProdutoLike(String idEntradaProduto);
+
+	List<AtributoAnuncioProdutoML> findByAnuncioProdutoIdRK(Long idRK);
 }

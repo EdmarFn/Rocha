@@ -16,6 +16,7 @@ import { NotRequired } from '../../../commons/metadata-generator/annotations/not
 import { AtributoAnuncioProdutoML } from './atributo-anuncio-produto-ml';
 import { OpcoesEnvioAnuncioProdutoML } from './opcoes-envio-anuncio-produto-ml';
 import { ConfiguracaoMultiplicadorAnuncioProduto } from './configuracao-multiplicador-anuncio-produto';
+import { MappedBy } from '../../../commons/metadata-generator/annotations/mapped-by';
 @GenerateMetadata()
 export class AnuncioProduto extends ObjetoSpringDataRest implements IdentificavelENomeavel<number> {
 
@@ -55,41 +56,51 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   @NotShowInList()
   @DropDown({uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/?idProduto=${#this.idProduto}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nomeEntrada'})
   idEntradaProduto: string;
-
+  
+  @NotRequired()
   @NotShowInList()
   @DropDown({uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nome'})
   idCalculo: string;
-
+  
+  @NotRequired()
   @Money()
   price: number;
 
+  @NotRequired()
   @OnlyInt()
   available_quantity: number;
 
+  @NotRequired()
   @NotShowInList()
   @DropDown({uriToGetList: 'https://api.mercadolibre.com/sites/MLB/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'})
   listing_type_id: string;
-
+  
+  @NotRequired()
   @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/higher'})
   valorMercadoHigher: number;
 
+  @NotRequired()
   @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/lower'})
   valorMercadoLower: number;
 
+  @NotRequired()
   @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/moda'})
   valorMercadoModa: number;
 
+  @NotRequired()
   @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis'})
   quantidadeDeProdutosDisponiveis: number;
 
+  @NotRequired()
   @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario'})
   valorUnitario: number;
-
+  
+  @NotRequired()
   @NotShowInList()
   @DefaultValue({uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}'})
   valorVendaSugerido: number;
@@ -108,13 +119,15 @@ export class AnuncioProduto extends ObjetoSpringDataRest implements Identificave
   @BigText()
   mensagemDeErroNaPublicacao: string;
 
+  @MappedBy('anuncioProduto')
   @NotShowInList()
-  @DefaultValue({uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/atributos'})
+  @DefaultValue({uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/atributos', typeReturn: ''})
   atributos: Array<AtributoAnuncioProdutoML>;
 
   @NotShowInList()
   opcoesEnvio: OpcoesEnvioAnuncioProdutoML;
-
+  
+  @MappedBy('anuncioProduto')
   @NotShowInList()
   configuracoesMultiplicador: Array<ConfiguracaoMultiplicadorAnuncioProduto>;
 

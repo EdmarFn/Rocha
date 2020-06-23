@@ -100,9 +100,11 @@ public class AnuncioProdutosMLController {
 	private List<AtributoAnuncioProdutoML> obterAtributos(@PathVariable("idProduto") Long idProduto)
 			throws ItemNaoEncontradoException, IllegalAccessException, InvocationTargetException,
 			NoSuchMethodException {
-		List<AtributoAnuncioProdutoML> anunciosProduto = atributoAnuncioProdutoMLRepository
-				.findByAnuncioProdutoIdEntradaProdutoLike(
+		AnuncioProduto anuncioProduto = anuncioProdutoRepository
+				.findFirstByIdEntradaProdutoLikeOrderByDataHoraInclusaoDesc(
 						AnuncioProdutoRepository.toParameterLikeIdEntradaProduto(idProduto));
+		List<AtributoAnuncioProdutoML> anunciosProduto = atributoAnuncioProdutoMLRepository
+				.findByAnuncioProdutoIdRK(anuncioProduto.getIdRK());
 		return anunciosProduto;
 	}
 

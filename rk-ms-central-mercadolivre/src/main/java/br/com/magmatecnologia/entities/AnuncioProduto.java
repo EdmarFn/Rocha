@@ -18,8 +18,12 @@ import javax.persistence.ManyToOne;
 import javax.persistence.NamedAttributeNode;
 import javax.persistence.NamedEntityGraph;
 import javax.persistence.OneToMany;
+import javax.persistence.PrePersist;
+import javax.persistence.PreUpdate;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+
+import org.apache.commons.lang.StringUtils;
 
 import br.com.magmatecnologia.entities.enums.StatusAnuncioProdutoEnum;
 import br.com.magmatecnologia.entities.interfaces.EntidadeVinculavelAEstabelecimento;
@@ -34,8 +38,8 @@ import lombok.experimental.FieldNameConstants;
 
 @Entity
 @Table
-@FieldNameConstants
 @Data
+@FieldNameConstants
 @NamedEntityGraph(name = AnuncioProduto.NG_FETCH_ALL, attributeNodes = @NamedAttributeNode(AnuncioProduto.Fields.atributos))
 public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente implements EntidadeVinculavelAEstabelecimento{
 
@@ -153,6 +157,45 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 		List<AtributoVO> retorno = new ArrayList<AtributoVO>();
 		this.getAtributos().forEach(a -> retorno.add(new AtributoVO(a.getId(), a.getValue_name())));
 		return retorno;
+	}
+
+	public String getId() {
+		String retorno = "";
+		if (this.configuracoesMultiplicador != null && this.configuracoesMultiplicador.size() > 0) {
+			for (ConfiguracaoMultiplicadorAnuncioProduto configuracaoMultiplicador : this.configuracoesMultiplicador) {
+				if (!StringUtils.isEmpty(configuracaoMultiplicador.getIdMl())) {
+					retorno += configuracaoMultiplicador.getId() + ": " + configuracaoMultiplicador.getIdMl() + "; ";
+				}
+			}
+		} else {
+			retorno = this.id;
+		}
+		return StringUtils.isEmpty(retorno) ? null : retorno;
+	}
+
+	public String getMensagemDeErroNaPublicacao() {
+		String retorno = "";
+		if (this.configuracoesMultiplicador != null && this.configuracoesMultiplicador.size() > 0) {
+			for (ConfiguracaoMultiplicadorAnuncioProduto configuracaoMultiplicador : this.configuracoesMultiplicador) {
+				retorno += configuracaoMultiplicador.getId() + ": "
+						+ configuracaoMultiplicador.getMensagemDeErroNaPublicacao() + "; ";
+			}
+		} else {
+			retorno = this.mensagemDeErroNaPublicacao;
+		}
+		return retorno;
+	}
+
+	@PreUpdate
+	@PrePersist
+	public void tratar() {
+		if (this.getConfiguracoesMultiplicador() != null && this.getConfiguracoesMultiplicador().size() > 0) {
+			this.setPrice(null);
+			this.setMensagemDeErroNaPublicacao(null);
+			this.setAvailable_quantity(null);
+			this.setListing_type_id(null);
+			this.setId(null);
+		}
 	}
 
 }
