@@ -136,6 +136,11 @@ public class AnuncioProdutosMLController {
 		schedulerPostAnuncioProdutoMercadoLivre.postAnunciosProdutosComIdNull();
 	}
 
+	@GetMapping(path = "/ml/deletarAnunciosClosed")
+	public void deletarAnuncios() throws Exception {
+		schedulerPostAnuncioProdutoMercadoLivre.excluirFechados();
+	}
+
 	@GetMapping(path = "/ml/anuncioProduto/atributos/tipos")
 	public List<String> listTipoAtributoAnuncioProdutoML() {
 		return UtilsEnum.toArrayOfString(TipoAtributoAnuncioProdutoMLEnum.class);

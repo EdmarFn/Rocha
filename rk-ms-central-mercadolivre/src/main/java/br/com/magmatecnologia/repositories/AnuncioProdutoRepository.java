@@ -7,16 +7,17 @@ import org.springframework.data.jpa.repository.EntityGraph.EntityGraphType;
 import org.springframework.data.rest.core.annotation.RestResource;
 
 import br.com.magmatecnologia.entities.AnuncioProduto;
+import br.com.magmatecnologia.entities.enums.StatusAnuncioProdutoEnum;
 import br.com.magmatecnologia.repositories.superinterfaces.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelRepository;
 
 @RestResource(path = "anunciosProdutos", rel = "objetos")
 public interface AnuncioProdutoRepository extends EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelRepository<AnuncioProduto, Long>{
-	List<AnuncioProduto> findByIdIsNull();
+	List<AnuncioProduto> findByIdIsNullAndFlagAtivo(Boolean flagAtivo);
 
 	@EntityGraph(value = AnuncioProduto.NG_FETCH_ALL, type = EntityGraphType.FETCH)
 	AnuncioProduto findFirstByIdEntradaProdutoLikeOrderByDataHoraInclusaoDesc(String idEntradaProduto);
 
-	public List<AnuncioProduto> findByFlagAtivoAndStatus(Boolean flagAtivo, String status);
+	public List<AnuncioProduto> findByFlagAtivoAndStatus(Boolean flagAtivo, StatusAnuncioProdutoEnum status);
 
 	public static String toParameterLikeIdEntradaProduto(Long idProduto) {
 		return idProduto != null ? "%P" + idProduto.toString() : null;

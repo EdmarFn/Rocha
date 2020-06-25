@@ -35,6 +35,14 @@ export class AnuncioProdutoService extends SpringBootService<AnuncioProduto> {
     });
   }
 
+  deletarAnunciosClosed(): Promise<any> {
+    return this.getUrlRkMsCentralMercadoLivreWhenLoaded().then(url => {
+      return this.httpClient.get(url + 'ml/deletarAnunciosClosed').toPromise().then(response => response, error => {
+        throw error;
+      });
+    });
+  }
+
   public criarNovoT(): AnuncioProduto {
     return new AnuncioProduto();
   }

@@ -33,6 +33,14 @@ export class AnuncioProdutoComponent implements OnInit {
     });
   }
 
+  onClickBotaoDeletarAnuncios() {
+    this.anuncioProdutoService.deletarAnunciosClosed().then(response => {
+      window.alert('Postando...');
+    }, (error) => {
+      throw error;
+    });
+  }
+
 
   onClickBotaoOpcoesDeEnvio() {
     this.router.navigate(['/home-ml/opcoes-envio']);

@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang.StringUtils;
 //import org.apache.commons.io.IOUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -12,14 +14,18 @@ import org.springframework.stereotype.Service;
 import br.com.magmatecnologia.entities.AnuncioProduto;
 import br.com.magmatecnologia.entities.ConfiguracaoMultiplicadorAnuncioProduto;
 import br.com.magmatecnologia.entities.OpcoesEnvioAnuncioProdutoML;
+import br.com.magmatecnologia.entities.enums.ListingTypeMLEnum;
 import br.com.magmatecnologia.entities.enums.StatusAnuncioProdutoEnum;
 import br.com.magmatecnologia.entities.ml.AccessToken;
 import br.com.magmatecnologia.exceptions.IntegrationMLException;
+import br.com.magmatecnologia.exceptions.PublicacaoAnuncioException;
 import br.com.magmatecnologia.feign.clients.ItemsMLClient;
+import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeDeletedVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeStatusVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoVO;
 import br.com.magmatecnologia.feign.vos.DadosProdutoAnunciadoVO;
 import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;
+import br.com.magmatecnologia.utils.UtilsIterable;
 import io.swagger.client.ApiException;
 
 @Service
@@ -46,18 +52,46 @@ public class AnuncioMLService {
 		List<ConfiguracaoMultiplicadorAnuncioProduto> configuracoesMultiplicador = anuncioProduto
 				.getConfiguracoesMultiplicador();
 		if (configuracoesMultiplicador == null || configuracoesMultiplicador.size() == 0) {
-			anuncioProduto = tryPublicarAnuncio(anuncioProduto);
+			try {
+				String id = tryPublicarAnuncio(anuncioProduto);
+				anuncioProduto.setId(id);
+			} catch (PublicacaoAnuncioException e) {
+				anuncioProduto.setMensagemDeErroNaPublicacao(e.getMessage());
+			}
 		} else {
 			for (ConfiguracaoMultiplicadorAnuncioProduto configuracaoMultiplicadorAnuncioProduto : configuracoesMultiplicador) {
-				anuncioProduto.setAvailable_quantity(configuracaoMultiplicadorAnuncioProduto.getAvailable_quantity());
-				anuncioProduto.setListing_type_id(configuracaoMultiplicadorAnuncioProduto.getListing_type_id());
-				anuncioProduto.setPrice(configuracaoMultiplicadorAnuncioProduto.getPrice());
-				anuncioProduto = tryPublicarAnuncio(anuncioProduto);
-				configuracaoMultiplicadorAnuncioProduto.setIdMl(anuncioProduto.getId());
-				configuracaoMultiplicadorAnuncioProduto
-						.setMensagemDeErroNaPublicacao(anuncioProduto.getMensagemDeErroNaPublicacao());
-				anuncioProduto.setId(null);
-				anuncioProduto.setMensagemDeErroNaPublicacao(null);
+				if (configuracaoMultiplicadorAnuncioProduto.seJaPublicado()) {
+					continue;
+				}
+				configuracaoMultiplicadorAnuncioProduto.getIdsMl().clear();
+				Long qntdIteracao = 1L;
+				Long available_quantity = configuracaoMultiplicadorAnuncioProduto.getAvailable_quantity();
+				if (configuracaoMultiplicadorAnuncioProduto.getListing_type_id()
+						.equals(ListingTypeMLEnum.free.name())) {
+					qntdIteracao = available_quantity;
+					available_quantity = 1L;
+				}
+
+				for (int i = 0; i < qntdIteracao; i++) {
+					anuncioProduto.setAvailable_quantity(available_quantity);
+					anuncioProduto.setListing_type_id(configuracaoMultiplicadorAnuncioProduto.getListing_type_id());
+					anuncioProduto.setPrice(configuracaoMultiplicadorAnuncioProduto.getPrice());
+					try {
+						String id = tryPublicarAnuncio(anuncioProduto);
+						configuracaoMultiplicadorAnuncioProduto.getIdsMl().add(id);
+					} catch (PublicacaoAnuncioException e) {
+						if (UtilsIterable.sePrimeiraIteracao(i)) {
+							configuracaoMultiplicadorAnuncioProduto
+									.setMensagemDeErroNaPublicacao(e.getMessage());
+						} else {
+							configuracaoMultiplicadorAnuncioProduto.setMensagemDeErroNaPublicacao(
+									configuracaoMultiplicadorAnuncioProduto.getMensagemDeErroNaPublicacao() + "; "
+											+ e.getMessage());
+						}
+						e.printStackTrace();
+						break;
+					}
+				}
 			}
 		}
 
@@ -65,7 +99,7 @@ public class AnuncioMLService {
 		return anuncioProduto;
 	}
 
-	private AnuncioProduto tryPublicarAnuncio(AnuncioProduto anuncioProduto) {
+	private String tryPublicarAnuncio(AnuncioProduto anuncioProduto) throws PublicacaoAnuncioException {
 		try {
 			Long idEstabelecimento = anuncioProduto.getIdEstabelecimento();
 			AccessToken accessToken;
@@ -74,29 +108,63 @@ public class AnuncioMLService {
 			BeanUtils.copyProperties(anuncioProdutoVO, anuncioProduto);
 			DadosProdutoAnunciadoVO dados;
 			dados = itemsMLClient.publicarAnuncio(anuncioProdutoVO, accessToken.getAccess_token());
-			anuncioProduto.setId(dados.getId());
-			anuncioProduto.setMensagemDeErroNaPublicacao(null);
+			return dados.getId();
 		} catch (ApiException | IllegalAccessException | InvocationTargetException | IntegrationMLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
-			anuncioProduto.setMensagemDeErroNaPublicacao(e.getMessage());
+			throw new PublicacaoAnuncioException(e);
 		}
-		return anuncioProduto;
 	}
 	
 
 
-	public void alterarStatusParaClosed(List<AnuncioProduto> anunciosProdutos)
+	public void alterarStatus(List<AnuncioProduto> anunciosProdutos, StatusAnuncioProdutoEnum status)
 			throws IntegrationMLException, ApiException, IllegalAccessException, InvocationTargetException {
 		for (AnuncioProduto anuncioProduto : anunciosProdutos) {
-			StatusAnuncioProdutoEnum closed = StatusAnuncioProdutoEnum.closed;
 			AnuncioProdutoChangeStatusVO anuncioProdutoChangeStatusVO = new AnuncioProdutoChangeStatusVO();
-			anuncioProdutoChangeStatusVO.setStatus(closed.name());
+			anuncioProdutoChangeStatusVO.setStatus(status.name());
 			Long idEstabelecimento = anuncioProduto.getIdEstabelecimento();
 			AccessToken accessToken = mLService.obterAccessToken(idEstabelecimento);
-			anuncioProduto.setStatus(closed);
-			itemsMLClient.alterarStatusAnuncio(anuncioProduto.getId(), anuncioProdutoChangeStatusVO,
-					accessToken.getAccess_token());
+			anuncioProduto.setStatus(status);
+			if (CollectionUtils.isEmpty(anuncioProduto.getConfiguracoesMultiplicador())) {
+				String idAnuncio = anuncioProduto.getId();
+				itemsMLClient.alterarStatusAnuncio(idAnuncio, anuncioProdutoChangeStatusVO,
+						accessToken.getAccess_token());
+			} else {
+				for (ConfiguracaoMultiplicadorAnuncioProduto confAnuncioProduto : anuncioProduto
+						.getConfiguracoesMultiplicador()) {
+					for (String idMl : confAnuncioProduto.getIdsMl()) {
+						itemsMLClient.alterarStatusAnuncio(idMl, anuncioProdutoChangeStatusVO,
+								accessToken.getAccess_token());
+					}
+				}
+			}
+			anuncioProdutoRepository.save(anuncioProduto);
+		}
+	}
+
+	public void alterarDeleted(List<AnuncioProduto> anunciosProdutos, Boolean value)
+			throws IntegrationMLException, ApiException, IllegalAccessException, InvocationTargetException {
+		for (AnuncioProduto anuncioProduto : anunciosProdutos) {
+			AnuncioProdutoChangeDeletedVO anuncioProdutoChangeDeletedVO = new AnuncioProdutoChangeDeletedVO();
+			anuncioProdutoChangeDeletedVO.setDeleted(value);
+			Long idEstabelecimento = anuncioProduto.getIdEstabelecimento();
+			AccessToken accessToken = mLService.obterAccessToken(idEstabelecimento);
+			anuncioProduto.setDeleted(value);
+			if (CollectionUtils.isEmpty(anuncioProduto.getConfiguracoesMultiplicador())) {
+				String idAnuncio = anuncioProduto.getId();
+				itemsMLClient.alterarDeletedAnuncio(idAnuncio, anuncioProdutoChangeDeletedVO,
+						accessToken.getAccess_token());
+			} else {
+				for (ConfiguracaoMultiplicadorAnuncioProduto confAnuncioProduto : anuncioProduto
+						.getConfiguracoesMultiplicador()) {
+					for (String idMl : confAnuncioProduto.getIdsMl()) {
+						itemsMLClient.alterarDeletedAnuncio(idMl, anuncioProdutoChangeDeletedVO,
+								accessToken.getAccess_token());
+					}
+				}
+			}
+			anuncioProdutoRepository.save(anuncioProduto);
 		}
 	}
 

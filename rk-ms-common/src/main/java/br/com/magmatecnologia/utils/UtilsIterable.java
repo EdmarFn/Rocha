@@ -2,6 +2,7 @@ package br.com.magmatecnologia.utils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class UtilsIterable {
 	public static Boolean sePrimeiraIteracao(int indiceDaIteracao) {
@@ -33,6 +34,11 @@ public class UtilsIterable {
 			}
 		});
 		return retorno;
+	}
+
+	public static <T> String toString(List<T> lista, String separator) {
+		String result = lista.stream().map(Object::toString).collect(Collectors.joining(separator));
+		return result;
 	}
 
 }

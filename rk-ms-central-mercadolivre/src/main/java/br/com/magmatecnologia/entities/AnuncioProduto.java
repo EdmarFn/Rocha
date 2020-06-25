@@ -23,6 +23,8 @@ import javax.persistence.PreUpdate;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 
+import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang.ArrayUtils;
 import org.apache.commons.lang.StringUtils;
 
 import br.com.magmatecnologia.entities.enums.StatusAnuncioProdutoEnum;
@@ -33,6 +35,7 @@ import br.com.magmatecnologia.feign.vos.DescriptionItemMLVO;
 import br.com.magmatecnologia.feign.vos.PictureItemMLVO;
 import br.com.magmatecnologia.feign.vos.ShippingVO;
 import br.com.magmatecnologia.feign.vos.TipoPublicacaoMLVO;
+import br.com.magmatecnologia.utils.UtilsIterable;
 import lombok.Data;
 import lombok.experimental.FieldNameConstants;
 
@@ -163,8 +166,9 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 		String retorno = "";
 		if (this.configuracoesMultiplicador != null && this.configuracoesMultiplicador.size() > 0) {
 			for (ConfiguracaoMultiplicadorAnuncioProduto configuracaoMultiplicador : this.configuracoesMultiplicador) {
-				if (!StringUtils.isEmpty(configuracaoMultiplicador.getIdMl())) {
-					retorno += configuracaoMultiplicador.getId() + ": " + configuracaoMultiplicador.getIdMl() + "; ";
+				if (!CollectionUtils.isEmpty(configuracaoMultiplicador.getIdsMl())) {
+					retorno += configuracaoMultiplicador.getId() + ": "
+							+ UtilsIterable.toString(configuracaoMultiplicador.getIdsMl(), ", ") + "; ";
 				}
 			}
 		} else {
@@ -177,8 +181,10 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 		String retorno = "";
 		if (this.configuracoesMultiplicador != null && this.configuracoesMultiplicador.size() > 0) {
 			for (ConfiguracaoMultiplicadorAnuncioProduto configuracaoMultiplicador : this.configuracoesMultiplicador) {
-				retorno += configuracaoMultiplicador.getId() + ": "
-						+ configuracaoMultiplicador.getMensagemDeErroNaPublicacao() + "; ";
+				if (!StringUtils.isEmpty(configuracaoMultiplicador.getMensagemDeErroNaPublicacao())) {
+					retorno += configuracaoMultiplicador.getId() + ": "
+							+ configuracaoMultiplicador.getMensagemDeErroNaPublicacao() + "; ";
+				}
 			}
 		} else {
 			retorno = this.mensagemDeErroNaPublicacao;
