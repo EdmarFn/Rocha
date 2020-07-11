@@ -2,10 +2,8 @@ package br.com.magmatecnologia.restlayer;
 
 
 import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.beanutils.BeanUtilsBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.configurationprocessor.json.JSONObject;
@@ -18,11 +16,11 @@ import br.com.magmatecnologia.entities.AtributoAnuncioProdutoML;
 import br.com.magmatecnologia.entities.enums.TipoAtributoAnuncioProdutoMLEnum;
 import br.com.magmatecnologia.exceptions.ItemNaoEncontradoException;
 import br.com.magmatecnologia.integration.clients.ProdutosCentralEstoqueClient;
+import br.com.magmatecnologia.integration.vos.centralestoque.ProdutoVO;
 import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;
 import br.com.magmatecnologia.repositories.AtributoAnuncioProdutoMLRepository;
 import br.com.magmatecnologia.schedulers.SchedulerPostAnuncioProdutoMercadoLivre;
 import br.com.magmatecnologia.utils.UtilsEnum;
-import br.com.magmatecnologia.vos.ProdutoVO;
 
 @RestController
 public class AnuncioProdutosMLController {

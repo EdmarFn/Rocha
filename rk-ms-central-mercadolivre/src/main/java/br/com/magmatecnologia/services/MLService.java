@@ -9,8 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.com.magmatecnologia.entities.AnuncioProduto;
-import br.com.magmatecnologia.entities.DadosAutenticacaoML;
 import br.com.magmatecnologia.entities.ml.AccessToken;
+import br.com.magmatecnologia.integration.clients.ProdutosCentralEstoqueClient;
 import br.com.magmatecnologia.properties.DadosAutenticacaoSistema;
 import br.com.magmatecnologia.repositories.AccessTokenRepository;
 import io.swagger.client.ApiClient;
@@ -25,48 +25,53 @@ import io.swagger.client.model.RefreshToken;
 public class MLService {
 	
 	@Autowired
-	private DadosAutenticacaoMLService dadosAutenticacaoMLService;
-	
-	@Autowired
 	private DadosAutenticacaoSistema dadosAutenticacaoSistema;
 	
 	@Autowired
 	private AccessTokenRepository accessTokenRepository;
 
+
 	public AccessToken obterAccessToken(Long idEstabelecimento) throws ApiException {
-		DadosAutenticacaoML dadosAutenticacao = dadosAutenticacaoMLService.obterPadrao(idEstabelecimento);
-		DefaultApi api = new DefaultApi(new ApiClient(), dadosAutenticacaoSistema.getClientId(),
-				dadosAutenticacaoSistema.getSecretKey());
+		DefaultApi api = newApi();
 		AccessToken accessToken = obterUltimoAccessToken(idEstabelecimento);
-		if(accessToken == null) {
-			accessToken = gerarNovoAccessToken(dadosAutenticacao, api);
-		} else if(!accessToken.isVigente()) {
-			accessToken = renovarAccessToken(accessToken, api);
+
+		if (accessToken != null && !accessToken.isVigente()) {
+			accessToken = renovarAccessToken(accessToken.getRefresh_token(), api);
+			return accessTokenRepository.save(accessToken);
 		}
 		
 		return accessToken;
 	}
 
-	private AccessToken gerarNovoAccessToken(DadosAutenticacaoML dadosAutenticacao, DefaultApi api)
+	private DefaultApi newApi() {
+		DefaultApi api = new DefaultApi(new ApiClient(), dadosAutenticacaoSistema.getClientId(),
+				dadosAutenticacaoSistema.getSecretKey());
+		return api;
+	}
+
+	public AccessToken gerarNovoAccessToken(String token, Long idEstabelecimento) throws ApiException {
+		return gerarNovoAccessToken(token, idEstabelecimento, newApi());
+	}
+
+	public AccessToken gerarNovoAccessToken(String token, Long idEstabelecimento, DefaultApi api)
 			throws ApiException {
 		LocalDateTime instanteGeracao = LocalDateTime.now();
-		String accessToken = dadosAutenticacao.getToken();
+		String accessToken = token;
 		io.swagger.client.model.AccessToken response = api.authorize(accessToken, dadosAutenticacaoSistema.getRedirectUri());
-		
 		AccessToken accessTokenNew = AccessToken.cast(response);
 		accessTokenNew.setInstanteGeracao(instanteGeracao);
-		accessTokenNew.setIdEstabelecimento(dadosAutenticacao.getIdEstabelecimento());
-		return accessTokenRepository.save(accessTokenNew);
+		accessTokenRepository.save(accessTokenNew);
+		return accessTokenNew;
 	}
 	
-	private AccessToken renovarAccessToken(AccessToken accessToken, DefaultApi api)
+	private AccessToken renovarAccessToken(String refreshToken, DefaultApi api)
 			throws ApiException {
 		LocalDateTime instanteGeracao = LocalDateTime.now();
-		RefreshToken refreshAccessTokenObject = api.refreshAccessToken(accessToken.getAccess_token());
+		RefreshToken refreshAccessTokenObject = api.refreshAccessToken(refreshToken);
 		AccessToken accessTokenNew = AccessToken.cast(refreshAccessTokenObject);
 		accessTokenNew.setInstanteGeracao(instanteGeracao);
-		accessTokenNew.setIdEstabelecimento(accessToken.getIdEstabelecimento());
-		return accessTokenRepository.save(accessTokenNew);
+		return accessTokenNew;
+
 	}
 	
 	public AccessToken obterUltimoAccessToken(Long idEstabelecimento) {
@@ -93,8 +98,7 @@ public class MLService {
 	}
 
 	public DefaultApi newInstanceDefaultApi() {
-		DefaultApi api = new DefaultApi(new ApiClient(), dadosAutenticacaoSistema.getClientId(),
-				dadosAutenticacaoSistema.getSecretKey());
+		DefaultApi api = newApi();
 		return api;
 	}
 	

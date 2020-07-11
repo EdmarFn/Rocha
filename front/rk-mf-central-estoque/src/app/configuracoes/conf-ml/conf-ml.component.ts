@@ -1,7 +1,7 @@
 import { ContainerValue } from './../../../commons/classes/pojos/ContainerValue';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, Inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 interface DadosAutenticacaoML {
   token: string;
@@ -16,7 +16,8 @@ export class ConfMlComponent implements OnInit {
   public flagTokenValido = false;
   constructor(@Inject('getUrlRkMsCentralMercadoLivreWhenLoaded') private getUrlRkMsCentralMercadoLivreWhenLoaded: () => Promise<string>,
               private httpClient: HttpClient,
-              private route: ActivatedRoute) {
+              private route: ActivatedRoute,
+              private router: Router) {
   }
 
   ngOnInit() {
@@ -30,7 +31,7 @@ export class ConfMlComponent implements OnInit {
   private tratarTokenNaUrlSeInformado(params) {
     if (params.code) {
       this.getUrlRkMsCentralMercadoLivreWhenLoaded().then((enderecoRkMsCentralMercadoLivre: string) => {
-        this.httpClient.post(enderecoRkMsCentralMercadoLivre + '/dadosAutenticacao', { token: params.code } as DadosAutenticacaoML)
+        this.httpClient.post(enderecoRkMsCentralMercadoLivre + 'dadosAutenticacao', params.code)
           .toPromise()
           .then(response => {
             this.carregarFlagTokenValido();
@@ -56,6 +57,10 @@ export class ConfMlComponent implements OnInit {
         window.open(response.value);
       });
     });
+  }
+
+  onClickBotaoRelacaoCategoriaProdutoCategoriaML() {
+    this.router.navigate(['/configuracoes/relacao-categoria-produto-categoria-ml']);
   }
 
 }

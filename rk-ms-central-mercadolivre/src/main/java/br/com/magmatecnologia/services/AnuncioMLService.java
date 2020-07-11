@@ -6,14 +6,12 @@ import java.util.List;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.collections.CollectionUtils;
-import org.apache.commons.lang.StringUtils;
-//import org.apache.commons.io.IOUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.com.magmatecnologia.entities.AnuncioProduto;
 import br.com.magmatecnologia.entities.ConfiguracaoMultiplicadorAnuncioProduto;
-import br.com.magmatecnologia.entities.OpcoesEnvioAnuncioProdutoML;
+import br.com.magmatecnologia.entities.RelacaoCategoriaProdutoCategoriaML;
 import br.com.magmatecnologia.entities.enums.ListingTypeMLEnum;
 import br.com.magmatecnologia.entities.enums.StatusAnuncioProdutoEnum;
 import br.com.magmatecnologia.entities.ml.AccessToken;
@@ -24,7 +22,11 @@ import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeDeletedVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeStatusVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoVO;
 import br.com.magmatecnologia.feign.vos.DadosProdutoAnunciadoVO;
+import br.com.magmatecnologia.integration.clients.ProdutosCentralEstoqueClient;
+import br.com.magmatecnologia.integration.vos.centralestoque.CategoriaProdutoVO;
+import br.com.magmatecnologia.integration.vos.centralestoque.ProdutoVO;
 import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;
+import br.com.magmatecnologia.repositories.RelacaoCategoriaProdutoCategoriaMLRepository;
 import br.com.magmatecnologia.utils.UtilsIterable;
 import io.swagger.client.ApiException;
 
@@ -40,6 +42,12 @@ public class AnuncioMLService {
 	@Autowired
 	private AnuncioProdutoRepository anuncioProdutoRepository;
 	
+	@Autowired
+	private ProdutosCentralEstoqueClient produtosCentralEstoqueClient;
+
+	@Autowired
+	private RelacaoCategoriaProdutoCategoriaMLRepository relacaoCategoriaProdutoCategoriaMLRepository;
+
 	public List<AnuncioProduto> anunciar(List<AnuncioProduto> anunciosProdutos) {
 		List<AnuncioProduto> anunciosRetorno = new ArrayList<AnuncioProduto>();
 		anunciosProdutos.forEach(ap -> {
@@ -105,7 +113,30 @@ public class AnuncioMLService {
 			AccessToken accessToken;
 			accessToken = mLService.obterAccessToken(idEstabelecimento);
 			AnuncioProdutoVO anuncioProdutoVO = new AnuncioProdutoVO();
-			BeanUtils.copyProperties(anuncioProdutoVO, anuncioProduto);
+			copyProperties(anuncioProdutoVO, anuncioProduto);
+			ProdutoVO produto = produtosCentralEstoqueClient.obterProduto(anuncioProduto.getIdProduto());
+			if (produto == null) {
+				throw new PublicacaoAnuncioException(
+						"Produto com id " + anuncioProduto.getIdProduto() + " não foi encontrado");
+			}
+			CategoriaProdutoVO categoriaProduto = produto.getCategoriaProduto();
+			if (categoriaProduto == null) {
+				throw new PublicacaoAnuncioException(
+						"Uma categoria deve ser vinculada ao produto: " + produto.getNome() + ", id: "
+								+ anuncioProduto.getIdProduto());
+			}
+			RelacaoCategoriaProdutoCategoriaML relacaoCategoriaProdutoCategoriaML = relacaoCategoriaProdutoCategoriaMLRepository
+					.findFirstByIdCategoriaProdutoOrderByDataHoraInclusaoDesc(categoriaProduto.getId());
+			if (relacaoCategoriaProdutoCategoriaML == null) {
+				throw new PublicacaoAnuncioException("Uma relação entre a categoria " + categoriaProduto.getNome()
+						+ " (id: " + categoriaProduto.getId() + ")"
+						+ " e as categorias do mercado livre deve ser cadastrada");
+			}
+
+			String category_id = relacaoCategoriaProdutoCategoriaML.getCategory_id() != null
+					? relacaoCategoriaProdutoCategoriaML.getCategory_id()
+					: relacaoCategoriaProdutoCategoriaML.getCategory_before_leaf();
+			anuncioProdutoVO.setCategory_id(category_id);
 			DadosProdutoAnunciadoVO dados;
 			dados = itemsMLClient.publicarAnuncio(anuncioProdutoVO, accessToken.getAccess_token());
 			return dados.getId();
@@ -116,6 +147,11 @@ public class AnuncioMLService {
 		}
 	}
 	
+	private void copyProperties(Object dest, Object orig) throws IllegalAccessException, InvocationTargetException {
+		BeanUtils.copyProperties(dest, orig);
+//		DozerBeanMapper dozerBeanMapper = new DozerBeanMapper();
+//		AnuncioProdutoVO anuncioProduto = dozerBeanMapper.map(orig, AnuncioProdutoVO.class);
+	}
 
 
 	public void alterarStatus(List<AnuncioProduto> anunciosProdutos, StatusAnuncioProdutoEnum status)

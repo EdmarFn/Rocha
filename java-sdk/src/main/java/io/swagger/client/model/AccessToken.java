@@ -36,6 +36,9 @@ public class AccessToken {
     @JsonProperty("scope")
     private String scope = null;
 
+	@JsonProperty("refresh_token")
+	private String refresh_token = null;
+
     public String getAccess_token() {
         return access_token;
     }
@@ -76,8 +79,15 @@ public class AccessToken {
         this.scope = scope;
     }
 
+	public String getRefresh_token() {
+		return refresh_token;
+	}
 
-    @Override
+	public void setRefresh_token(String refresh_token) {
+		this.refresh_token = refresh_token;
+	}
+
+	@Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class AccessToken {\n");

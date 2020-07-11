@@ -1,3 +1,6 @@
+import { RelacaoCategoriaProdutoCategoriaMlService } from './services/relacao-categoria-produto-categoria-ml.service';
+import { AtributoProdutoService } from './services/atributo-produto.service';
+import { CategoriaProdutoService } from './services/categoria-produto.service';
 import { ConfiguracaoMultiplicadorAnuncioProdutoService } from './services/configuracao-multiplicador-anuncio-produto.service';
 import { PalavrasChavePesquisaPrecoMercadoService } from './services/palavras-chave-pesquisa-preco-mercado.service';
 import { AtributoAnuncioProdutoMLService } from './services/atributo-anuncio-produto-ml.service';
@@ -18,6 +21,7 @@ import { ProdutoService } from './services/produto.service';
 import { EntradaProdutoService } from './services/entrada-produto.service';
 import { FabricanteService } from './services/fabricante.service';
 import { getUrlRkMsCentralEstoqueWhenLoaded } from '../../commons/commons-rocha/functions/getUrlRkMsCentralEstoque';
+import { getIdEstabelecimentoAtivo } from '../../commons/commons-rocha/functions/getIdEstabelecimentoAtivo';
 interface MapeamentoServiceEntidade {
   metadataClass: MetadataClass;
   service: Type<SpringBootService<any>> | InjectionToken<SpringBootService<any>>;
@@ -32,6 +36,8 @@ class MapeamentosUtils {
       {metadataClass: Metadata.Classes.EntradaProduto, service: EntradaProdutoService},
       {metadataClass: Metadata.Classes.Produto, service: ProdutoService},
       {metadataClass: Metadata.Classes.Fabricante, service: FabricanteService},
+      {metadataClass: Metadata.Classes.CategoriaProduto, service: CategoriaProdutoService},
+      {metadataClass: Metadata.Classes.AtributoProduto, service: AtributoProdutoService},
       // vendas
       {metadataClass: Metadata.Classes.VariavelEOperacao, service: VariavelEOperacaoService},
       {metadataClass: Metadata.Classes.CalculoEVariavelEOperacao, service: CalculoEVariavelEOperacaoService},
@@ -41,6 +47,7 @@ class MapeamentosUtils {
       {metadataClass: Metadata.Classes.AnuncioProduto, service: AnuncioProdutoService},
       {metadataClass: Metadata.Classes.OpcoesEnvioAnuncioProdutoML, service: OpcoesEnvioAnuncioProdutoMlService},
       {metadataClass: Metadata.Classes.ConfiguracaoMultiplicadorAnuncioProduto, service: ConfiguracaoMultiplicadorAnuncioProdutoService},
+      {metadataClass: Metadata.Classes.RelacaoCategoriaProdutoCategoriaMl, service: RelacaoCategoriaProdutoCategoriaMlService},
       {metadataClass: Metadata.Classes.AtributoAnuncioProdutoML, service: AtributoAnuncioProdutoMLService});
     return mapeamentos;
   }
@@ -175,6 +182,7 @@ export class BrainService {
     retorno.push({name: 'getUrlRkMsCentralMercadoLivreWhenLoaded()', value: getUrlRkMsCentralMercadoLivreWhenLoaded()});
     retorno.push({name: 'getUrlRkMsCentralVendasWhenLoaded()', value: getUrlRkMsCentralVendasWhenLoaded()});
     retorno.push({name: 'getUrlRkMsCentralEstoqueWhenLoaded()', value: getUrlRkMsCentralEstoqueWhenLoaded()});
+    retorno.push({name: 'getIdEstabelecimentoAtivo()', value: getIdEstabelecimentoAtivo()});
     return retorno;
   }
   private interpretarTextoComElExpressionComMapaSemPromises(mapeamentosElInner: MapeamentoElExpression[], retorno: string) {

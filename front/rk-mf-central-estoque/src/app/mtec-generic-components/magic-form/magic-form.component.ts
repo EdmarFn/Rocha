@@ -1,3 +1,4 @@
+import { UtilsObjeto } from './../../../commons/classes/uteis/UtilsObjeto';
 import { ConfigDefaultValue } from './../../../commons/metadata-generator/annotations/default-value';
 import { Decorator } from './../../../commons/metadata-generator/decorator';
 import { HttpClient } from '@angular/common/http';
@@ -7,7 +8,6 @@ import { SpringBootService } from 'src/commons/classes/core/spring.boot.service'
 import { UtilsArray } from './../../../commons/classes/uteis/UtilsArray';
 import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { GenericService } from 'src/commons/classes/core/generic.service';
 import { MetadataClass } from 'src/commons/metadata-generator/metadata-class';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/api';
 import { BrainService } from 'src/app/services-and-entities/brain.service';
@@ -82,9 +82,9 @@ export class MagicFormComponent implements OnInit {
     }
     this.servicePrincipal = this.brainService.obterService(this.obterMetadataClass());
     this.edicaoForm = this.construirForm(this.repositoryMetadata, this.obterMetadataClass(), this.objectForm);
-    this.edicaoForm.valueChanges.subscribe(formData => {
-      console.log(formData);
-    });
+    // this.edicaoForm.valueChanges.subscribe(formData => {
+    //   console.log(formData);
+    // });
   }
 
   seFieldComDefaultValueJaTeveOValorRecuperado(field: Field) {
@@ -293,7 +293,10 @@ export class MagicFormComponent implements OnInit {
       const objetoInForm = this.obterObjetoPreenchidoPeloFormulario();
       return this.brainService
       .interpretarTextoComElExpression(configDropDown.uriToGetList, objetoInForm).then((uriToGetList: string) => {
-        return this.httpClient.get(uriToGetList).toPromise().then((listaRetorno: Array<any>) => {
+        return this.httpClient.get(uriToGetList).toPromise().then((listaResponse: Array<any>) => {
+          const listaRetorno = configDropDown.propertyOfReturnWithList
+          ? UtilsObjeto.obterValorDeUmaPropriedadeNoObjeto(listaResponse, configDropDown.propertyOfReturnWithList)
+          : listaResponse;
           const listItemDropDown = UtilsComponentsPrime
           .toListItemDropDown(listaRetorno, (itemLista) => {
             const namePropertyToValue = configDropDown.nameOfPropertyValue;

@@ -270,12 +270,14 @@ export class MagicCrudComponent implements OnInit, AfterViewInit, ControlValueAc
           .then((objetoViaHateoas: ObjetoSpringDataRestIdentificavelENomeavel<any>) => {
               objeto[field.name] = objetoViaHateoas;
               return objetoViaHateoas.getNome();
-            }, error => {
+            }
+            , error => {
               if (error.status !== 404) {
                 throw error;
               }
               return '';
-            });
+            }
+            );
 
           } else {
             return '';

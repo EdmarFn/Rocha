@@ -2,6 +2,8 @@ package br.com.magmatecnologia.entities;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -24,7 +26,6 @@ import javax.persistence.Table;
 import javax.persistence.Transient;
 
 import org.apache.commons.collections.CollectionUtils;
-import org.apache.commons.lang.ArrayUtils;
 import org.apache.commons.lang.StringUtils;
 
 import br.com.magmatecnologia.entities.enums.StatusAnuncioProdutoEnum;
@@ -190,6 +191,15 @@ public class AnuncioProduto extends EntidadeVinculavelAEstabelecimentoELogicamen
 			retorno = this.mensagemDeErroNaPublicacao;
 		}
 		return retorno;
+	}
+
+	public Long getIdProduto() {
+		Matcher matcher = Pattern.compile("E([0-9]+)P([0-9]+)").matcher(this.getIdEntradaProduto());
+		if (!matcher.find()) {
+			return null;
+		}
+
+		return Long.parseLong(matcher.group(2));
 	}
 
 	@PreUpdate

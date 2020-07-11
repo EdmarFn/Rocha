@@ -23,6 +23,7 @@
 		<rkMsCentralVendas.port>8762</rkMsCentralVendas.port>
 		<rkMsFluxo.port>8763</rkMsFluxo.port>
 		<rkMsCentralUsuarios.port>8766</rkMsCentralUsuarios.port>
+		<rkMsCentralB2w.port>8767</rkMsCentralB2w.port>
 		<rkMsCentralEstoque.port>8764</rkMsCentralEstoque.port>
 		<rkMsCentralMercadoLivre.port>8765</rkMsCentralMercadoLivre.port>
 		<rkZuulServer.port>8180</rkZuulServer.port>
@@ -37,6 +38,7 @@
 		<rkMsCentralUsuarios.debugPort>9766</rkMsCentralUsuarios.debugPort>
 		<rkMsCentralEstoque.debugPort>9764</rkMsCentralEstoque.debugPort>
 		<rkMsCentralMercadoLivre.debugPort>9765</rkMsCentralMercadoLivre.debugPort>
+		<rkMsCentralB2w.debugPort>9767</rkMsCentralB2w.debugPort>
 		<debug-declaration>-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=0.0.0.0:</debug-declaration>
 	</properties>
 <dependencyManagement>

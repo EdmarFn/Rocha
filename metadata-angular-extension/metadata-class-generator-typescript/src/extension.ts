@@ -338,7 +338,7 @@ function descreverPropriedadesDaClasse(classe: ClasseEncontrada, conteudoFile: s
 function obterAnnotationsDeUmaPropriedade(indexInicioPropriedade: number, declaracaoPropriedade: string, conteudoDaClasse: string): string {
 	let retorno = '[';
 	let matchOfRegexToFindAnnotation = null;
-	let regexToFindAnnotation = /(@?)([A-z0-9]+)\([{}$/A-z,_.# :=>\(\)?\'0-9]*\)/g;
+	let regexToFindAnnotation = /(@?)([A-z0-9]+)\([{}$/A-z,_.&# :=>\(\)?\'0-9]*\)/g;
 	let isFirsIterate = true;
 	while ((matchOfRegexToFindAnnotation = regexToFindAnnotation.exec(conteudoDaClasse)) !== null) {
 		

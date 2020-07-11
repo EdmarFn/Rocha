@@ -13,8 +13,6 @@ import feign.Response;
 import feign.codec.ErrorDecoder;
 
 @SpringBootApplication
-//@EnableDiscoveryClient
-//@EnableConfigurationProperties(DadosAutenticacaoSistema.class)
 @EnableFeignClients
 public class RkMsCentralMercadolivreApplication {
 

@@ -13,24 +13,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.magmatecnologia.configuration.DadosRequisicao;
-import br.com.magmatecnologia.entities.DadosAutenticacaoML;
-import br.com.magmatecnologia.repositories.DadosAutenticacaoMLRepository;
-import br.com.magmatecnologia.schedulers.SchedulerPostAnuncioProdutoMercadoLivre;
+import br.com.magmatecnologia.entities.ml.AccessToken;
 import br.com.magmatecnologia.services.MLService;
-import br.com.magmatecnologia.services.DadosAutenticacaoMLService;
 import io.swagger.client.ApiException;
 
 @RestController
 public class AutenticacaoController {
 
 	@Autowired
-	private DadosAutenticacaoMLRepository dadosAutenticacaoMLRepository;
-
-	@Autowired
 	private MLService mLService;
 	
-	@Autowired
-	private DadosAutenticacaoMLService dadosAutenticacaoMLService;
 	
 	@Autowired
 	private DadosRequisicao dadosRequisicao;
@@ -47,43 +39,29 @@ public class AutenticacaoController {
 		if(codigo == null || codigo.equals("")) {
 			throw new NullPointerException();
 		}
-		DadosAutenticacaoML dadosAutenticacao = new DadosAutenticacaoML();
-		dadosAutenticacao.setFlagPadrao(Boolean.TRUE);
-		dadosAutenticacao.setToken(codigo);
-		dadosAutenticacaoMLRepository
-				.save(dadosAutenticacao);
+		mLService.gerarNovoAccessToken(codigo, dadosRequisicao.getIdEstabelecimentoAtivo());
 	}
 	
 	@PostMapping(path = "/dadosAutenticacao")
-	public void salvarDadosAutenticacao(@RequestBody DadosAutenticacaoML dadosAutenticacaoML) throws ApiException {
-//		if(codigo == null || codigo.equals("")) {
-//			throw new NullPointerException();
-//		}
-		System.out.println(dadosAutenticacaoML.toString());
-		dadosAutenticacaoML.setFlagPadrao(Boolean.FALSE);
-		if(obterDadosAutenticacaoMLPadrao() == null) {
-			dadosAutenticacaoML.setFlagPadrao(Boolean.TRUE);
-		}
-		dadosAutenticacaoMLRepository
-				.save(dadosAutenticacaoML);
-		mLService.obterAccessToken(dadosAutenticacaoML.getIdEstabelecimento());
+	public void salvarDadosAutenticacao(@RequestBody String token) throws ApiException {
+		mLService.gerarNovoAccessToken(token, dadosRequisicao.getIdEstabelecimentoAtivo());
 	}
 	
 	@SuppressWarnings("rawtypes")
 	@GetMapping(path = "/dadosAutenticacao/valido")
 	public ResponseEntity dadosAutenticacaoValidos() throws ApiException {
-		DadosAutenticacaoML dadosAutenticacaoPadrao = obterDadosAutenticacaoMLPadrao();
-		if(dadosAutenticacaoPadrao == null) {
+		AccessToken accessToken = mLService.obterAccessToken(dadosRequisicao.getIdEstabelecimentoAtivo());
+		if (accessToken == null) {
 			return ResponseEntity.notFound().build();
 		}
 		
 		return ResponseEntity.ok().build();
 	}
 
-	private DadosAutenticacaoML obterDadosAutenticacaoMLPadrao() {
-		DadosAutenticacaoML dadosAutenticacaoPadrao = dadosAutenticacaoMLService.obterPadrao(dadosRequisicao.getIdEstabelecimentoAtivo());
-		return dadosAutenticacaoPadrao;
-	}
+//	private DadosAutenticacaoML obterDadosAutenticacaoMLPadrao() {
+//		DadosAutenticacaoML dadosAutenticacaoPadrao = dadosAutenticacaoMLService.obterPadrao(dadosRequisicao.getIdEstabelecimentoAtivo());
+//		return dadosAutenticacaoPadrao;
+//	}
 	
 	
 

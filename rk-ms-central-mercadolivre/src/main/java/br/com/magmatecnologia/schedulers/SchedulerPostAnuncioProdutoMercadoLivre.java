@@ -55,8 +55,8 @@ public class SchedulerPostAnuncioProdutoMercadoLivre {
 	}
 
 	public void excluirFechados() throws IntegrationMLException, ApiException {
-		List<AnuncioProduto> inativosFechadosNoML = anuncioProdutoRepository.findByFlagAtivoAndStatus(Boolean.FALSE,
-				StatusAnuncioProdutoEnum.closed);
+		List<AnuncioProduto> inativosFechadosNoML = anuncioProdutoRepository
+				.findByFlagAtivoAndStatusAndDeleted(Boolean.FALSE, StatusAnuncioProdutoEnum.closed, Boolean.FALSE);
 		try {
 			mlService.alterarDeleted(inativosFechadosNoML, Boolean.TRUE);
 		} catch (IllegalAccessException | InvocationTargetException e) {

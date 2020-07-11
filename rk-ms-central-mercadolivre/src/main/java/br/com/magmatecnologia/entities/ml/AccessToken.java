@@ -30,6 +30,7 @@ public class AccessToken extends EntidadeVinculavelAEstabelecimentoELogicamenteD
 	@GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private Long id;
 	private String access_token;
+	private String refresh_token;
 	private String token_type;
 	private Long expires_in;
 	@JsonProperty("user_id")

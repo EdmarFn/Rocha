@@ -19,9 +19,9 @@ import org.springframework.stereotype.Service;
 
 import br.com.magmatecnologia.entitys.PalavrasChavePesquisaPrecoMercado;
 import br.com.magmatecnologia.integration.clients.ProdutosCentralEstoqueClient;
+import br.com.magmatecnologia.integration.vos.centralestoque.ProdutoVO;
 import br.com.magmatecnologia.repositories.PalavrasChavePesquisaPrecoMercadoRepository;
 import br.com.magmatecnologia.utils.UtilsString;
-import br.com.magmatecnologia.vos.ProdutoVO;
 import br.com.magmatecnologia.vos.RegistroZoomVO;
 import lombok.extern.slf4j.Slf4j;
 

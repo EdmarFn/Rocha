@@ -20,4 +20,8 @@ export class ParametrizacaoComponent implements OnInit {
     this.router.navigate(['/parametrizacao/fabricantes']);
   }
 
+  onClickBotaoIrParaCategoriaProduto() {
+    this.router.navigate(['/parametrizacao/categoria-produto']);
+  }
+
 }

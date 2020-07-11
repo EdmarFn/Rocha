@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.magmatecnologia.entities.TipoAtributoProdutoEnum;
+import br.com.magmatecnologia.integration.enums.centralestoque.TipoAtributoProdutoEnum;
 import br.com.magmatecnologia.utils.UtilsEnum;
 
 @RestController
