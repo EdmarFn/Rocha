@@ -1,6 +1,8 @@
 package br.com.magmatecnologia.entities;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -11,6 +13,7 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import javax.persistence.OneToMany;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonProperty.Access;
@@ -48,6 +51,15 @@ public class Produto
 	@Column(nullable = true)
 	private String descricao;
 	
+	@ManyToOne
+	@JoinColumn
+	private CategoriaProduto categoriaProduto;
+
+	private String codigoModelo;
+
+	@OneToMany(mappedBy = "produto")
+	private List<AtributoProduto> atributos = new ArrayList<>();
+
 	// refere-se ao código do produto no fabricante
 	@Column(nullable = true)
 	private String codigo;
