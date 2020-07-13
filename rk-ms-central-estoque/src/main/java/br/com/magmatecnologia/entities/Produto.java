@@ -55,7 +55,7 @@ public class Produto
 	@JoinColumn
 	private CategoriaProduto categoriaProduto;
 
-	private String codigoModelo;
+//	private String codigoModelo;
 
 	@OneToMany(mappedBy = "produto")
 	private List<AtributoProduto> atributos = new ArrayList<>();

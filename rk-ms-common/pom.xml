@@ -52,7 +52,6 @@
 			<artifactId>jackson-datatype-jsr310</artifactId>
 			</dependency>
 
-		<!-- https://mvnrepository.com/artifact/net.sf.dozer/dozer -->
 
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
