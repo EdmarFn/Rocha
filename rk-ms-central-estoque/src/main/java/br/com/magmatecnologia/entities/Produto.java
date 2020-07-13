@@ -10,6 +10,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.CascadeType;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.persistence.Transient;
@@ -57,7 +58,7 @@ public class Produto
 
 //	private String codigoModelo;
 
-	@OneToMany(mappedBy = "produto")
+	@OneToMany(mappedBy = "produto", orphanRemoval = true, cascade = CascadeType.ALL)
 	private List<AtributoProduto> atributos = new ArrayList<>();
 
 	// refere-se ao código do produto no fabricante

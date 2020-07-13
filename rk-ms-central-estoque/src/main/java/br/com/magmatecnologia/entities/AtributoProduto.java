@@ -13,6 +13,9 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
+
 import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import br.com.magmatecnologia.integration.enums.centralestoque.TipoAtributoProdutoEnum;
 import lombok.Data;
@@ -42,6 +45,7 @@ public class AtributoProduto extends EntidadeLogicamenteDeletavelEAuditavelTempo
 
 	@ManyToOne
 	@JoinColumn
+	@JsonProperty(access = Access.WRITE_ONLY)
 	private Produto produto;
 
 }
