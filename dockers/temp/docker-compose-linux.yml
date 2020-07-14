@@ -60,7 +60,7 @@ services:
       - "8091:8080"
       - "50001:50000"
     volumes:
-      - .\files_jenkins:/var/jenkins_home
+      - ./files_jenkins:/var/jenkins_home
     depends_on:
       - microservices
   rabbitmq:
@@ -83,7 +83,7 @@ services:
           cpus: '0.25'
           memory: 500M
     volumes:
-      - .\files_rabbitmq:/var/lib/rabbitmq/mnesia/
+      - ./files_rabbitmq:/var/lib/rabbitmq/mnesia/
 networks:
   rock-network:
     driver: bridge
