@@ -11,7 +11,7 @@ services:
       - "5439:5432"
       - "5432:5432"
     environment:
-      POSTGRES_PASSWORD: 123456
+      - POSTGRES_PASSWORD=123456
   microservices:
     image: rock-apps
     # build: .
@@ -31,7 +31,7 @@ services:
       - "8180:8180"
       - "9762-9767:9762-9767"
     environment:
-      HOST_NAME: 51.81.116.12
+      - HOST_NAME=51.81.116.12
     depends_on:
       - bancos
       # - rabbitmq

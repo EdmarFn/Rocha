@@ -8,6 +8,9 @@ problemas comuns:
 		-sudo apt-key adv --keyserver hkp://pool.sks-keyservers.net:80 --recv-keys THE_MISSING_KEY_HERE
 			-coloca a chave que está faltando ali: THE_MISSING_KEY_HERE
 			
+	- Liberar portas
+		sudo ufw allow 8761/tcp
+			
 			
 roteiro:
 	instalar docker
