@@ -150,3 +150,7 @@ RUN chmod 7777 -R /rock/scripts/eureka/agendarRenewPeriodico.sh
 
 RUN apk add tzdata
 RUN ln -sf /usr/share/zoneinfo/Brazil/East /etc/localtime
+RUN echo -en "export CHARSET=UTF-8\nexport PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n\nexport PAGER=less\nexport PATH_ROCK="$PATH_ROCK"\nexport PATH_SCRIPTS_ROCK="$PATH_SCRIPTS_ROCK"\nexport PATH_LOCK="$PATH_LOG_ROCK"\nexport HOST_NAME="$HOST_NAME"\nexport NGINX_PORT_EXTERNALLY="$NGINX_PORT_EXTERNALLY"export PS1='\h:\w\$ '\numask 022\n\nfor script in /etc/profile.d/*.sh ; do\n        if [ -r \$script ] ; then\n                . \$script\n        fi\ndone" > /etc/profile
+RUN echo -en "export PATH_ROCK=$PATH_ROCK\nexport PATH_SCRIPTS_ROCK=$PATH_SCRIPTS_ROCK\nexport PATH_LOG_ROCK=$PATH_LOG_ROCK\nexport HOST_NAME=$HOST_NAME\nexport NGINX_PORT_EXTERNALLY=$NGINX_PORT_EXTERNALLY" > /root/.bash_profile
+RUN chmod -R 7777 /root/.bash_profile
+RUN chmod -R 7777 /etc/profile
