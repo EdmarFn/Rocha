@@ -4,7 +4,7 @@ export PAGER=less
 export PATH_ROCK=/rock/project
 export PATH_SCRIPTS_ROCK=/rock/scripts
 export PATH_LOG_ROCK=/var/log/rock
-export HOST_NAME=rocksoft.hopto.org
+export HOST_NAME=${HOST_NAME}
 export NGINX_PORT_EXTERNALLY=8080
 export PS1='\h:\w\$ '
 umask 022
