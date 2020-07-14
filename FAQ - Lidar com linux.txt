@@ -15,4 +15,5 @@ problemas comuns:
 roteiro:
 	instalar docker
 	-sudo apt install git
+	-sudo apt install unzip
 	
