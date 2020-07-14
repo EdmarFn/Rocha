@@ -12,7 +12,8 @@ services:
       - "5432:5432"
     environment:
       - POSTGRES_PASSWORD=123456
-    resources:
+    deploy:
+      resources:
         limits:
           cpus: '0.50'
           memory: 500M
@@ -42,7 +43,8 @@ services:
     depends_on:
       - bancos
       - rabbitmq
-    resources:
+    deploy:
+      resources:
         limits:
           cpus: '2'
           memory: 2048M
@@ -72,13 +74,14 @@ services:
       - "8760:15672"
       - "5672:5672"
       - "25676:25676"
-    resources:
-      limits:
-        cpus: '0.50'
-        memory: 1024M
-      reservations:
-        cpus: '0.25'
-        memory: 500M
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 1024M
+        reservations:
+          cpus: '0.25'
+          memory: 500M
     volumes:
       - .\files_rabbitmq:/var/lib/rabbitmq/mnesia/
 networks:
