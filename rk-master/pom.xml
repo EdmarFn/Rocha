@@ -17,7 +17,7 @@
 
 	<properties>
 		<java.version>1.8</java.version>
-		<eureka.host>rocksoft.hopto.org</eureka.host>
+		<eureka.host>${env.HOST_NAME}</eureka.host>
 		<nginx.port>8081</nginx.port>
 		<eureka.port>8761</eureka.port>
 		<rkMsCentralVendas.port>8762</rkMsCentralVendas.port>
