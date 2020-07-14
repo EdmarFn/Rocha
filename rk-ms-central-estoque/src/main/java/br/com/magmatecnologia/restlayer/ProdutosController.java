@@ -10,10 +10,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.magmatecnologia.configuration.DadosRequisicao;
 import br.com.magmatecnologia.entities.EntradaProduto;
+import br.com.magmatecnologia.entities.EntradaProdutoID;
 import br.com.magmatecnologia.entities.Produto;
 import br.com.magmatecnologia.exceptions.ItemNaoEncontradoException;
 import br.com.magmatecnologia.repositories.EntradaProdutoRepository;
@@ -67,6 +69,17 @@ public class ProdutosController {
 	@GetMapping(path = "/produtos/{idProduto}")
 	private Produto obterProduto(@PathVariable("idProduto") Long idProduto) throws ItemNaoEncontradoException {
 		Produto produto = produtoRepository.findById(idProduto).get();
+		if (produto == null) {
+			throw new ItemNaoEncontradoException();
+		}
+		return produto;
+
+	}
+
+	@GetMapping(path = "/produtos")
+	private Produto obterProduto(@RequestParam("sku") String sku) throws ItemNaoEncontradoException {
+		EntradaProdutoID entradaProdutoID = EntradaProduto.toEntradaProdutoID(sku);
+		Produto produto = produtoRepository.findById(entradaProdutoID.getIdProduto()).get();
 		if (produto == null) {
 			throw new ItemNaoEncontradoException();
 		}
