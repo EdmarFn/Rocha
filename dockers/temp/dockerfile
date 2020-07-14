@@ -51,7 +51,8 @@ RUN apk add maven
 ENV PATH_ROCK=/rock/project
 ENV PATH_SCRIPTS_ROCK=/rock/scripts
 ENV PATH_LOG_ROCK=/var/log/rock
-ENV HOST_NAME=rocksoft.hopto.org
+ARG HOST_NAME_ARG
+ENV HOST_NAME=$HOST_NAME_ARG
 ENV NGINX_PORT_EXTERNALLY=8081
 
 # clone do projeto rocha

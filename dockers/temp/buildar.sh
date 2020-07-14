@@ -1,1 +1,1 @@
-docker build -f dockerfile -t rock-apps . 
+docker build -f dockerfile --build-arg HOST_NAME_ARG=51.81.116.12 -t rock-apps . 

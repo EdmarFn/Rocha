@@ -13,7 +13,7 @@ docker network rm rock-network
 docker network create --driver bridge rock-network
 
 cd ./postgres
-docker build -f dockerfile -t rock-postgres . 
+docker build -f dockerfile --build-arg HOST_NAME_ARG=rocksoft.hopto.org -t rock-postgres . 
 docker run --name rock-postgres -e POSTGRES_PASSWORD=123456 -p 5439:5432 -p 5432:5432 -d --network rock-network rock-postgres
 # docker start rock-postgres
 cd ..
