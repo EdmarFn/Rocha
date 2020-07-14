@@ -1,5 +1,10 @@
 
 spring:
+  rabbitmq:
+    host: @rabbitmq.host@
+    port: @rabbitmq.port@
+    username: @rabbitmq.username@
+    password: @rabbitmq.password@
   application:
     name: rk-ms-central-vendas
   cloud:

@@ -20,6 +20,7 @@
 		<eureka.host>${env.HOST_NAME}</eureka.host>
 		<nginx.port>8081</nginx.port>
 		<eureka.port>8761</eureka.port>
+		
 		<rkMsCentralVendas.port>8762</rkMsCentralVendas.port>
 		<rkMsFluxo.port>8763</rkMsFluxo.port>
 		<rkMsCentralUsuarios.port>8766</rkMsCentralUsuarios.port>
@@ -33,6 +34,10 @@
 		<banco.host>rock-postgres</banco.host>
 		<banco.user>postgres</banco.user>
 		<banco.password>123456</banco.password>
+		<rabbitmq.host>rock-rabbitmq</rabbitmq.host>
+		<rabbitmq.port>5672</rabbitmq.port>
+		<rabbitmq.username>guest</rabbitmq.username>
+		<rabbitmq.password>guest</rabbitmq.password>
 		<rkMsCentralVendas.debugPort>9762</rkMsCentralVendas.debugPort>
 		<rkMsFluxo.debugPort>9763</rkMsFluxo.debugPort>
 		<rkMsCentralUsuarios.debugPort>9766</rkMsCentralUsuarios.debugPort>

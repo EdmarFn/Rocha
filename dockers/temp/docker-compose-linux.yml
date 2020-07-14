@@ -12,6 +12,13 @@ services:
       - "5432:5432"
     environment:
       - POSTGRES_PASSWORD=123456
+    resources:
+        limits:
+          cpus: '0.50'
+          memory: 500M
+        reservations:
+          cpus: '0.25'
+          memory: 200M
   microservices:
     image: rock-apps
     # build: .
@@ -34,7 +41,14 @@ services:
       - HOST_NAME=51.81.116.12
     depends_on:
       - bancos
-      # - rabbitmq
+      - rabbitmq
+    resources:
+        limits:
+          cpus: '2'
+          memory: 2048M
+        reservations:
+          cpus: '2'
+          memory: 1024M
   jenkins:
     image: jenkins/jenkins:2.205
     networks:
@@ -51,11 +65,20 @@ services:
     hostname: 'mabbit'
     image: rabbitmq:3-management
     networks:
-      - rock-network
+      rock-network:
+        aliases:
+          - rock-rabbitmq
     ports:
       - "8760:15672"
       - "5672:5672"
       - "25676:25676"
+    resources:
+      limits:
+        cpus: '0.50'
+        memory: 1024M
+      reservations:
+        cpus: '0.25'
+        memory: 500M
     volumes:
       - .\files_rabbitmq:/var/lib/rabbitmq/mnesia/
 networks:
