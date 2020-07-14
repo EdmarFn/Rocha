@@ -1,0 +1,1 @@
+docker run -d -v "C:\Desenvolvimento\Projetos\Java\rocha\dockers\temp\files_rabbitmq:/var/lib/rabbitmq/mnesia" -p 8760:15672 -p 5672:5672 -p 25676:25676 rabbitmq:3-management

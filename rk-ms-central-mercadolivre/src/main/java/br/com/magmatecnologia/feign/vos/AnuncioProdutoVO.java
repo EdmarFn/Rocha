@@ -1,5 +1,6 @@
 package br.com.magmatecnologia.feign.vos;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import br.com.magmatecnologia.entities.OpcoesEnvioAnuncioProdutoML;
@@ -22,7 +23,7 @@ public class AnuncioProdutoVO {
 	private String warranty;
 	private List<PictureItemMLVO> pictures;
 	private ShippingVO shipping;
-	private List<AtributoVO> attributes;
+	private List<AtributoVO> attributes = new ArrayList<AtributoVO>();
 	
 	
 }

@@ -1,4 +1,4 @@
-package br.com.magmatecnologia.entitys.listeners;
+package br.com.magmatecnologia.db.entitys.listeners;
 
 import javax.persistence.PrePersist;
 import javax.persistence.PreUpdate;
@@ -7,11 +7,11 @@ import org.springframework.beans.factory.ObjectFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Configurable;
 
-import br.com.magmatecnologia.entitys.Calculo;
-import br.com.magmatecnologia.entitys.CalculoEVariavelEOperacao;
-import br.com.magmatecnologia.entitys.VariavelEOperacao;
-import br.com.magmatecnologia.repositories.CalculoRepository;
-import br.com.magmatecnologia.repositories.VariavelEOperacaoRepository;
+import br.com.magmatecnologia.db.entitys.Calculo;
+import br.com.magmatecnologia.db.entitys.CalculoEVariavelEOperacao;
+import br.com.magmatecnologia.db.entitys.VariavelEOperacao;
+import br.com.magmatecnologia.db.repositories.CalculoRepository;
+import br.com.magmatecnologia.db.repositories.VariavelEOperacaoRepository;
 @Configurable
 public class CalculoEVariavelEOperacaoListener {
 	

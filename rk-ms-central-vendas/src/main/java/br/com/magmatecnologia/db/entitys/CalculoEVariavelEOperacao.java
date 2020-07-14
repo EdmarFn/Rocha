@@ -1,4 +1,4 @@
-package br.com.magmatecnologia.entitys;
+package br.com.magmatecnologia.db.entitys;
 
 import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
@@ -10,9 +10,9 @@ import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import br.com.magmatecnologia.db.entitys.listeners.CalculoEVariavelEOperacaoListener;
 import br.com.magmatecnologia.entities.interfaces.EntidadeVinculavelAEstabelecimento;
 import br.com.magmatecnologia.entities.superclasses.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
-import br.com.magmatecnologia.entitys.listeners.CalculoEVariavelEOperacaoListener;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.FieldNameConstants;

@@ -1,4 +1,3 @@
-import { UtilsObjeto } from './../../../commons/classes/uteis/UtilsObjeto';
 import { ConfigDefaultValue } from './../../../commons/metadata-generator/annotations/default-value';
 import { Decorator } from './../../../commons/metadata-generator/decorator';
 import { HttpClient } from '@angular/common/http';

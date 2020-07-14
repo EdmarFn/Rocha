@@ -21,7 +21,9 @@ services:
           - rock-apps
     ports:
       - "8081:80"
-      - "8761-8764:8761-8764"
+      - "8761:8761"
+      - "8763-8764:8763-8764"
+      # - "8761-8764:8761-8764"
       # - "8765:8765"
       - "8766-8767:8766-8767"
       - "8000:8000"
@@ -30,6 +32,7 @@ services:
       - "9762-9767:9762-9767"
     depends_on:
       - bancos
+      # - rabbitmq
   jenkins:
     image: jenkins/jenkins:2.205
     networks:
@@ -42,6 +45,17 @@ services:
       - .\files_jenkins:/var/jenkins_home
     depends_on:
       - microservices
+  rabbitmq:
+    hostname: 'mabbit'
+    image: rabbitmq:3-management
+    networks:
+      - rock-network
+    ports:
+      - "8760:15672"
+      - "5672:5672"
+      - "25676:25676"
+    volumes:
+      - .\files_rabbitmq:/var/lib/rabbitmq/mnesia/
 networks:
   rock-network:
     driver: bridge

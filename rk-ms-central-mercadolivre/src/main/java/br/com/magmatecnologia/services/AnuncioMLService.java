@@ -8,12 +8,16 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.collections.CollectionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
+import br.com.magmatecnologia.anuncios.feign.clients.AnuncioProdutoClient;
 import br.com.magmatecnologia.entities.AnuncioProduto;
 import br.com.magmatecnologia.entities.ConfiguracaoMultiplicadorAnuncioProduto;
 import br.com.magmatecnologia.entities.RelacaoCategoriaProdutoCategoriaML;
 import br.com.magmatecnologia.entities.enums.ListingTypeMLEnum;
 import br.com.magmatecnologia.entities.enums.StatusAnuncioProdutoEnum;
+import br.com.magmatecnologia.entities.enums.TipoAtributoAnuncioProdutoMLEnum;
 import br.com.magmatecnologia.entities.ml.AccessToken;
 import br.com.magmatecnologia.exceptions.IntegrationMLException;
 import br.com.magmatecnologia.exceptions.PublicacaoAnuncioException;
@@ -21,21 +25,29 @@ import br.com.magmatecnologia.feign.clients.ItemsMLClient;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeDeletedVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeStatusVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoVO;
+import br.com.magmatecnologia.feign.vos.AtributoVO;
 import br.com.magmatecnologia.feign.vos.DadosProdutoAnunciadoVO;
 import br.com.magmatecnologia.integration.clients.ProdutosCentralEstoqueClient;
+import br.com.magmatecnologia.integration.enums.centralestoque.TipoAtributoProdutoEnum;
+import br.com.magmatecnologia.integration.vos.centralestoque.AtributoProdutoVO;
 import br.com.magmatecnologia.integration.vos.centralestoque.CategoriaProdutoVO;
 import br.com.magmatecnologia.integration.vos.centralestoque.ProdutoVO;
 import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;
 import br.com.magmatecnologia.repositories.RelacaoCategoriaProdutoCategoriaMLRepository;
 import br.com.magmatecnologia.utils.UtilsIterable;
 import io.swagger.client.ApiException;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
+@Slf4j
 public class AnuncioMLService {
 	
 	@Autowired
 	private ItemsMLClient itemsMLClient;
 	
+	@Autowired
+	private AnuncioProdutoClient anuncioProdutoClient;
+
 	@Autowired
 	private MLService mLService;
 	
@@ -56,6 +68,15 @@ public class AnuncioMLService {
 		return anunciosRetorno;
 	}
 
+	@Transactional(propagation = Propagation.REQUIRES_NEW)
+	public void anunciar(Long idAnuncioProduto) {
+		br.com.magmatecnologia.anuncios.vos.AnuncioProdutoVO anuncioProduto = anuncioProdutoClient
+				.getById(idAnuncioProduto);
+		System.out.println("Chegou aqui");
+		// TODO
+	}
+
+	@Transactional(propagation = Propagation.REQUIRES_NEW)
 	public AnuncioProduto anunciar(AnuncioProduto anuncioProduto) {
 		List<ConfiguracaoMultiplicadorAnuncioProduto> configuracoesMultiplicador = anuncioProduto
 				.getConfiguracoesMultiplicador();
@@ -137,6 +158,9 @@ public class AnuncioMLService {
 					? relacaoCategoriaProdutoCategoriaML.getCategory_id()
 					: relacaoCategoriaProdutoCategoriaML.getCategory_before_leaf();
 			anuncioProdutoVO.setCategory_id(category_id);
+
+			ArrayList<AtributoVO> atributosDoAnuncioML = toListOfAtributosMl(produto);
+			anuncioProdutoVO.setAttributes(atributosDoAnuncioML);
 			DadosProdutoAnunciadoVO dados;
 			dados = itemsMLClient.publicarAnuncio(anuncioProdutoVO, accessToken.getAccess_token());
 			return dados.getId();
@@ -145,6 +169,60 @@ public class AnuncioMLService {
 			e.printStackTrace();
 			throw new PublicacaoAnuncioException(e);
 		}
+	}
+
+	private ArrayList<AtributoVO> toListOfAtributosMl(ProdutoVO produto) {
+		ArrayList<AtributoVO> atributosDoAnuncioML = new ArrayList<AtributoVO>();
+		for (AtributoProdutoVO atributoProdutoVO : produto.getAtributos()) {
+			TipoAtributoAnuncioProdutoMLEnum tipoAtributoML = toTipoAtributoML(
+					atributoProdutoVO.getTipoAtributoProdutoEnum());
+			if (tipoAtributoML == null) {
+				log.warn(atributoProdutoVO + ", id: " + atributoProdutoVO.getId() + ", não pode ser definido"
+						+ ", pois não tem um correspondente no mercado livre");
+				continue;
+			}
+			atributosDoAnuncioML.add(new AtributoVO(tipoAtributoML.toString(), atributoProdutoVO.getValue()));
+		}
+		atributosDoAnuncioML.add(
+				new AtributoVO(TipoAtributoAnuncioProdutoMLEnum.BRAND.toString(), produto.getFabricante().getNome()));
+		return atributosDoAnuncioML;
+	}
+
+	private TipoAtributoAnuncioProdutoMLEnum toTipoAtributoML(TipoAtributoProdutoEnum tipoAtributoEnum) {
+		TipoAtributoAnuncioProdutoMLEnum tipoAtributoAnuncioProdutoMLEnum = null;
+
+		switch (tipoAtributoEnum) {
+		case ALTURA:
+			tipoAtributoAnuncioProdutoMLEnum = TipoAtributoAnuncioProdutoMLEnum.HEIGHT;
+			break;
+		case LARGURA:
+			tipoAtributoAnuncioProdutoMLEnum = TipoAtributoAnuncioProdutoMLEnum.WIDTH;
+			break;
+		case PROFUNDIDADE:
+			tipoAtributoAnuncioProdutoMLEnum = TipoAtributoAnuncioProdutoMLEnum.DEPTH;
+			break;
+		case ALTURA_PACOTE:
+			tipoAtributoAnuncioProdutoMLEnum = TipoAtributoAnuncioProdutoMLEnum.PACKAGE_HEIGHT;
+			break;
+		case LARGURA_PACOTE:
+			tipoAtributoAnuncioProdutoMLEnum = TipoAtributoAnuncioProdutoMLEnum.PACKAGE_WIDTH;
+			break;
+		case PROFUNDIDADE_PACOTE:
+			tipoAtributoAnuncioProdutoMLEnum = TipoAtributoAnuncioProdutoMLEnum.PACKAGE_LENGTH;
+			break;
+		case EAN:
+			tipoAtributoAnuncioProdutoMLEnum = TipoAtributoAnuncioProdutoMLEnum.EAN;
+			break;
+		case PESO_PACOTE:
+			tipoAtributoAnuncioProdutoMLEnum = TipoAtributoAnuncioProdutoMLEnum.PACKAGE_WEIGHT;
+			break;
+		case MODELO:
+			tipoAtributoAnuncioProdutoMLEnum = TipoAtributoAnuncioProdutoMLEnum.MODEL;
+			break;
+		default: 
+			break;
+		}
+		return tipoAtributoAnuncioProdutoMLEnum; 
 	}
 	
 	private void copyProperties(Object dest, Object orig) throws IllegalAccessException, InvocationTargetException {
@@ -170,13 +248,25 @@ public class AnuncioMLService {
 				for (ConfiguracaoMultiplicadorAnuncioProduto confAnuncioProduto : anuncioProduto
 						.getConfiguracoesMultiplicador()) {
 					for (String idMl : confAnuncioProduto.getIdsMl()) {
-						itemsMLClient.alterarStatusAnuncio(idMl, anuncioProdutoChangeStatusVO,
-								accessToken.getAccess_token());
+						try {
+							itemsMLClient.alterarStatusAnuncio(idMl, anuncioProdutoChangeStatusVO,
+									accessToken.getAccess_token());
+						} catch (IntegrationMLException e) {
+							boolean seErroCausadoPorAnuncioJaInativo = seErroCausadoPorAnuncioJaInativo(e);
+							if (!seErroCausadoPorAnuncioJaInativo) {
+								throw e;
+							}
+						}
 					}
 				}
 			}
 			anuncioProdutoRepository.save(anuncioProduto);
 		}
+	}
+
+	private boolean seErroCausadoPorAnuncioJaInativo(IntegrationMLException e) {
+		return e.getMessage().indexOf("Cannot update item") != -1
+				&& e.getMessage().indexOf("status:inactive") != -1;
 	}
 
 	public void alterarDeleted(List<AnuncioProduto> anunciosProdutos, Boolean value)

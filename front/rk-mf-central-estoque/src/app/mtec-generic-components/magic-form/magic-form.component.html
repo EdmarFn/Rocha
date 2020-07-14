@@ -1,7 +1,8 @@
-<div style="height: 600px; overflow-x: hidden;">
+<!-- <div style="height: 400px"> -->
+  <p-scrollPanel [style]="{width: '100%', height: '600px'}">
 <div class="p-grid" [formGroup]="edicaoForm">
   <ng-container  *ngFor="let field of obterFieldsDaMetadataClass(obterRepositoryMetadata(),obterMetadataClass()); let i = index">
-    <div [hidden]="(ifFieldIsId(field) && !ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata())) || seFieldDependeDeOutroAindaNulo(field) || (ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.HiddenIfNullOrEmpty, obterRepositoryMetadata()) && seValorDoFieldEstaNuloNoForm(field))" class="p-col-3">
+    <div *ngIf="!ifFieldIsArray(field)" [hidden]="(ifFieldIsId(field) && !ifFieldHasAnnotationDropDown(field, obterRepositoryMetadata())) || seFieldDependeDeOutroAindaNulo(field) || (ifFieldHasAnnotation(field, obterRepositoryMetadata().Decorators.HiddenIfNullOrEmpty, obterRepositoryMetadata()) && seValorDoFieldEstaNuloNoForm(field))" class="p-col-3">
       <div class="p-col-4">
       <label style="font-weight: bold;" for="{{field.name}}">{{field.name | titlecase }}</label>
     </div>
@@ -35,15 +36,24 @@
         </small>
       </div>
     </div>
+    <p-accordion *ngIf="ifFieldIsArray(field)">
+      <p-accordionTab header="{{field.name | titlecase }}">
+        <mtec-magic-crud *ngIf="ifFieldIsArray(field) && !ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [metadataClass]="getMetadataClassOfGenericTypeInField(field)" [repositoryMetadata]="obterRepositoryMetadata()"></mtec-magic-crud>
+        <mtec-magic-crud-primitive-type *ngIf="ifFieldIsArray(field) && ifGenericTypeOfArrayFieldIsNumberOrString(field)" formControlName="{{field.name}}" [primitiveType]="toGenericTypeOfArrayField(field)"></mtec-magic-crud-primitive-type>
+      </p-accordionTab>
+    </p-accordion>
+
+
 </ng-container>
 </div>
+</p-scrollPanel>
 <div class="p-grid">
-<div class="p-col">
+<div class="ui-g-1">
 <button pButton icon="fas fa-save" (click)="salvar(edicaoForm)" class="ui-button-success" iconPos="left" label="Salvar"  [disabled]="edicaoForm.invalid"></button>
 </div>
-<div class="p-col">
+<div class="ui-g-1">
 <button pButton icon="fas fa-trash" class="ui-button-danger" (click)="fecharModal()" iconPos="left" label="Cancelar"></button>
 </div>
 </div>
 
-</div>
+<!-- </div> -->

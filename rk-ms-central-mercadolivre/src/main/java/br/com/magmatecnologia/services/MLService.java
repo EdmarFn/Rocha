@@ -1,7 +1,6 @@
 package br.com.magmatecnologia.services;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 import org.dozer.DozerBeanMapper;
 import org.dozer.Mapper;
@@ -10,7 +9,6 @@ import org.springframework.stereotype.Service;
 
 import br.com.magmatecnologia.entities.AnuncioProduto;
 import br.com.magmatecnologia.entities.ml.AccessToken;
-import br.com.magmatecnologia.integration.clients.ProdutosCentralEstoqueClient;
 import br.com.magmatecnologia.properties.DadosAutenticacaoSistema;
 import br.com.magmatecnologia.repositories.AccessTokenRepository;
 import io.swagger.client.ApiClient;
@@ -75,20 +73,21 @@ public class MLService {
 	}
 	
 	public AccessToken obterUltimoAccessToken(Long idEstabelecimento) {
-		List<AccessToken> accessTokens = accessTokenRepository.findFirstByIdEstabelecimento(idEstabelecimento);
-		AccessToken retorno = null;
-		for (AccessToken accessToken : accessTokens) {
-			if(retorno == null) {
-				retorno = accessToken;
-				continue;
-			}
-			
-			if(retorno.getInstanteGeracao().isBefore(accessToken.getInstanteGeracao())) {
-				retorno = accessToken;
-				continue;
-			}
-		}
-		return retorno;
+		return accessTokenRepository.findFirstByIdEstabelecimentoOrderByInstanteGeracaoDesc(idEstabelecimento);
+//		List<AccessToken> accessTokens = accessTokenRepository.findFirstByIdEstabelecimento(idEstabelecimento);
+//		AccessToken retorno = null;
+//		for (AccessToken accessToken : accessTokens) {
+//			if(retorno == null) {
+//				retorno = accessToken;
+//				continue;
+//			}
+//			
+//			if(retorno.getInstanteGeracao().isBefore(accessToken.getInstanteGeracao())) {
+//				retorno = accessToken;
+//				continue;
+//			}
+//		}
+//		return retorno;
 	}
 
 	public String obterUrlDeAutenticacao() throws ApiException {

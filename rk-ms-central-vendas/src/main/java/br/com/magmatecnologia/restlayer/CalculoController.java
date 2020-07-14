@@ -13,11 +13,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.magmatecnologia.configuration.DadosRequisicao;
-import br.com.magmatecnologia.entitys.Calculo;
+import br.com.magmatecnologia.db.entitys.Calculo;
+import br.com.magmatecnologia.db.repositories.CalculoRepository;
 import br.com.magmatecnologia.enums.OperacaoEnum;
 import br.com.magmatecnologia.enums.TipoValorEnum;
 import br.com.magmatecnologia.exceptions.ItemNaoEncontradoException;
-import br.com.magmatecnologia.repositories.CalculoRepository;
 import br.com.magmatecnologia.services.CalculoService;
 import br.com.magmatecnologia.utils.UtilsEnum;
 

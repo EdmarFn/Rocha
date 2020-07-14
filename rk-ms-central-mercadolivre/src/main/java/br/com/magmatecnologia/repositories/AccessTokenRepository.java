@@ -10,5 +10,7 @@ public interface AccessTokenRepository
 {
 	List<AccessToken> findFirstByIdEstabelecimento(Long idEstabelecimento);
 
+	AccessToken findFirstByIdEstabelecimentoOrderByInstanteGeracaoDesc(Long idEstabelecimento);
+
 	AccessToken findFirstByUserIdOrderByInstanteGeracaoDesc(Long userId);
 }

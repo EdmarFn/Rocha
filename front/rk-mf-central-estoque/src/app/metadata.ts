@@ -14,6 +14,8 @@ import {CategoriaProduto} from  'src/app/services-and-entities/entities/categori
 
 import {ConfiguracaoMultiplicadorAnuncioProduto} from  'src/app/services-and-entities/entities/configuracao-multiplicador-anuncio-produto';
 
+import {DefinicoesMarketPlace} from  'src/app/services-and-entities/entities/definicoes-market-place';
+
 import {EntradaProdutoID} from  'src/app/services-and-entities/entities/entrada-produto-id';
 
 import {EntradaProduto} from  'src/app/services-and-entities/entities/entrada-produto';
@@ -38,65 +40,25 @@ name: 'AnuncioProduto',
 relativePath: '\\src\\app\\services-and-entities\\entities\\anuncio-produto.ts', 
 newInstance: () => new AnuncioProduto(), 
 fields: {
-idRK: {
-name: 'idRK', 
-type: 'number', 
-decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
-}, 
 id: {
 name: 'id', 
 type: 'number', 
-decorators: [{name: 'DisabledToEdit', declaration: '@DisabledToEdit()', arguments: []}]
-}, 
-title: {
-name: 'title', 
-type: 'string', 
-decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/title\'})', arguments: [{uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/title'}]}]
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
 }, 
 idProduto: {
 name: 'idProduto', 
 type: 'string', 
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'codigoENome\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}produtos/ativos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'codigoENome'}]}]
 }, 
-idEntradaProduto: {
-name: 'idEntradaProduto', 
+title: {
+name: 'title', 
+type: 'string', 
+decorators: [{name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/title\'})', arguments: [{uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/title'}]}]
+}, 
+sku: {
+name: 'sku', 
 type: 'string', 
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/?idProduto=${#this.idProduto}\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'nomeEntrada\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/?idProduto=${#this.idProduto}', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nomeEntrada'}]}]
-}, 
-idCalculo: {
-name: 'idCalculo', 
-type: 'string', 
-decorators: [{name: 'NotRequired', declaration: '@NotRequired()', arguments: []}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'nome\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}calculos', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'nome'}]}]
-}, 
-valorMercadoHigher: {
-name: 'valorMercadoHigher', 
-type: 'number', 
-decorators: [{name: 'NotRequired', declaration: '@NotRequired()', arguments: []}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/higher\'})', arguments: [{uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/higher'}]}]
-}, 
-valorMercadoLower: {
-name: 'valorMercadoLower', 
-type: 'number', 
-decorators: [{name: 'NotRequired', declaration: '@NotRequired()', arguments: []}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/lower\'})', arguments: [{uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/lower'}]}]
-}, 
-valorMercadoModa: {
-name: 'valorMercadoModa', 
-type: 'number', 
-decorators: [{name: 'NotRequired', declaration: '@NotRequired()', arguments: []}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/moda\'})', arguments: [{uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}pesquisaPrecoMercado/${#this.idProduto}/zoom/moda'}]}]
-}, 
-quantidadeDeProdutosDisponiveis: {
-name: 'quantidadeDeProdutosDisponiveis', 
-type: 'number', 
-decorators: [{name: 'NotRequired', declaration: '@NotRequired()', arguments: []}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis\'})', arguments: [{uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/quantidadeDeProdutosDisponiveis'}]}]
-}, 
-valorUnitario: {
-name: 'valorUnitario', 
-type: 'number', 
-decorators: [{name: 'NotRequired', declaration: '@NotRequired()', arguments: []}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario\'})', arguments: [{uriToGet: '${getUrlRkMsCentralEstoqueWhenLoaded()}entradasProdutos/${#this.idEntradaProduto}/valorUnitario'}]}]
-}, 
-valorVendaSugerido: {
-name: 'valorVendaSugerido', 
-type: 'number', 
-decorators: [{name: 'NotRequired', declaration: '@NotRequired()', arguments: []}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}\'})', arguments: [{uriToGet: '${getUrlRkMsCentralVendasWhenLoaded()}calculos/${#this.idCalculo}/resultado/?valor=${#this.valorUnitario}'}]}]
 }, 
 descricao: {
 name: 'descricao', 
@@ -108,20 +70,10 @@ name: 'imagensUrls',
 type: 'Array<string>', 
 decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/imagensUrls\'})', arguments: [{uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/imagensUrls'}]}]
 }, 
-atributos: {
-name: 'atributos', 
-type: 'Array<AtributoAnuncioProdutoML>', 
-decorators: [{name: 'MappedBy', declaration: '@MappedBy(\'anuncioProduto\')', arguments: ['anuncioProduto']}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}, {name: 'DefaultValue', declaration: '@DefaultValue({uriToGet: \'${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/atributos\', typeReturn: \'\'})', arguments: [{uriToGet: '${getUrlRkMsCentralMercadoLivreWhenLoaded()}produtosML/${#this.idProduto}/atributos', typeReturn: ''}]}]
-}, 
-opcoesEnvio: {
-name: 'opcoesEnvio', 
-type: 'OpcoesEnvioAnuncioProdutoML', 
-decorators: [{name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}]
-}, 
-configuracoesMultiplicador: {
-name: 'configuracoesMultiplicador', 
-type: 'Array<ConfiguracaoMultiplicadorAnuncioProduto>', 
-decorators: [{name: 'MappedBy', declaration: '@MappedBy(\'anuncioProduto\')', arguments: ['anuncioProduto']}, {name: 'NotShowInList', declaration: '@NotShowInList()', arguments: []}]
+definicoesMarketPlace: {
+name: 'definicoesMarketPlace', 
+type: 'Array<DefinicoesMarketPlace>', 
+decorators: [{name: 'MappedBy', declaration: '@MappedBy(\'anuncioProduto\')', arguments: ['anuncioProduto']}]
 }
 }
 },AtributoAnuncioProdutoML: {
@@ -274,6 +226,32 @@ listing_type_id: {
 name: 'listing_type_id', 
 type: 'string', 
 decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'https://api.mercadolibre.com/sites/MLB/listing_types\', nameOfPropertyValue: \'id\', nameOfPropertyLabel: \'name\'})', arguments: [{uriToGetList: 'https://api.mercadolibre.com/sites/MLB/listing_types', nameOfPropertyValue: 'id', nameOfPropertyLabel: 'name'}]}]
+}
+}
+},DefinicoesMarketPlace: {
+name: 'DefinicoesMarketPlace', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\definicoes-market-place.ts', 
+newInstance: () => new DefinicoesMarketPlace(), 
+fields: {
+id: {
+name: 'id', 
+type: 'number', 
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+}, 
+marketPlace: {
+name: 'marketPlace', 
+type: 'string', 
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}anuncioProduto/marketPlaces\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}anuncioProduto/marketPlaces'}]}]
+}, 
+quantidade: {
+name: 'quantidade', 
+type: 'number', 
+decorators: []
+}, 
+preco: {
+name: 'preco', 
+type: 'number', 
+decorators: [{name: 'Money', declaration: '@Money()', arguments: []}]
 }
 }
 },EntradaProdutoID: {
@@ -437,11 +415,6 @@ name: 'codigo',
 type: 'string', 
 decorators: []
 }, 
-codigoModelo: {
-name: 'codigoModelo', 
-type: 'string', 
-decorators: []
-}, 
 categoriaProduto: {
 name: 'categoriaProduto', 
 type: 'CategoriaProduto', 
@@ -455,7 +428,7 @@ decorators: []
 atributos: {
 name: 'atributos', 
 type: 'Array<AtributoProduto>', 
-decorators: []
+decorators: [{name: 'MappedBy', declaration: '@MappedBy(\'produto\')', arguments: ['produto']}]
 }
 }
 },RelacaoCategoriaProdutoCategoriaMl: {

@@ -26,19 +26,19 @@ export class AnuncioProdutoComponent implements OnInit {
   }
 
   onClickBotaoPostarAnuncios() {
-    this.anuncioProdutoService.postarAnunciosAindaNaoPostados().then(response => {
-      window.alert('Postando...');
-    }, (error) => {
-      throw error;
-    });
+    // this.anuncioProdutoService.postarAnunciosAindaNaoPostados().then(response => {
+    //   window.alert('Postando...');
+    // }, (error) => {
+    //   throw error;
+    // });
   }
 
   onClickBotaoDeletarAnuncios() {
-    this.anuncioProdutoService.deletarAnunciosClosed().then(response => {
-      window.alert('Postando...');
-    }, (error) => {
-      throw error;
-    });
+    // this.anuncioProdutoService.deletarAnunciosClosed().then(response => {
+    //   window.alert('Postando...');
+    // }, (error) => {
+    //   throw error;
+    // });
   }
 
 

@@ -1,0 +1,15 @@
+problemas comuns:
+	-unable to resolve host
+		-Adicionar host no arquivo /etc/hosts
+			vi /etc/hosts
+			-adicionar linha: 51.81.116.12  ml5793.idelhost.com
+			
+	- The following signatures couldn't be verified because the public key is not available:
+		-sudo apt-key adv --keyserver hkp://pool.sks-keyservers.net:80 --recv-keys THE_MISSING_KEY_HERE
+			-coloca a chave que está faltando ali: THE_MISSING_KEY_HERE
+			
+			
+roteiro:
+	instalar docker
+	-sudo apt install git
+	

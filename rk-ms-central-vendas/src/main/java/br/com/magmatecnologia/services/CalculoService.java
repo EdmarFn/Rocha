@@ -7,13 +7,13 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import br.com.magmatecnologia.entitys.Calculo;
-import br.com.magmatecnologia.entitys.CalculoEVariavelEOperacao;
-import br.com.magmatecnologia.entitys.VariavelEOperacao;
+import br.com.magmatecnologia.db.entitys.Calculo;
+import br.com.magmatecnologia.db.entitys.CalculoEVariavelEOperacao;
+import br.com.magmatecnologia.db.entitys.VariavelEOperacao;
+import br.com.magmatecnologia.db.repositories.CalculoRepository;
 import br.com.magmatecnologia.enums.OperacaoEnum;
 import br.com.magmatecnologia.enums.TipoValorEnum;
 import br.com.magmatecnologia.exceptions.ItemNaoEncontradoException;
-import br.com.magmatecnologia.repositories.CalculoRepository;
 
 @Service
 public class CalculoService {

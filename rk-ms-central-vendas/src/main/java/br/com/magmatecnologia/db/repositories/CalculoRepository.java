@@ -1,8 +1,8 @@
-package br.com.magmatecnologia.repositories;
+package br.com.magmatecnologia.db.repositories;
 
 import org.springframework.data.rest.core.annotation.RestResource;
 
-import br.com.magmatecnologia.entitys.Calculo;
+import br.com.magmatecnologia.db.entitys.Calculo;
 import br.com.magmatecnologia.repositories.superinterfaces.EntidadeVinculavelAEstabelecimentoELogicamenteDeletavelRepository;
 import br.com.magmatecnologia.utils.Constantes;
 

@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import br.com.magmatecnologia.entitys.CalculoEVariavelEOperacaoID;
+import br.com.magmatecnologia.db.entitys.CalculoEVariavelEOperacaoID;
 
 public class StringToCalculoEVariavelEOperacaoIDConverter
 //  implements Converter<String, CalculoEVariavelEOperacaoID> 

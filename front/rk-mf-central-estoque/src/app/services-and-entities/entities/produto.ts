@@ -9,6 +9,7 @@ import { Money } from '../../../commons/metadata-generator/annotations/money';
 import { BigText } from '../../../commons/metadata-generator/annotations/big-text';
 import { AtributoProduto } from './atributo-produto';
 import { NotShowInList } from '../../../commons/metadata-generator/annotations/not-show-in-list';
+import { MappedBy } from '../../../commons/metadata-generator/annotations/mapped-by';
 // central-estoque
 
 @GenerateMetadata()
@@ -20,10 +21,10 @@ export class Produto extends ObjetoSpringDataRest implements IdentificavelENomea
     @BigText()
     descricao: string;
     codigo: string;
-    codigoModelo: string;
     @NotShowInList()
     categoriaProduto: CategoriaProduto;
     fabricante: Fabricante;
+    @MappedBy('produto')
     atributos: Array<AtributoProduto>;
 
     getId(): number {

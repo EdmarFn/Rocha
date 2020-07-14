@@ -16,6 +16,8 @@ import { MagicFormPrimitiveTypeComponent } from './magic-form-primitive-type/mag
 import { CurrencyMaskModule } from 'ng2-currency-mask';
 import {KeyFilterModule} from 'primeng/keyfilter';
 import { DisableControlDirective } from './directives/disable-control.directive';
+import {AccordionModule} from 'primeng/accordion';
+import {ScrollPanelModule} from 'primeng/scrollpanel';
 @NgModule({
   declarations: [
     MagicCrudComponent,
@@ -26,11 +28,13 @@ import { DisableControlDirective } from './directives/disable-control.directive'
   imports: [
     CommonModule,
     SimpleTableGenericModule,
+    ScrollPanelModule,
     AutoMessageGenericModule,
     ConfirmDialogModule,
     DynamicDialogModule,
     CheckboxModule,
     ButtonModule,
+    AccordionModule,
     // GenericMessageLoadingModule,
     ReactiveFormsModule,
     InputTextModule,

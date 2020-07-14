@@ -1,4 +1,4 @@
-package br.com.magmatecnologia.entitys;
+package br.com.magmatecnologia.db.entitys;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;

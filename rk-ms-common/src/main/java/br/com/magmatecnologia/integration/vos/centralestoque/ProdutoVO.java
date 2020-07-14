@@ -15,8 +15,6 @@ public class ProdutoVO {
 
 	private CategoriaProdutoVO categoriaProduto;
 
-	private String codigoModelo;
-
 	private List<AtributoProdutoVO> atributos = new ArrayList<>();
 
 	// refere-se ao código do produto no fabricante

@@ -1,0 +1,63 @@
+version: '3.8'
+services:
+  bancos:
+    image: rock-postgres
+    # build: ./postgres
+    networks:
+      rock-network:
+        aliases:
+          - rock-postgres
+    ports:
+      - "5439:5432"
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: 123456
+  microservices:
+    image: rock-apps
+    # build: .
+    networks:
+      rock-network:
+        aliases:
+          - rock-apps
+    ports:
+      - "8081:80"
+      # - "8761:8761"
+      # - "8763-8764:8763-8764"
+      - "8761-8765:8761-8765"
+      # - "8765:8765"
+      - "8766-8767:8766-8767"
+      - "8000:8000"
+      - "2222:22"
+      - "8180:8180"
+      - "9762-9767:9762-9767"
+    environment:
+      HOST_NAME: 51.81.116.12
+    depends_on:
+      - bancos
+      # - rabbitmq
+  jenkins:
+    image: jenkins/jenkins:2.205
+    networks:
+      - rock-network
+    env_file: ./jenkins/env_variables.txt
+    ports:
+      - "8091:8080"
+      - "50001:50000"
+    volumes:
+      - .\files_jenkins:/var/jenkins_home
+    depends_on:
+      - microservices
+  rabbitmq:
+    hostname: 'mabbit'
+    image: rabbitmq:3-management
+    networks:
+      - rock-network
+    ports:
+      - "8760:15672"
+      - "5672:5672"
+      - "25676:25676"
+    volumes:
+      - .\files_rabbitmq:/var/lib/rabbitmq/mnesia/
+networks:
+  rock-network:
+    driver: bridge

@@ -1,9 +1,9 @@
-package br.com.magmatecnologia.repositories;
+package br.com.magmatecnologia.db.repositories;
 
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.rest.core.annotation.RestResource;
 
-import br.com.magmatecnologia.entitys.PalavrasChavePesquisaPrecoMercado;
+import br.com.magmatecnologia.db.entitys.PalavrasChavePesquisaPrecoMercado;
 import br.com.magmatecnologia.repositories.superinterfaces.EntidadeLogicamenteDeletavelRepository;
 import br.com.magmatecnologia.services.ZoomIntegracaoService;
 

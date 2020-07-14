@@ -1,3 +1,5 @@
+import { DefinicoesMarketPlaceService } from './services/definicoes-market-place.service';
+import { DefinicoesMarketPlace } from './entities/definicoes-market-place';
 import { RelacaoCategoriaProdutoCategoriaMlService } from './services/relacao-categoria-produto-categoria-ml.service';
 import { AtributoProdutoService } from './services/atributo-produto.service';
 import { CategoriaProdutoService } from './services/categoria-produto.service';
@@ -43,8 +45,9 @@ class MapeamentosUtils {
       {metadataClass: Metadata.Classes.CalculoEVariavelEOperacao, service: CalculoEVariavelEOperacaoService},
       {metadataClass: Metadata.Classes.Calculo, service: CalculoService},
       {metadataClass: Metadata.Classes.PalavrasChavePesquisaPrecoMercado, service: PalavrasChavePesquisaPrecoMercadoService},
-      // ml
       {metadataClass: Metadata.Classes.AnuncioProduto, service: AnuncioProdutoService},
+      {metadataClass: Metadata.Classes.DefinicoesMarketPlace, service: DefinicoesMarketPlaceService},
+      // ml
       {metadataClass: Metadata.Classes.OpcoesEnvioAnuncioProdutoML, service: OpcoesEnvioAnuncioProdutoMlService},
       {metadataClass: Metadata.Classes.ConfiguracaoMultiplicadorAnuncioProduto, service: ConfiguracaoMultiplicadorAnuncioProdutoService},
       {metadataClass: Metadata.Classes.RelacaoCategoriaProdutoCategoriaMl, service: RelacaoCategoriaProdutoCategoriaMlService},

@@ -126,6 +126,11 @@ RUN cp ./rock/scripts/deployRkMsCentralEstoque.sh /etc/service/RkMsCentralEstoqu
 RUN mkdir /etc/service/RkMsCentralUsuarios
 RUN cp ./rock/scripts/deployRkMsCentralUsuarios.sh /etc/service/RkMsCentralUsuarios/run
 
+# # RkMsCentralB2W
+
+# RUN mkdir /etc/service/RkMsCentralB2W
+# RUN cp ./rock/scripts/deployRkMsCentralB2W.sh /etc/service/RkMsCentralB2W/run
+
 # # RkMsCentralVendas
 
 RUN mkdir /etc/service/RkMsCentralVendas
