@@ -51,6 +51,7 @@ services:
         reservations:
           cpus: '2'
           memory: 1024M
+          memory-swap: 4096M
   jenkins:
     image: jenkins/jenkins:2.205
     networks:
@@ -63,6 +64,15 @@ services:
       - ./files_jenkins:/var/jenkins_home
     depends_on:
       - microservices
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 2048M
+        reservations:
+          cpus: '0.25'
+          memory: 1024M
+          memory-swap: 4096M
   rabbitmq:
     hostname: 'mabbit'
     image: rabbitmq:3-management
