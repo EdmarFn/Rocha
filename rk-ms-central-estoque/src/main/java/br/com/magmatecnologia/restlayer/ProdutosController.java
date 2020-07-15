@@ -77,7 +77,7 @@ public class ProdutosController {
 	}
 
 	@GetMapping(path = "/produtos")
-	private Produto obterProduto(@RequestParam("sku") String sku) throws ItemNaoEncontradoException {
+	public Produto obterProduto(@RequestParam("sku") String sku) throws ItemNaoEncontradoException {
 		EntradaProdutoID entradaProdutoID = EntradaProduto.toEntradaProdutoID(sku);
 		Produto produto = produtoRepository.findById(entradaProdutoID.getIdProduto()).get();
 		if (produto == null) {

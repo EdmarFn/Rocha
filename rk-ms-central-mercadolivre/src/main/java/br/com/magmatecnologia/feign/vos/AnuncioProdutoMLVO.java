@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 @AllArgsConstructor
-public class AnuncioProdutoVO {
+public class AnuncioProdutoMLVO {
 //	private String id;
 	private String title;
 //	private Long idRK;
@@ -27,7 +27,7 @@ public class AnuncioProdutoVO {
 	private DescriptionItemMLVO description;
 	private String video_id;
 	private String warranty;
-	private List<PictureItemMLVO> pictures;
+	private List<PictureItemMLVO> pictures = new ArrayList<PictureItemMLVO>();
 	private ShippingVO shipping;
 	private List<AtributoVO> attributes = new ArrayList<AtributoVO>();
 	

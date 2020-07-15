@@ -12,6 +12,8 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.com.magmatecnologia.anuncios.feign.clients.AnuncioProdutoClient;
+import br.com.magmatecnologia.anuncios.vos.DefinicoesMarketPlaceVO;
+import br.com.magmatecnologia.anuncios.vos.enums.MarketPlaceEnum;
 import br.com.magmatecnologia.entities.AnuncioProduto;
 import br.com.magmatecnologia.entities.ConfiguracaoMultiplicadorAnuncioProduto;
 import br.com.magmatecnologia.entities.RelacaoCategoriaProdutoCategoriaML;
@@ -24,9 +26,11 @@ import br.com.magmatecnologia.exceptions.PublicacaoAnuncioException;
 import br.com.magmatecnologia.feign.clients.ItemsMLClient;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeDeletedVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeStatusVO;
-import br.com.magmatecnologia.feign.vos.AnuncioProdutoVO;
+import br.com.magmatecnologia.feign.vos.AnuncioProdutoMLVO;
 import br.com.magmatecnologia.feign.vos.AtributoVO;
 import br.com.magmatecnologia.feign.vos.DadosProdutoAnunciadoVO;
+import br.com.magmatecnologia.feign.vos.DescriptionItemMLVO;
+import br.com.magmatecnologia.feign.vos.PictureItemMLVO;
 import br.com.magmatecnologia.integration.clients.ProdutosCentralEstoqueClient;
 import br.com.magmatecnologia.integration.enums.centralestoque.TipoAtributoProdutoEnum;
 import br.com.magmatecnologia.integration.vos.centralestoque.AtributoProdutoVO;
@@ -69,12 +73,42 @@ public class AnuncioMLService {
 	}
 
 	@Transactional(propagation = Propagation.REQUIRES_NEW)
-	public void anunciar(Long idAnuncioProduto) {
-		br.com.magmatecnologia.anuncios.vos.AnuncioProdutoVO anuncioProduto = anuncioProdutoClient
+	public void anunciar(Long idAnuncioProduto)
+			throws PublicacaoAnuncioException, ApiException, IntegrationMLException {
+		br.com.magmatecnologia.anuncios.vos.AnuncioProdutoVO anuncioProdutoVO = anuncioProdutoClient
 				.getById(idAnuncioProduto);
-		System.out.println("Chegou aqui");
+		ProdutoVO produto = produtosCentralEstoqueClient.obterProduto(anuncioProdutoVO.getSku());
+		String category_id = obterCategoryId(produto);
+		List<DefinicoesMarketPlaceVO> definicoes = DefinicoesMarketPlaceVO.toDefinicoesOf(anuncioProdutoVO,
+				MarketPlaceEnum.MERCADOLIVRE);
+		String listing_type_id = null;
+		for (DefinicoesMarketPlaceVO definicaoMl : definicoes) {
+			AnuncioProdutoMLVO anuncioProdutoMLVO = AnuncioProdutoMLVO.builder().title(anuncioProdutoVO.getTitle())
+					.category_id(category_id)
+					.price(definicaoMl.getPreco()).currency_id("BRL").available_quantity(definicaoMl.getQuantidade())
+					.buying_mode("buy_it_now").listing_type_id(listing_type_id).condition("new")
+					.description(DescriptionItemMLVO.builder().plain_text(anuncioProdutoVO.getDescricao()).build())
+					.build();
+			List<String> imagensUrls = anuncioProdutoVO.getImagensUrls();
+			for (String imagemUrl : imagensUrls) {
+				anuncioProdutoMLVO.getPictures().add(PictureItemMLVO.builder().source(imagemUrl).build());
+			}
+
+			List<AtributoVO> listOfAtributosMl = toListOfAtributosMl(produto);
+			anuncioProdutoMLVO.setAttributes(listOfAtributosMl);
+
+			Long idEstabelecimento = anuncioProdutoVO.getIdEstabelecimento();
+			AccessToken accessToken;
+			accessToken = mLService.obterAccessToken(idEstabelecimento);
+			DadosProdutoAnunciadoVO dados = itemsMLClient.publicarAnuncio(anuncioProdutoMLVO,
+					accessToken.getAccess_token());
+
+		}
+		
 		// TODO
 	}
+
+
 
 	@Transactional(propagation = Propagation.REQUIRES_NEW)
 	public AnuncioProduto anunciar(AnuncioProduto anuncioProduto) {
@@ -133,30 +167,14 @@ public class AnuncioMLService {
 			Long idEstabelecimento = anuncioProduto.getIdEstabelecimento();
 			AccessToken accessToken;
 			accessToken = mLService.obterAccessToken(idEstabelecimento);
-			AnuncioProdutoVO anuncioProdutoVO = new AnuncioProdutoVO();
+			AnuncioProdutoMLVO anuncioProdutoVO = new AnuncioProdutoMLVO();
 			copyProperties(anuncioProdutoVO, anuncioProduto);
 			ProdutoVO produto = produtosCentralEstoqueClient.obterProduto(anuncioProduto.getIdProduto());
 			if (produto == null) {
 				throw new PublicacaoAnuncioException(
 						"Produto com id " + anuncioProduto.getIdProduto() + " não foi encontrado");
 			}
-			CategoriaProdutoVO categoriaProduto = produto.getCategoriaProduto();
-			if (categoriaProduto == null) {
-				throw new PublicacaoAnuncioException(
-						"Uma categoria deve ser vinculada ao produto: " + produto.getNome() + ", id: "
-								+ anuncioProduto.getIdProduto());
-			}
-			RelacaoCategoriaProdutoCategoriaML relacaoCategoriaProdutoCategoriaML = relacaoCategoriaProdutoCategoriaMLRepository
-					.findFirstByIdCategoriaProdutoOrderByDataHoraInclusaoDesc(categoriaProduto.getId());
-			if (relacaoCategoriaProdutoCategoriaML == null) {
-				throw new PublicacaoAnuncioException("Uma relação entre a categoria " + categoriaProduto.getNome()
-						+ " (id: " + categoriaProduto.getId() + ")"
-						+ " e as categorias do mercado livre deve ser cadastrada");
-			}
-
-			String category_id = relacaoCategoriaProdutoCategoriaML.getCategory_id() != null
-					? relacaoCategoriaProdutoCategoriaML.getCategory_id()
-					: relacaoCategoriaProdutoCategoriaML.getCategory_before_leaf();
+			String category_id = obterCategoryId(produto);
 			anuncioProdutoVO.setCategory_id(category_id);
 
 			ArrayList<AtributoVO> atributosDoAnuncioML = toListOfAtributosMl(produto);
@@ -169,6 +187,26 @@ public class AnuncioMLService {
 			e.printStackTrace();
 			throw new PublicacaoAnuncioException(e);
 		}
+	}
+
+	private String obterCategoryId(ProdutoVO produto) throws PublicacaoAnuncioException {
+		CategoriaProdutoVO categoriaProduto = produto.getCategoriaProduto();
+		if (categoriaProduto == null) {
+			throw new PublicacaoAnuncioException(
+					"Uma categoria deve ser vinculada ao produto: " + produto.getNome() + ", id: " + produto.getId());
+		}
+		RelacaoCategoriaProdutoCategoriaML relacaoCategoriaProdutoCategoriaML = relacaoCategoriaProdutoCategoriaMLRepository
+				.findFirstByIdCategoriaProdutoOrderByDataHoraInclusaoDesc(categoriaProduto.getId());
+		if (relacaoCategoriaProdutoCategoriaML == null) {
+			throw new PublicacaoAnuncioException(
+					"Uma relação entre a categoria " + categoriaProduto.getNome() + " (id: " + categoriaProduto.getId()
+							+ ")" + " e as categorias do mercado livre deve ser cadastrada");
+		}
+
+		String category_id = relacaoCategoriaProdutoCategoriaML.getCategory_id() != null
+				? relacaoCategoriaProdutoCategoriaML.getCategory_id()
+				: relacaoCategoriaProdutoCategoriaML.getCategory_before_leaf();
+		return category_id;
 	}
 
 	private ArrayList<AtributoVO> toListOfAtributosMl(ProdutoVO produto) {

@@ -1,4 +1,4 @@
-package br.com.magmatecnologia.db.entitys.anuncios.enums;
+package br.com.magmatecnologia.anuncios.vos.enums;
 
 public enum MarketPlaceEnum {
 	B2W, VIAVAREJO, MERCADOLIVRE

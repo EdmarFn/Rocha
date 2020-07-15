@@ -1,16 +1,15 @@
 package br.com.magmatecnologia.feign.vos;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class AtributoVO {
-	public String id;
-	public String value_name;
-
-	public AtributoVO(String id, String value_name) {
-		this.id = id;
-		// TODO Auto-generated constructor stub
-		this.value_name = value_name;
-	}
-
+	private String id;
+	private String value_name;
 }
