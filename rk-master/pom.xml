@@ -36,7 +36,6 @@
 		<banco.password>123456</banco.password>
 		<rabbitmq.host>rock-rabbitmq</rabbitmq.host>
 		<rabbitmq.port>5672</rabbitmq.port>
-		<hostUrlInRegistryEureka>${eureka.host}</hostUrlInRegistryEureka>
 		<rabbitmq.username>guest</rabbitmq.username>
 		<rabbitmq.password>guest</rabbitmq.password>
 		<rkMsCentralVendas.debugPort>9762</rkMsCentralVendas.debugPort>
@@ -59,14 +58,7 @@
 		</dependencies>
 	</dependencyManagement>
 <dependencies></dependencies>
-<profiles>
-  <profile>
-    <id>local</id>
-    <properties>
-    <hostUrlInRegistryEureka>rocksoft-local.hopto.org</hostUrlInRegistryEureka>
-    </properties>
-  </profile>
-</profiles>
+
 <build>
 		<plugins>
 			<plugin>

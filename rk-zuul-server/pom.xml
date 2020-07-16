@@ -48,7 +48,14 @@
 		</dependency>
 	</dependencies>
 	<properties>
-		<ms-hostname>rocksoft-local.hopto.org</ms-hostname>
-	</properties>
+		<ms-hostname>${eureka.host}</ms-hostname>
+	</properties><profiles>
+  <profile>
+    <id>local</id>
+    <properties>
+    <ms-hostname>rocksoft-local.hopto.org</ms-hostname>
+    </properties>
+  </profile>
+</profiles>
 
 </project>

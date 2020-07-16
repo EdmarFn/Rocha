@@ -12,6 +12,8 @@ export class DefinicoesMarketPlace extends ObjetoSpringDataRest implements Ident
     id: number;
     @DropDown({uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}anuncioProduto/marketPlaces'})
     marketPlace: string;
+    @DropDown({uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}anuncioProduto/tipos?marketPlace=${#this.marketPlace}'})
+    tipoAnuncio: string;
     quantidade: number;
     @Money()
     preco: number;

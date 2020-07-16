@@ -243,6 +243,11 @@ name: 'marketPlace',
 type: 'string', 
 decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}anuncioProduto/marketPlaces\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}anuncioProduto/marketPlaces'}]}]
 }, 
+tipoAnuncio: {
+name: 'tipoAnuncio', 
+type: 'string', 
+decorators: [{name: 'DropDown', declaration: '@DropDown({uriToGetList: \'${getUrlRkMsCentralVendasWhenLoaded()}anuncioProduto/tipos?marketPlace=${#this.marketPlace}\'})', arguments: [{uriToGetList: '${getUrlRkMsCentralVendasWhenLoaded()}anuncioProduto/tipos?marketPlace=${#this.marketPlace}'}]}]
+}, 
 quantidade: {
 name: 'quantidade', 
 type: 'number', 

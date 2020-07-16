@@ -94,53 +94,49 @@ RUN echo "http://dl-cdn.alpinelinux.org/alpine/v3.7/community" >> /etc/apk/repos
 
 # copiando shs que faz deploy dos projetos back
 ADD ./rock /rock
-# COPY './updateAndRedeployEureka.sh' '/updateAndRedeployEureka.sh'
-# COPY './updateAndRedeployConfig.sh' '/updateAndRedeployConfig.sh'
-# COPY './updateAndRedeployZuulServer.sh' '/updateAndRedeployZuulServer.sh'
-# COPY './deployRkMfCentralEstoque.sh' '/deployRkMfCentralEstoque.sh'
-# COPY './updateRepository.sh' '/updateRepository.sh'
 
-RUN mkdir /etc/service/RkConfigServer
-RUN cp ./rock/scripts/deployRkConfigServer.sh /etc/service/RkConfigServer/run
+# rk-config-server
+# RUN mkdir /etc/service/rk-config-server
+# RUN cp ./rock/scripts/deploy-rk-config-server.sh /etc/service/rk-config-server/run
 
-RUN mkdir /etc/service/RkEurekaServer
-RUN cp ./rock/scripts/deployRkEurekaServer.sh /etc/service/RkEurekaServer/run
+RUN mkdir /etc/service/rk-eureka-server
+RUN cp ./rock/scripts/deploy-rk-eureka-server.sh /etc/service/rk-eureka-server/run
 
 # tem que ser rodado por fora
-# RUN mkdir /etc/service/RkMfCentralEstoque
-# RUN cp ./rock/scripts/deployRkMfCentralEstoque.sh /etc/service/RkMfCentralEstoque/run
+# RUN mkdir /etc/service/rk-mf-central-estoque
+# RUN cp ./rock/scripts/deploy-rk-mf-central-estoque.sh /etc/service/rk-mf-central-estoque/run
 
-# RUN mkdir /etc/service/RkMfMaster
-# RUN cp ./rock/scripts/deployRkMfMaster.sh /etc/service/RkMfMaster/run
+# RUN mkdir /etc/service/rk-mf-master
+# RUN cp ./rock/scripts/deploy-rk-mf-master.sh /etc/service/rk-mf-master/run
 
-# # RkMsCentralEstoque
-RUN mkdir /etc/service/RkMsCentralEstoque
-RUN cp ./rock/scripts/deployRkMsCentralEstoque.sh /etc/service/RkMsCentralEstoque/run
+# # rk-ms-central-estoque
+RUN mkdir /etc/service/rk-ms-central-estoque
+RUN cp ./rock/scripts/deploy-rk-ms-central-estoque.sh /etc/service/rk-ms-central-estoque/run
 
-# # RkMsCentralMercadoLivre
+# # rk-ms-central-mercadolivre
 
-# RUN mkdir /etc/service/RkMsCentralMercadoLivre
-# RUN cp ./rock/scripts/deployRkMsCentralMercadoLivre.sh /etc/service/RkMsCentralMercadoLivre/run
+# RUN mkdir /etc/service/rk-ms-central-mercadolivre
+# RUN cp ./rock/scripts/deploy-rk-ms-central-mercadolivre.sh /etc/service/rk-ms-central-mercadolivre/run
 
-# # RkMsCentralUsuarios
+# # rk-ms-central-usuarios
 
-RUN mkdir /etc/service/RkMsCentralUsuarios
-RUN cp ./rock/scripts/deployRkMsCentralUsuarios.sh /etc/service/RkMsCentralUsuarios/run
+RUN mkdir /etc/service/rk-ms-central-usuarios
+RUN cp ./rock/scripts/deploy-rk-ms-central-usuarios.sh /etc/service/rk-ms-central-usuarios/run
 
-# # RkMsCentralB2W
+# # rk-ms-central-b2w 
 
-# RUN mkdir /etc/service/RkMsCentralB2W
-# RUN cp ./rock/scripts/deployRkMsCentralB2W.sh /etc/service/RkMsCentralB2W/run
+# RUN mkdir /etc/service/rk-ms-central-b2w
+# RUN cp ./rock/scripts/deploy-rk-ms-central-b2w.sh /etc/service/rk-ms-central-b2w/run
 
-# # RkMsCentralVendas
+# # rk-ms-central-vendas
 
-RUN mkdir /etc/service/RkMsCentralVendas
-RUN cp ./rock/scripts/deployRkMsCentralVendas.sh /etc/service/RkMsCentralVendas/run
+RUN mkdir /etc/service/rk-ms-central-vendas
+RUN cp ./rock/scripts/deploy-rk-ms-central-vendas.sh /etc/service/rk-ms-central-vendas/run
 
-# RkZuulServer
+# rk-zuul-server
 
-RUN mkdir /etc/service/RkZuulServer
-RUN cp ./rock/scripts/deployRkZuulServer.sh /etc/service/RkZuulServer/run
+RUN mkdir /etc/service/rk-zuul-server
+RUN cp ./rock/scripts/deploy-rk-zuul-server.sh /etc/service/rk-zuul-server/run
 
 RUN chmod 7777 -R /rock/scripts/eureka/sendHeartBeat.sh
 RUN chmod 7777 -R /rock/scripts/eureka/agendarRenewPeriodico.sh

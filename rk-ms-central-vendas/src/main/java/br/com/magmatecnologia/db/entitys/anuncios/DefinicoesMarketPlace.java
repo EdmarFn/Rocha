@@ -38,6 +38,8 @@ public class DefinicoesMarketPlace
 
 	@Enumerated(EnumType.STRING)
 	private MarketPlaceEnum marketPlace;
+
+	private String tipoAnuncio;
 //	@Column(length = 4000, nullable = true)
 //	private String mensagemDeErroNaPublicacao;
 
