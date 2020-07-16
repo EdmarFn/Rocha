@@ -17,7 +17,7 @@
 
 	<properties>
 		<java.version>1.8</java.version>
-		<eureka.host>${env.HOST_NAME}</eureka.host>
+		<eureka.host>rocksoft.hopto.org</eureka.host>
 		<nginx.port>8081</nginx.port>
 		<eureka.port>8761</eureka.port>
 		
@@ -36,6 +36,7 @@
 		<banco.password>123456</banco.password>
 		<rabbitmq.host>rock-rabbitmq</rabbitmq.host>
 		<rabbitmq.port>5672</rabbitmq.port>
+		<hostUrlInRegistryEureka>${eureka.host}</hostUrlInRegistryEureka>
 		<rabbitmq.username>guest</rabbitmq.username>
 		<rabbitmq.password>guest</rabbitmq.password>
 		<rkMsCentralVendas.debugPort>9762</rkMsCentralVendas.debugPort>
@@ -58,7 +59,17 @@
 		</dependencies>
 	</dependencyManagement>
 <dependencies></dependencies>
-
+<profiles>
+  <profile>
+    <id>local</id>
+    <activation>
+      <property>
+        <name>hostUrlInRegistryEureka</name>
+        <value>rocksoft-local.hopto.org</value>
+      </property>
+    </activation>
+  </profile>
+</profiles>
 <build>
 		<plugins>
 			<plugin>

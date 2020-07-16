@@ -5,7 +5,7 @@ HOST_PORT=$3
 IP_HOST_NAME=$(host $HOST_NAME | grep "$HOST_NAME has" | awk '{print $4}')
 
 curl -X POST \
-  http://localhost:8761/eureka/apps/$NOME_APLICACAO \
+  http://${HOST_NAME}:8761/eureka/apps/$NOME_APLICACAO \
   -H 'Accept: */*' \
   -H 'Accept-Encoding: gzip, deflate' \
   -H 'Content-Type: application/json' \

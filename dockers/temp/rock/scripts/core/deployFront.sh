@@ -16,3 +16,4 @@ printf '#!/bin/bash\n'$PATH_SCRIPTS_ROCK'/eureka/agendarRenewPeriodico.sh '$NOME
 chmod -R 7777 /rock/scripts/eureka/$NOME_FILE.sh
 mkdir /etc/service/$NOME_FILE
 cp /rock/scripts/eureka/$NOME_FILE.sh /etc/service/$NOME_FILE/run
+echo "deploy front realizado"

@@ -17,3 +17,16 @@ roteiro:
 	-sudo apt install git
 	-sudo apt install unzip
 	
+	
+	sudo ufw allow 2222
+	sudo ufw allow 8766
+	sudo ufw allow 8091
+	sudo ufw allow 8180
+	sudo ufw allow 5432
+	sudo ufw allow 9762
+	sudo ufw allow 9763
+	sudo ufw allow 9764
+	sudo ufw allow 9765
+	sudo ufw allow 9766
+	sudo ufw allow 9767
+	sudo ufw allow 8080

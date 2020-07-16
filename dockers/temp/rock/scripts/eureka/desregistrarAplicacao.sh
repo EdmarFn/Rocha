@@ -5,7 +5,7 @@ INSTANCE_ID=$2
 
 
 curl -X DELETE \
-  http://rocksoft.hopto.org:8761/eureka/apps/$NOME_APLICACAO/$INSTANCE_ID \
+  http://${HOST_NAME}:8761/eureka/apps/$NOME_APLICACAO/$INSTANCE_ID \
   -H 'Accept: */*' \
   -H 'Accept-Encoding: gzip, deflate' \
   -H 'Cache-Control: no-cache' \
