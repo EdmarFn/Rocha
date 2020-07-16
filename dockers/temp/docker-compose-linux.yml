@@ -52,6 +52,7 @@ services:
           cpus: '2'
           memory: 1024M
   jenkins:
+    user: "0:0"
     image: jenkins/jenkins:2.205
     networks:
       - rock-network
