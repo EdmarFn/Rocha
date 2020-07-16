@@ -21,7 +21,7 @@ eureka:
     nonSecurePortEnabled: true
     nonSecurePort: @eureka.port@
     lease-renewal-interval-in-seconds: 20
-    homePageUrl: http://${eureka.hostname}:@rkZuulServer.port@
+    homePageUrl: http://${ms-hostname}:@rkZuulServer.port@
     
 zuul:
   routes:

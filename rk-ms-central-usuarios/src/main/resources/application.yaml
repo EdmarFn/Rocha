@@ -66,8 +66,8 @@ app:
       - myiosapp://oauth2/redirect
       - http://localhost:4200
       - http://localhost:4200/rk-mf-master/centrais
-      - http://rocksoft.hopto.org:@nginx.port@/rk-mf-master/home
-      - http://rocksoft.hopto.org:@nginx.port@/rk-mf-master/centrais
+      - http://@ms-hostname@:@nginx.port@/rk-mf-master/home
+      - http://@ms-hostname@:@nginx.port@/rk-mf-master/centrais
       
 logging:
   level:

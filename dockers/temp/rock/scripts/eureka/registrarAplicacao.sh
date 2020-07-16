@@ -1,6 +1,7 @@
 #!/bin/bash
 NOME_APLICACAO=$1
 IP_HOST_NAME=$(host ${HOST_NAME} | grep "${HOST_NAME} has" | awk '{print $4}')
+[ -z "$IP_HOST_NAME" ] && IP_HOST_NAME=${HOST_NAME}
 
 curl -X POST \
   http://${HOST_NAME}:8761/eureka/apps/$NOME_APLICACAO \

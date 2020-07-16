@@ -62,12 +62,9 @@
 <profiles>
   <profile>
     <id>local</id>
-    <activation>
-      <property>
-        <name>hostUrlInRegistryEureka</name>
-        <value>rocksoft-local.hopto.org</value>
-      </property>
-    </activation>
+    <properties>
+    <hostUrlInRegistryEureka>rocksoft-local.hopto.org</hostUrlInRegistryEureka>
+    </properties>
   </profile>
 </profiles>
 <build>

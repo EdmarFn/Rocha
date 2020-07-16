@@ -55,7 +55,9 @@
 		</dependency>
 	
 	</dependencies>
-	
+	<properties>
+		<ms-hostname>${eureka.host}</ms-hostname>
+	</properties>
 	<build>
 		<plugins>
 			<plugin>
