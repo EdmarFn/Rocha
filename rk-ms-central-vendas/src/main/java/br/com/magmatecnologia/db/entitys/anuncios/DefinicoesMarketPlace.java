@@ -14,7 +14,7 @@ import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import br.com.magmatecnologia.db.entitys.anuncios.enums.MarketPlaceEnum;
+import br.com.magmatecnologia.anuncios.vos.enums.MarketPlaceEnum;
 import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

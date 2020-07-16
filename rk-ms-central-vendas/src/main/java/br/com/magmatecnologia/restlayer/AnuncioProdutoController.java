@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.magmatecnologia.anuncios.vos.enums.MarketPlaceEnum;
 import br.com.magmatecnologia.db.entitys.anuncios.AnuncioProduto;
-import br.com.magmatecnologia.db.entitys.anuncios.enums.MarketPlaceEnum;
 import br.com.magmatecnologia.db.repositories.anuncios.AnuncioProdutoRepository;
 import br.com.magmatecnologia.exceptions.ItemNaoEncontradoException;
 import br.com.magmatecnologia.utils.UtilsEnum;
