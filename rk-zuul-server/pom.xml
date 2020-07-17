@@ -52,6 +52,11 @@
 	</properties><profiles>
   <profile>
     <id>local</id>
+    <activation>
+                <!-- this profile is active by default -->
+                <activeByDefault>true</activeByDefault>
+                <!-- activate if system properties 'env=dev' -->
+            </activation>
     <properties>
     <ms-hostname>rocksoft-local.hopto.org</ms-hostname>
     </properties>
