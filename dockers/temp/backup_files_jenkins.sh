@@ -1,4 +1,4 @@
-FILENAME = "./backups_jenkins/old_backup.zip"
+FILENAME="./backups_jenkins/old_backup.zip"
 [ -f $FILENAME ] && rm $FILENAME
 mv ./backups_jenkins/backup.zip old_backup.zip
 zip -r ./backups_jenkins/backup.zip ./files_jenkins
