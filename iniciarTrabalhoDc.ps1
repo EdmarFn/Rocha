@@ -30,7 +30,7 @@ Start-Process powershell.exe -ArgumentList "-file ./../../utilsScripts/subirFron
 # Start-Process ng serve
 
 # REQUISICAO TO JENKINS PARA SUBIR RK-MF-MASTER NO DOCKER
-curl.exe -X POST 'rocksoft.hopto.org:8091/job/DEPLOY%20-%20all/buildWithParameters?PROJECT_NAME=RkMfMaster' --user root:ed020893
+curl.exe -X POST 'rocksoft.hopto.org:8091/job/DEPLOY%20-%20all/buildWithParameters?PROJECT_NAME=rk-mf-master' --user root:ed020893
 
 # REQUISICAO TO JENKINS PARA REGISTRAR RK-MF-CENTRAL-ESTOQUE FAKE NO EUREKA
 curl.exe -X POST 'rocksoft.hopto.org:8091/job/EUREKA%20-%20register%20fake/buildWithParameters?PROJECT_NAME=RK-MF-CENTRAL-ESTOQUE&HOST_NAME=localhost&HOST_PORT=4201' --user root:ed020893

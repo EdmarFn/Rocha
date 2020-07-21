@@ -1,0 +1,45 @@
+
+spring:
+  rabbitmq:
+    host: @rabbitmq.host@
+    port: @rabbitmq.port@
+    username: @rabbitmq.username@
+    password: @rabbitmq.password@
+  application:
+    name: rk-ms-central-b2w
+  cloud:
+    config:
+      uri:
+      - http://@rkConfigServer.host@:@rkConfigServer.port@
+
+  datasource:
+    initialization-mode: always
+    platform: postgres
+    url: jdbc:postgresql://@banco.host@:@banco.port@/rk_ms_central_b2w
+    username: @banco.user@
+    password: @banco.password@
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+server:
+  port: @rkMsCentralB2w.port@
+
+eureka:
+  client:
+    enabled: true
+    serviceUrl:
+      defaultZone: http://@eureka.host@:@eureka.port@/eureka/
+  instance:
+    preferIpAddress: false
+    hostname: @eureka.host@
+    homePageUrl: @eureka.host@:@rkMsCentralB2w.port@
+    nonSecurePortEnabled: true
+    nonSecurePort: @rkMsCentralB2w.port@

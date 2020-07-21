@@ -1,0 +1,8 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Mon Jul 20 21:41:53 BRT 2020
+http\://www.cnj.jus.br/artifactory/repo/.error=
+http\://www.cnj.jus.br/artifactory/repo/.lastUpdated=1595292112131
+http\://maven.nuxeo.org/nexus/content/groups/public/.error=
+https\://artefatos.trf1.jus.br/repository/public/.error=
+https\://artefatos.trf1.jus.br/repository/public/.lastUpdated=1595292113638
+http\://maven.nuxeo.org/nexus/content/groups/public/.lastUpdated=1595292113843

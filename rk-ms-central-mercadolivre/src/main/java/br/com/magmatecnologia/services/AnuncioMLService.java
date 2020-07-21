@@ -24,19 +24,22 @@ import br.com.magmatecnologia.entities.ml.AccessToken;
 import br.com.magmatecnologia.exceptions.IntegrationMLException;
 import br.com.magmatecnologia.exceptions.PublicacaoAnuncioException;
 import br.com.magmatecnologia.feign.clients.ItemsMLClient;
+import br.com.magmatecnologia.feign.clients.TiposPublicacaoMLClient;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeDeletedVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeStatusVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoMLVO;
 import br.com.magmatecnologia.feign.vos.AtributoVO;
-import br.com.magmatecnologia.feign.vos.DadosProdutoAnunciadoVO;
+import br.com.magmatecnologia.feign.vos.DadosProdutoAnunciado;
 import br.com.magmatecnologia.feign.vos.DescriptionItemMLVO;
 import br.com.magmatecnologia.feign.vos.PictureItemMLVO;
+import br.com.magmatecnologia.feign.vos.TipoPublicacaoMLVO;
 import br.com.magmatecnologia.integration.clients.ProdutosCentralEstoqueClient;
 import br.com.magmatecnologia.integration.enums.centralestoque.TipoAtributoProdutoEnum;
 import br.com.magmatecnologia.integration.vos.centralestoque.AtributoProdutoVO;
 import br.com.magmatecnologia.integration.vos.centralestoque.CategoriaProdutoVO;
 import br.com.magmatecnologia.integration.vos.centralestoque.ProdutoVO;
 import br.com.magmatecnologia.repositories.AnuncioProdutoRepository;
+import br.com.magmatecnologia.repositories.DadosProdutoAnunciadoRepository;
 import br.com.magmatecnologia.repositories.RelacaoCategoriaProdutoCategoriaMLRepository;
 import br.com.magmatecnologia.utils.UtilsIterable;
 import io.swagger.client.ApiException;
@@ -62,7 +65,13 @@ public class AnuncioMLService {
 	private ProdutosCentralEstoqueClient produtosCentralEstoqueClient;
 
 	@Autowired
+	private DadosProdutoAnunciadoRepository dadosProdutoAnunciadoRepository;
+
+	@Autowired
 	private RelacaoCategoriaProdutoCategoriaMLRepository relacaoCategoriaProdutoCategoriaMLRepository;
+
+	@Autowired
+	private TiposPublicacaoMLClient tiposPublicacaoMLClient;
 
 	public List<AnuncioProduto> anunciar(List<AnuncioProduto> anunciosProdutos) {
 		List<AnuncioProduto> anunciosRetorno = new ArrayList<AnuncioProduto>();
@@ -70,6 +79,16 @@ public class AnuncioMLService {
 			anunciosRetorno.add(anunciar(ap));
 		});
 		return anunciosRetorno;
+	}
+
+	public String toListingTypeId(String tipoAnuncioFromVendas) {
+		List<TipoPublicacaoMLVO> tiposPublicacaoML = tiposPublicacaoMLClient.list();
+		for (TipoPublicacaoMLVO tipoPublicacaoMLVO : tiposPublicacaoML) {
+			if (tipoPublicacaoMLVO.getName().equalsIgnoreCase(tipoAnuncioFromVendas.trim())) {
+				return tipoPublicacaoMLVO.getId();
+			}
+		}
+		return null;
 	}
 
 	@Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -81,8 +100,11 @@ public class AnuncioMLService {
 		String category_id = obterCategoryId(produto);
 		List<DefinicoesMarketPlaceVO> definicoes = DefinicoesMarketPlaceVO.toDefinicoesOf(anuncioProdutoVO,
 				MarketPlaceEnum.MERCADOLIVRE);
-		String listing_type_id = null;
 		for (DefinicoesMarketPlaceVO definicaoMl : definicoes) {
+			String listing_type_id = toListingTypeId(definicaoMl.getTipoAnuncio());
+			if (listing_type_id == null) {
+				throw new IntegrationMLException("Listing type não foi encontrado");
+			}
 			AnuncioProdutoMLVO anuncioProdutoMLVO = AnuncioProdutoMLVO.builder().title(anuncioProdutoVO.getTitle())
 					.category_id(category_id)
 					.price(definicaoMl.getPreco()).currency_id("BRL").available_quantity(definicaoMl.getQuantidade())
@@ -90,9 +112,11 @@ public class AnuncioMLService {
 					.description(DescriptionItemMLVO.builder().plain_text(anuncioProdutoVO.getDescricao()).build())
 					.build();
 			List<String> imagensUrls = anuncioProdutoVO.getImagensUrls();
+			List<PictureItemMLVO> pictures = new ArrayList<PictureItemMLVO>();
 			for (String imagemUrl : imagensUrls) {
-				anuncioProdutoMLVO.getPictures().add(PictureItemMLVO.builder().source(imagemUrl).build());
+				pictures.add(PictureItemMLVO.builder().source(imagemUrl).build());
 			}
+			anuncioProdutoMLVO.setPictures(pictures);
 
 			List<AtributoVO> listOfAtributosMl = toListOfAtributosMl(produto);
 			anuncioProdutoMLVO.setAttributes(listOfAtributosMl);
@@ -100,9 +124,10 @@ public class AnuncioMLService {
 			Long idEstabelecimento = anuncioProdutoVO.getIdEstabelecimento();
 			AccessToken accessToken;
 			accessToken = mLService.obterAccessToken(idEstabelecimento);
-			DadosProdutoAnunciadoVO dados = itemsMLClient.publicarAnuncio(anuncioProdutoMLVO,
+			DadosProdutoAnunciado dados = itemsMLClient.publicarAnuncio(anuncioProdutoMLVO,
 					accessToken.getAccess_token());
-
+			dados.setIdAnuncioProduto(idAnuncioProduto);
+			dadosProdutoAnunciadoRepository.save(dados);
 		}
 		
 		// TODO
@@ -179,9 +204,9 @@ public class AnuncioMLService {
 
 			ArrayList<AtributoVO> atributosDoAnuncioML = toListOfAtributosMl(produto);
 			anuncioProdutoVO.setAttributes(atributosDoAnuncioML);
-			DadosProdutoAnunciadoVO dados;
+			DadosProdutoAnunciado dados;
 			dados = itemsMLClient.publicarAnuncio(anuncioProdutoVO, accessToken.getAccess_token());
-			return dados.getId();
+			return dados.getIdMl();
 		} catch (ApiException | IllegalAccessException | InvocationTargetException | IntegrationMLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

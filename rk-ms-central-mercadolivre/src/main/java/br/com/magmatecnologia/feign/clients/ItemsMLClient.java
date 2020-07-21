@@ -12,23 +12,23 @@ import br.com.magmatecnologia.exceptions.IntegrationMLException;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeDeletedVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoChangeStatusVO;
 import br.com.magmatecnologia.feign.vos.AnuncioProdutoMLVO;
-import br.com.magmatecnologia.feign.vos.DadosProdutoAnunciadoVO;
+import br.com.magmatecnologia.feign.vos.DadosProdutoAnunciado;
 
 @FeignClient(name="itemsMLClient", url = "https://api.mercadolibre.com/items")
 public interface ItemsMLClient {
 	 	@PostMapping("")
 	 	@Produces(value = "application/json")
-	    public DadosProdutoAnunciadoVO publicarAnuncio(AnuncioProdutoMLVO anuncioProdutoVO, @RequestParam("access_token") String access_token) throws IntegrationMLException;
+	    public DadosProdutoAnunciado publicarAnuncio(AnuncioProdutoMLVO anuncioProdutoVO, @RequestParam("access_token") String access_token) throws IntegrationMLException;
 
 	@PutMapping("/{idMl}")
 	@Produces(value = "application/json")
-	public DadosProdutoAnunciadoVO alterarStatusAnuncio(@PathVariable("idMl") String idMl,
+	public DadosProdutoAnunciado alterarStatusAnuncio(@PathVariable("idMl") String idMl,
 			AnuncioProdutoChangeStatusVO anuncioProdutoChangeStatusVO,
 			@RequestParam("access_token") String access_token) throws IntegrationMLException;
 
 	@PutMapping("/{idMl}")
 	@Produces(value = "application/json")
-	public DadosProdutoAnunciadoVO alterarDeletedAnuncio(@PathVariable("idMl") String idMl,
+	public DadosProdutoAnunciado alterarDeletedAnuncio(@PathVariable("idMl") String idMl,
 			AnuncioProdutoChangeDeletedVO anuncioProdutoChangeDeletedVO,
 			@RequestParam("access_token") String access_token) throws IntegrationMLException;
 

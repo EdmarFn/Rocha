@@ -2,7 +2,6 @@ package br.com.magmatecnologia.feign.vos;
 
 import javax.persistence.Id;
 
-import br.com.magmatecnologia.entities.superclasses.EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -10,7 +9,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = false)
 //@Entity
 //@Table
-public class TipoPublicacaoMLVO extends EntidadeLogicamenteDeletavelEAuditavelTemporalmenteESubjetivamente {
+public class TipoPublicacaoMLVO {
 	private String site_id;
 	@Id
 	private String id;

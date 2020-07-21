@@ -49,7 +49,9 @@ services:
     hostname: 'mabbit'
     image: rabbitmq:3-management
     networks:
-      - rock-network
+      rock-network:
+        aliases:
+          - rock-rabbitmq
     ports:
       - "8760:15672"
       - "5672:5672"

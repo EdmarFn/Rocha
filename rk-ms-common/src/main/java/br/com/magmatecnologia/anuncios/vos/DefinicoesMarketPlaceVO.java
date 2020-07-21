@@ -11,6 +11,7 @@ public class DefinicoesMarketPlaceVO {
 		private Long id;
 		private Long quantidade;
 		private MarketPlaceEnum marketPlace;
+	private String tipoAnuncio;
 		private Double preco;
 
 	public static List<DefinicoesMarketPlaceVO> toDefinicoesOf(AnuncioProdutoVO anuncioProduto,

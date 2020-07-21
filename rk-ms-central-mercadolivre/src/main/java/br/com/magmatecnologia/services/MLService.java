@@ -35,6 +35,7 @@ public class MLService {
 
 		if (accessToken != null && !accessToken.isVigente()) {
 			accessToken = renovarAccessToken(accessToken.getRefresh_token(), api);
+			accessToken.setIdEstabelecimento(idEstabelecimento);
 			return accessTokenRepository.save(accessToken);
 		}
 		
