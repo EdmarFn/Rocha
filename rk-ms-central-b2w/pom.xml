@@ -8,6 +8,8 @@
 		<version>0.0.1-SNAPSHOT</version>
 		<relativePath>../rk-ms-master</relativePath> <!-- lookup parent from repository -->
 	</parent>
+	<properties>
+	</properties>
 	<artifactId>rk-ms-central-b2w</artifactId>
 	<name>rk-ms-central-b2w</name>
 	<description>CentralB2W of software Rock</description>

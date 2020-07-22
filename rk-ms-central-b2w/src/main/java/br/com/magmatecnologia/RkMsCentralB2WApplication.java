@@ -1,4 +1,4 @@
-package br.com.magmatecnologia.b2w;
+package br.com.magmatecnologia;
 
 import java.io.IOException;
 
@@ -7,18 +7,21 @@ import javax.annotation.PostConstruct;
 import org.springframework.amqp.core.AmqpAdmin;
 import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.core.TopicExchange;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.stereotype.Component;
 
 import br.com.magmatecnologia.b2w.exceptions.IntegrationB2wException;
+import br.com.magmatecnologia.b2w.services.AnuncioProdutoB2WService;
 import br.com.magmatecnologia.utils.Constantes;
 import br.com.magmatecnologia.utils.UtilsHttp;
 import feign.Response;
 import feign.codec.ErrorDecoder;
 
+//@ComponentScan({ "br.com.magmatecnologia.anuncios.feign.clients.*" })
 @SpringBootApplication
 @EnableFeignClients
 public class RkMsCentralB2WApplication {
@@ -42,6 +45,18 @@ public class RkMsCentralB2WApplication {
 			amqpAdmin.declareExchange(new TopicExchange(Constantes.TOPIC_EXCHANGE_ANUNCIO_OPERACOES, true, false));
 		}
 	}
+
+//	@Component
+//	public class MyRunner implements CommandLineRunner {
+//
+//		@Autowired
+//		private AnuncioProdutoB2WService anuncioProdutoB2WService;
+//
+//		@Override
+//		public void run(String... args) throws Exception {
+//			anuncioProdutoB2WService.anunciar(20L);
+//		}
+//	}
 
 	@Component
 	public class FeignErrorDecoder implements ErrorDecoder {

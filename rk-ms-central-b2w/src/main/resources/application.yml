@@ -1,4 +1,3 @@
-
 spring:
   rabbitmq:
     host: @rabbitmq.host@
@@ -31,6 +30,9 @@ spring:
 
 server:
   port: @rkMsCentralB2w.port@
+  use-forward-headers: true
+  tomcat:
+    max-threads: 1
 
 eureka:
   client:
