@@ -30,6 +30,8 @@ import {PalavrasChavePesquisaPrecoMercado} from  'src/app/services-and-entities/
 
 import {Produto} from  'src/app/services-and-entities/entities/produto';
 
+import {RelacaoCategoriaProdutoCategoriaB2W} from  'src/app/services-and-entities/entities/relacao-categoria-produto-categoria-b2w';
+
 import {RelacaoCategoriaProdutoCategoriaMl} from  'src/app/services-and-entities/entities/relacao-categoria-produto-categoria-ml';
 
 import {VariavelEOperacao} from  'src/app/services-and-entities/entities/variavel-e-operacao';
@@ -434,6 +436,37 @@ atributos: {
 name: 'atributos', 
 type: 'Array<AtributoProduto>', 
 decorators: [{name: 'MappedBy', declaration: '@MappedBy(\'produto\')', arguments: ['produto']}]
+}
+}
+},RelacaoCategoriaProdutoCategoriaB2W: {
+name: 'RelacaoCategoriaProdutoCategoriaB2W', 
+relativePath: '\\src\\app\\services-and-entities\\entities\\relacao-categoria-produto-categoria-b2w.ts', 
+newInstance: () => new RelacaoCategoriaProdutoCategoriaB2W(), 
+fields: {
+idCategoriaProduto: {
+name: 'idCategoriaProduto', 
+type: 'number', 
+decorators: [{name: 'Id', declaration: '@Id()', arguments: []}]
+}, 
+categoryId: {
+name: 'categoryId', 
+type: 'string', 
+decorators: []
+}, 
+subCategoryId: {
+name: 'subCategoryId', 
+type: 'string', 
+decorators: []
+}, 
+familyId: {
+name: 'familyId', 
+type: 'string', 
+decorators: []
+}, 
+subFamilyId: {
+name: 'subFamilyId', 
+type: 'string', 
+decorators: []
 }
 }
 },RelacaoCategoriaProdutoCategoriaMl: {

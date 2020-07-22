@@ -12,6 +12,7 @@ import { getDnsWhenLoaded } from 'src/commons/commons-rocha/mfIntegration/getDns
 import { getUrlRkMsCentralEstoqueWhenLoaded } from 'src/commons/commons-rocha/functions/getUrlRkMsCentralEstoque';
 import { getUrlRkMsCentralMercadoLivreWhenLoaded } from 'src/commons/commons-rocha/functions/getUrlRkMsCentraMercadoLivre';
 import { getUrlRkMsCentralVendasWhenLoaded } from '../commons/commons-rocha/functions/getUrlRkMsCentraVendas';
+import { getUrlRkMsCentralB2WWhenLoaded } from '../commons/commons-rocha/functions/getUrlRkMsCentralB2W';
 
 
 @NgModule({
@@ -31,6 +32,8 @@ import { getUrlRkMsCentralVendasWhenLoaded } from '../commons/commons-rocha/func
     // vendas inicio
     { provide: 'promiseUrlCentralVendas',
     useValue: getUrlRkMsCentralVendasWhenLoaded()},
+    { provide: 'getUrlRkMsCentralB2WWhenLoaded',
+    useValue: getUrlRkMsCentralB2WWhenLoaded()},
     // vendas fim
     { provide: 'localStorage', useFactory: getLocalStorage },
     { provide: 'getDnsWhenLoaded', useValue: getDnsWhenLoaded},

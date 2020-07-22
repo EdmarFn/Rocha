@@ -1,5 +1,5 @@
+import { RelacaoCategoriaProdutoCategoriaB2WService } from './services/relacao-categoria-produto-categoria-b2w.service';
 import { DefinicoesMarketPlaceService } from './services/definicoes-market-place.service';
-import { DefinicoesMarketPlace } from './entities/definicoes-market-place';
 import { RelacaoCategoriaProdutoCategoriaMlService } from './services/relacao-categoria-produto-categoria-ml.service';
 import { AtributoProdutoService } from './services/atributo-produto.service';
 import { CategoriaProdutoService } from './services/categoria-produto.service';
@@ -47,6 +47,8 @@ class MapeamentosUtils {
       {metadataClass: Metadata.Classes.PalavrasChavePesquisaPrecoMercado, service: PalavrasChavePesquisaPrecoMercadoService},
       {metadataClass: Metadata.Classes.AnuncioProduto, service: AnuncioProdutoService},
       {metadataClass: Metadata.Classes.DefinicoesMarketPlace, service: DefinicoesMarketPlaceService},
+      // b2w
+      {metadataClass: Metadata.Classes.RelacaoCategoriaProdutoCategoriaB2W, service: RelacaoCategoriaProdutoCategoriaB2WService},
       // ml
       {metadataClass: Metadata.Classes.OpcoesEnvioAnuncioProdutoML, service: OpcoesEnvioAnuncioProdutoMlService},
       {metadataClass: Metadata.Classes.ConfiguracaoMultiplicadorAnuncioProduto, service: ConfiguracaoMultiplicadorAnuncioProdutoService},
