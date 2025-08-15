@@ -1,2 +1,0 @@
-git add * | git commit -m "ajustes" | git push origin master
-pause

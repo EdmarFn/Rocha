@@ -1,0 +1,32 @@
+problemas comuns:
+	-unable to resolve host
+		-Adicionar host no arquivo /etc/hosts
+			vi /etc/hosts
+			-adicionar linha: 51.81.116.12  ml5793.idelhost.com
+			
+	- The following signatures couldn't be verified because the public key is not available:
+		-sudo apt-key adv --keyserver hkp://pool.sks-keyservers.net:80 --recv-keys THE_MISSING_KEY_HERE
+			-coloca a chave que está faltando ali: THE_MISSING_KEY_HERE
+			
+	- Liberar portas
+		sudo ufw allow 8761/tcp
+			
+			
+roteiro:
+	instalar docker
+	-sudo apt install git
+	-sudo apt install unzip
+	
+	
+	sudo ufw allow 2222
+	sudo ufw allow 8766
+	sudo ufw allow 8091
+	sudo ufw allow 8180
+	sudo ufw allow 5432
+	sudo ufw allow 9762
+	sudo ufw allow 9763
+	sudo ufw allow 9764
+	sudo ufw allow 9765
+	sudo ufw allow 9766
+	sudo ufw allow 9767
+	sudo ufw allow 8080

@@ -1,3 +1,0 @@
-Switcher - Adrian Wilczynski
-Angular Follow Selector - Sander Ledegen
-Angular Language Service

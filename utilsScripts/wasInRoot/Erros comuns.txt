@@ -1,0 +1,2 @@
+DOcker sobe e os microservices não sobem (não aparece registrado no eureka)
+	resolvido com instalação do ms-commons
